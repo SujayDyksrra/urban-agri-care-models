@@ -29,6 +29,9 @@ ap.add_argument("--data", default=str(ac.DEFAULT_DATA_DIR))
 ap.add_argument("--out", default=str(ac.PROJECT / "evaluation_results" / "morning_report"))
 ap.add_argument("--per-class", type=int, default=4, help="correct examples per class in the crop galleries")
 ap.add_argument("--max-wrong", type=int, default=100)
+ap.add_argument("--suffix", default="", help="added to every output name, e.g. _v3 -> gallery_v3.html")
+ap.add_argument("--backend", default=None,
+                help="the app's backend folder: also show what the app answers (answered / not sure / turned away)")
 args = ap.parse_args()
 
 run, out = Path(args.run_dir), Path(args.out)
@@ -50,6 +53,22 @@ for i in range(0, len(files.paths), 32):
     print(f"  {min(i + 32, len(files.paths))}/{len(files.paths)}", end="\r")
 for r in rows:
     r["ok"] = r["true"] == r["pred"]
+if args.backend:
+    import sys
+    sys.path.insert(0, str(Path(args.backend).expanduser().resolve()))
+    import classifier  # the backend's own decision path (gate, open-set, not-sure threshold)
+    for k, r in enumerate(rows):
+        try:
+            a = classifier.predict_leaf(Path(r["path"]).read_bytes())
+            r["app"] = "answered" if a["label"] == classifier.MODEL_TO_TREATMENT_LABEL[r["true"]] else "answered wrong"
+        except classifier.LowQualityImageError as e:
+            m = str(e)
+            r["app"] = ("not sure" if m == classifier.NOT_SURE_MESSAGE else
+                        "not a leaf" if m == classifier.NOT_A_LEAF_MESSAGE else "not supported")
+        if k % 200 == 0:
+            print(f"  app check {k}/{len(rows)}", end="\r")
+    from collections import Counter
+    print("\nApp outcome:", dict(Counter(r["app"] for r in rows)))
 print(f"\n{sum(r['ok'] for r in rows)}/{len(rows)} correct")
 
 try:
@@ -70,7 +89,8 @@ def tile(r):
     d = ImageDraw.Draw(t)
     d.text((4, TILE + 10), f"true: {r['true'][:26]}", fill="black", font=font)
     d.text((4, TILE + 26), f"pred: {r['pred'][:26]}", fill=border, font=font)
-    d.text((4, TILE + 42), f"confidence {r['conf']:.0%}", fill="black", font=font)
+    d.text((4, TILE + 42), f"confidence {r['conf']:.0%}" + (f"  app: {r['app']}" if "app" in r else ""),
+           fill="black", font=font)
     return t
 
 
@@ -92,12 +112,12 @@ for crop in ac.CROP_NAMES:
         ok = [r for r in rows if r["true"] == c and r["ok"]]
         items += [ok[k] for k in rng.permutation(len(ok))[:args.per_class]]
     if items:
-        p = out / f"gallery_{crop.lower()}.png"
+        p = out / f"gallery{args.suffix}_{crop.lower()}.png"
         sheet(items, args.per_class, f"{crop}: correctly classified test photos ({args.per_class} per class)", p)
         written.append(p.name)
 wrong = sorted((r for r in rows if not r["ok"]), key=lambda r: (r["true"], -r["conf"]))
 for page in range(0, min(len(wrong), args.max_wrong), 50):
-    p = out / f"wrong_predictions_{page // 50 + 1}.png"
+    p = out / f"wrong_predictions{args.suffix}_{page // 50 + 1}.png"
     sheet(wrong[page:page + 50], 5, f"Misclassified test photos {page + 1}-{min(page + 50, len(wrong))} "
           f"of {len(wrong)} (sorted by true class)", p)
     written.append(p.name)
@@ -110,6 +130,9 @@ H = ["<!doctype html><meta charset='utf-8'><title>Test photo gallery</title>",
      f"<h1>Disease model on the test photos</h1><p>Model: {html.escape(str(run))}<br>"
      f"{sum(r['ok'] for r in rows)} of {len(rows)} correct ({np.mean([r['ok'] for r in rows]):.2%}). "
      f"Photos are shown from {html.escape(str(data_dir))}.</p>",
+     ("<p>What the app answers (leaf gate, unknown-plant check and not-sure threshold): "
+      + ", ".join(f"{k}: {v}" for k, v in sorted(__import__('collections').Counter(r['app'] for r in rows).items()))
+      + "</p>" if args.backend else ""),
      "<label><input type=checkbox onchange=\"document.body.classList.toggle('only-wrong',this.checked)\"> "
      "Show only the wrong predictions</label><br>"]
 for c in truth_names:
@@ -119,9 +142,10 @@ for c in truth_names:
         t3 = "<br>".join(f"{html.escape(n)} {p:.0%}" for n, p in r["top3"])
         H.append(f"<figure class='{'ok' if r['ok'] else 'bad'}'><img loading=lazy src='"
                  f"{Path(r['path']).resolve().as_uri()}'><figcaption>{'✓' if r['ok'] else '✗'} "
-                 f"<b>{html.escape(r['pred'])}</b> {r['conf']:.0%}<br><small>top-3:<br>{t3}</small>"
+                 f"<b>{html.escape(r['pred'])}</b> {r['conf']:.0%}<br>"
+                 + (f"app: {html.escape(r['app'])}<br>" if "app" in r else "") + f"<small>top-3:<br>{t3}</small>"
                  "</figcaption></figure>")
-(out / "gallery.html").write_text("\n".join(H), encoding="utf-8")
-written.append("gallery.html")
-json.dump(rows, open(out / "test_predictions.json", "w"), indent=1)
+(out / f"gallery{args.suffix}.html").write_text("\n".join(H), encoding="utf-8")
+written.append(f"gallery{args.suffix}.html")
+json.dump(rows, open(out / f"test_predictions{args.suffix}.json", "w"), indent=1)
 print("Wrote " + ", ".join(written) + f" in {out}")

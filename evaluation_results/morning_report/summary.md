@@ -242,6 +242,8 @@ On the original 4,550 test photos the old model scored 48.33% and v2 96.95%. The
 
 Confusion matrix: `v3_disease_test_confusion_matrix.png`; training curves: `v3_disease_training_curves.png`.
 
+**Test-photo gallery for v3:** [`gallery_v3.html`](gallery_v3.html) shows every one of the 5,633 test photos with the model's top-3 and what the app answers. Of those, 5,345 are answered correctly, 54 answered wrong, 108 'not sure', 121 'not supported' and 5 'not a leaf'. The photos are read from `~/UrbanAgriCare_local/Datasets_v3` on this Mac. Picture sheets: `gallery_v3_<crop>.png` (correct examples) and `wrong_predictions_v3_1.png`, `_2.png` (the 90 misclassified photos).
+
 **Checks in the app for v3** (all thresholds chosen on validation photos):
 
 - Leaf gate retrained (threshold 0.60). On its test photos it is 99.2% right. It lets through 0.26% of objects and 0.62% of other plants, and turns away 1.7% of supported leaves.
