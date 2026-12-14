@@ -1,0 +1,102 @@
+
+Task: crop (5 classes)
+Photos: 22017 train, 4551 valid
+TensorFlow 2.22.0, GPU: no (CPU only, slower)
+Output folder: /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/crop_20261214-0124
+
+
+=== Stage 1: train the new top layer (MobileNetV2 frozen) ===
+/Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/10
+689/689 - 323s - 469ms/step - accuracy: 0.9188 - loss: 0.5812 - top3: 0.9932 - val_accuracy: 0.9640 - val_loss: 0.5296 - val_top3: 1.0000 - learning_rate: 0.0010
+Epoch 2/10
+689/689 - 300s - 436ms/step - accuracy: 0.9648 - loss: 0.5028 - top3: 0.9989 - val_accuracy: 0.9798 - val_loss: 0.4878 - val_top3: 1.0000 - learning_rate: 0.0010
+Epoch 3/10
+689/689 - 304s - 442ms/step - accuracy: 0.9695 - loss: 0.4930 - top3: 0.9993 - val_accuracy: 0.9769 - val_loss: 0.4971 - val_top3: 1.0000 - learning_rate: 0.0010
+Epoch 4/10
+
+Epoch 4: ReduceLROnPlateau reducing learning rate to 0.0003000000142492354.
+689/689 - 315s - 457ms/step - accuracy: 0.9729 - loss: 0.4861 - top3: 0.9994 - val_accuracy: 0.9800 - val_loss: 0.4879 - val_top3: 1.0000 - learning_rate: 0.0010
+Epoch 5/10
+689/689 - 302s - 439ms/step - accuracy: 0.9754 - loss: 0.4766 - top3: 0.9995 - val_accuracy: 0.9809 - val_loss: 0.4794 - val_top3: 1.0000 - learning_rate: 3.0000e-04
+Epoch 6/10
+689/689 - 278s - 403ms/step - accuracy: 0.9782 - loss: 0.4731 - top3: 0.9995 - val_accuracy: 0.9796 - val_loss: 0.4829 - val_top3: 1.0000 - learning_rate: 3.0000e-04
+Epoch 7/10
+
+Epoch 7: ReduceLROnPlateau reducing learning rate to 9.000000427477062e-05.
+689/689 - 284s - 412ms/step - accuracy: 0.9764 - loss: 0.4735 - top3: 0.9997 - val_accuracy: 0.9789 - val_loss: 0.4799 - val_top3: 1.0000 - learning_rate: 3.0000e-04
+Epoch 8/10
+689/689 - 275s - 400ms/step - accuracy: 0.9796 - loss: 0.4694 - top3: 0.9998 - val_accuracy: 0.9815 - val_loss: 0.4769 - val_top3: 1.0000 - learning_rate: 9.0000e-05
+Epoch 9/10
+689/689 - 277s - 402ms/step - accuracy: 0.9792 - loss: 0.4680 - top3: 0.9997 - val_accuracy: 0.9815 - val_loss: 0.4756 - val_top3: 1.0000 - learning_rate: 9.0000e-05
+Epoch 10/10
+689/689 - 290s - 421ms/step - accuracy: 0.9795 - loss: 0.4675 - top3: 0.9998 - val_accuracy: 0.9815 - val_loss: 0.4778 - val_top3: 1.0000 - learning_rate: 9.0000e-05
+Best validation accuracy so far: 0.9815
+
+=== Stage 2: fine-tune the last 60 MobileNetV2 layers ===
+Epoch 1/25
+689/689 - 434s - 630ms/step - accuracy: 0.9771 - loss: 0.4691 - top3: 0.9997 - val_accuracy: 0.9910 - val_loss: 0.4430 - val_top3: 1.0000 - learning_rate: 3.0000e-05
+Epoch 2/25
+689/689 - 471s - 683ms/step - accuracy: 0.9857 - loss: 0.4413 - top3: 0.9999 - val_accuracy: 0.9910 - val_loss: 0.4386 - val_top3: 1.0000 - learning_rate: 3.0000e-05
+Epoch 3/25
+689/689 - 506s - 735ms/step - accuracy: 0.9893 - loss: 0.4277 - top3: 1.0000 - val_accuracy: 0.9938 - val_loss: 0.4215 - val_top3: 1.0000 - learning_rate: 3.0000e-05
+Epoch 4/25
+689/689 - 507s - 736ms/step - accuracy: 0.9909 - loss: 0.4197 - top3: 1.0000 - val_accuracy: 0.9927 - val_loss: 0.4233 - val_top3: 1.0000 - learning_rate: 3.0000e-05
+Epoch 5/25
+
+Epoch 5: ReduceLROnPlateau reducing learning rate to 8.999999772640877e-06.
+689/689 - 519s - 753ms/step - accuracy: 0.9913 - loss: 0.4153 - top3: 0.9999 - val_accuracy: 0.9908 - val_loss: 0.4226 - val_top3: 1.0000 - learning_rate: 3.0000e-05
+Epoch 6/25
+689/689 - 459s - 666ms/step - accuracy: 0.9945 - loss: 0.4065 - top3: 1.0000 - val_accuracy: 0.9938 - val_loss: 0.4133 - val_top3: 1.0000 - learning_rate: 9.0000e-06
+Epoch 7/25
+689/689 - 421s - 611ms/step - accuracy: 0.9962 - loss: 0.4038 - top3: 1.0000 - val_accuracy: 0.9919 - val_loss: 0.4181 - val_top3: 0.9998 - learning_rate: 9.0000e-06
+Epoch 8/25
+
+Epoch 8: ReduceLROnPlateau reducing learning rate to 2.6999998226528985e-06.
+689/689 - 373s - 542ms/step - accuracy: 0.9952 - loss: 0.4040 - top3: 1.0000 - val_accuracy: 0.9890 - val_loss: 0.4242 - val_top3: 1.0000 - learning_rate: 9.0000e-06
+Best validation accuracy so far: 0.9938
+
+Exporting TensorFlow Lite for the backend...
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+  /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/crop_20261214-0124/crop_classifier.tflite (8714 KB), checked with ai-edge-litert, max difference from Keras 1.8e-07
+
+Scoring the exported .tflite on the test photos, using the backend's own image code...
+  32/4550 photos  672/4550 photos  1312/4550 photos  1952/4550 photos  2592/4550 photos  3232/4550 photos  3872/4550 photos  4512/4550 photos                                        Model: /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/crop_20261214-0124/crop_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: crop, split: test
+Photos: 4550
+
+Accuracy (top-1):  99.47%
+Top-3 accuracy:    100.00%
+Macro F1:          0.9918
+
+Per dataset:
+  Chilli_Cleaned            99.46%  (1295 photos)
+  PlantVillage_Cleaned      99.46%  (3125 photos)
+  Rice_Cleaned_Complete    100.00%  (130 photos)
+
+class                                         precision  recall     f1  photos
+Potato                                            0.983   0.969  0.976     353
+Pepper                                            0.979   1.000  0.989     372
+Tomato                                            0.996   0.998  0.997    2400
+Chilli                                            1.000   0.995  0.997    1295
+Rice                                              1.000   1.000  1.000     130
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+     10  Potato -> Tomato
+      4  Chilli -> Pepper
+      3  Chilli -> Potato
+      3  Tomato -> Pepper
+      3  Tomato -> Potato
+      1  Potato -> Pepper
+
+Saved the report and confusion matrix in /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/crop_20261214-0124
+
+======================================================================
+Done in 111 min. Test accuracy 99.5% (top-3 100.0%, macro F1 0.992) on 4550 photos.
+Everything is in /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/crop_20261214-0124
+To put this model into the app's backend:
+  python Codes/copy_to_backend.py "/Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/crop_20261214-0124"
+======================================================================

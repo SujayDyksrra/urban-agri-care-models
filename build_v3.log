@@ -1,0 +1,10 @@
+0 known photos to check against
+class                           new  train  valid  test exact dupes near old near-dup groups
+Bacterial Leaf Blight          1200    840    180   180          58        0             106
+Brown Spot                     1200    840    180   180          31        1              87
+Healthy Rice Leaf              1200    840    180   180           1       34              55
+Leaf Blast                     1200    840    180   180          12        3              33
+Leaf scald                     1219    852    184   183          42        0              83
+Sheath Blight                  1200    840    180   180           4       37              10
+Cloning /Users/sujaydyksrra/UrbanAgriCare_local/Datasets -> /Users/sujaydyksrra/UrbanAgriCare_local/Datasets_v3
+Added 7219 photos. Next: python Codes/check_dataset.py --data /Users/sujaydyksrra/UrbanAgriCare_local/Datasets_v3 --full

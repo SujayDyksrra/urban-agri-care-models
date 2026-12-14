@@ -1,0 +1,567 @@
+
+### prepare_datasets from the raw downloads
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/prepare_datasets.py --raw /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/RAW --out /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets
+Chilli_Cleaned: reading /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/RAW/Chilli Plant Diseases Dataset
+Rice_Cleaned_Complete: reading /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/RAW/Rice_Leaf_AUG
+PlantVillage_Cleaned: reading /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/RAW/archive/PlantVillage
+
+dataset/class                                              groups  train  valid  test  dupes aug out
+Chilli_Cleaned/Chilli __Whitefly                               24     25      4     4      0       0
+Chilli_Cleaned/Chilli __Yellowish                              24     24      4     4      0       0
+Chilli_Cleaned/Chilli__Anthracnos                              24     24      4     4      0       0
+Chilli_Cleaned/Chilli__Damping_Off                             24     24      4     4      0       0
+Chilli_Cleaned/Chilli__Leaf_Curl_Virus                         24     23      4     4      0       0
+Chilli_Cleaned/Chilli__Leaf_Spot                               24     24      4     4      0       0
+Chilli_Cleaned/Chilli__Veinal_Mottle_Virus                     24     23      4     4      0       0
+Chilli_Cleaned/Chilli___healthy                                24     24      4     4      0       0
+Rice_Cleaned_Complete/Bacterial Leaf Blight                    12      8      2     2      0      12
+Rice_Cleaned_Complete/Brown Spot                               12      8      2     2      0      12
+Rice_Cleaned_Complete/Healthy Rice Leaf                        12      8      2     2      0      12
+Rice_Cleaned_Complete/Leaf Blast                               12      8      2     2      0      12
+Rice_Cleaned_Complete/Leaf scald                               12      8      2     2      0      12
+Rice_Cleaned_Complete/Sheath Blight                            12      8      2     2      0      12
+PlantVillage_Cleaned/Pepper__bell___Bacterial_spot             12      8      2     2      0       0
+PlantVillage_Cleaned/Pepper__bell___healthy                    12      8      2     2      0       0
+PlantVillage_Cleaned/Potato___Early_blight                     12      8      2     2      0       0
+PlantVillage_Cleaned/Potato___Late_blight                      12      8      2     2      0       0
+PlantVillage_Cleaned/Potato___healthy                          12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Bacterial_spot                     12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Early_blight                       12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Late_blight                        12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Leaf_Mold                          12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Septoria_leaf_spot                 12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Spider_mites_Two_spotted_spider_mite     12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato__Target_Spot                       12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato__Tomato_YellowLeaf__Curl_Virus     12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato__Tomato_mosaic_virus               12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_healthy                            12      8      2     2      0       0
+TOTAL                                                                359     74    74
+
+Classes with fewer than 50 distinct photos (expect weaker, noisier results): Chilli __Whitefly (24), Chilli __Yellowish (24), Chilli__Anthracnos (24), Chilli__Damping_Off (24), Chilli__Leaf_Curl_Virus (24), Chilli__Leaf_Spot (24), Chilli__Veinal_Mottle_Virus (24), Chilli___healthy (24), Bacterial Leaf Blight (12), Brown Spot (12), Healthy Rice Leaf (12), Leaf Blast (12), Leaf scald (12), Sheath Blight (12), Pepper__bell___Bacterial_spot (12), Pepper__bell___healthy (12), Potato___Early_blight (12), Potato___Late_blight (12), Potato___healthy (12), Tomato_Bacterial_spot (12), Tomato_Early_blight (12), Tomato_Late_blight (12), Tomato_Leaf_Mold (12), Tomato_Septoria_leaf_spot (12), Tomato_Spider_mites_Two_spotted_spider_mite (12), Tomato__Target_Spot (12), Tomato__Tomato_YellowLeaf__Curl_Virus (12), Tomato__Tomato_mosaic_virus (12), Tomato_healthy (12)
+
+Copied 507 photos into /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets. Manifest: /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets/split_manifest.csv
+Next: python Codes/check_dataset.py --full
+Stand-in dataset: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets
+
+### check_dataset --full
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/check_dataset.py --data /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets --full --report /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/dataset_check.txt --min-per-class 1
+Datasets folder: /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets
+Layout OK: 3 datasets, train/valid/test each, 29 classes matching the backend.
+
+class                                         crop     train  valid   test
+Bacterial Leaf Blight                         Rice         8      2      2
+Brown Spot                                    Rice         9      2      2
+Chilli __Whitefly                             Chilli      25      4      4
+Chilli __Yellowish                            Chilli      24      4      4
+Chilli__Anthracnos                            Chilli      24      4      4
+Chilli__Damping_Off                           Chilli      24      4      4
+Chilli__Leaf_Curl_Virus                       Chilli      23      4      4
+Chilli__Leaf_Spot                             Chilli      24      4      4
+Chilli__Veinal_Mottle_Virus                   Chilli      23      4      4
+Chilli___healthy                              Chilli      24      4      4
+Healthy Rice Leaf                             Rice         8      2      2
+Leaf Blast                                    Rice         8      2      3
+Leaf scald                                    Rice         8      2      2
+Pepper__bell___Bacterial_spot                 Pepper       8      2      2
+Pepper__bell___healthy                        Pepper       8      2      2
+Potato___Early_blight                         Potato       8      2      2
+Potato___Late_blight                          Potato       8      2      2
+Potato___healthy                              Potato       8      2      2
+Sheath Blight                                 Rice         8      2      2
+Tomato_Bacterial_spot                         Tomato       8      2      2
+Tomato_Early_blight                           Tomato       8      2      2
+Tomato_Late_blight                            Tomato       8      2      2
+Tomato_Leaf_Mold                              Tomato       8      2      2
+Tomato_Septoria_leaf_spot                     Tomato       8      2      2
+Tomato_Spider_mites_Two_spotted_spider_mite   Tomato       8      2      2
+Tomato__Target_Spot                           Tomato       8      2      2
+Tomato__Tomato_YellowLeaf__Curl_Virus         Tomato       8      2      2
+Tomato__Tomato_mosaic_virus                   Tomato       8      2      2
+Tomato_healthy                                Tomato       8      2      2
+TOTAL                                                    360     74     75
+
+Largest / smallest training class: 3x (train.py balances this with class weights)
+
+Opening every photo (this takes a few minutes)...
+Broken photos (TensorFlow can't open them): 1
+  /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets/Rice_Cleaned_Complete/train/Brown Spot/broken.jpg
+Same photo in two splits (leaks into test results): 1 groups
+  train/Leaf Blast  |  test/Leaf Blast
+Same photo in two different classes (labelling mistake): 0 groups
+
+Warnings:
+  - 29 classes have fewer than 10 test photos, so their test scores are noisy: Bacterial Leaf Blight, Brown Spot, Chilli __Whitefly, Chilli __Yellowish, Chilli__Anthracnos, Chilli__Damping_Off, Chilli__Leaf_Curl_Virus, Chilli__Leaf_Spot ...
+
+Wrote 2 paths to /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets/bad_images.txt; training and evaluation will skip them.
+
+Result: READY to train.
+
+### train --task disease
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/train.py --task disease --data /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets --out /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease --quick --batch 16
+
+Task: disease (29 classes)
+Photos: 232 train, 74 valid
+TensorFlow 2.22.0, GPU: no (CPU only, slower)
+Output folder: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease
+
+Downloading data from https://storage.googleapis.com/tensorflow/keras-applications/mobilenet_v2/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_1.0_224_no_top.h5
+[1m      0/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m   8192/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m4:12[0m 27us/step[1m  16384/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m2:50[0m 18us/step[1m  40960/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m2:26[0m 16us/step[1m  73728/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:28[0m 9us/step [1m  81920/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:29[0m 10us/step[1m  98304/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:26[0m 9us/step [1m 139264/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:10[0m 8us/step[1m 163840/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:27[0m 9us/step[1m 212992/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:12[0m 8us/step[1m 221184/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:24[0m 9us/step[1m 229376/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:30[0m 10us/step[1m 270336/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:22[0m 9us/step [1m 311296/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:13[0m 8us/step[1m 327680/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:15[0m 8us/step[1m 368640/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:14[0m 8us/step[1m 409600/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:09[0m 8us/step[1m 425984/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1:09[0m 8us/step[1m 475136/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:03[0m 7us/step[1m 491520/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:06[0m 7us/step[1m 540672/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:04[0m 7us/step[1m 581632/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:00[0m 7us/step[1m 598016/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:00[0m 7us/step[1m 606208/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:08[0m 8us/step[1m 638976/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:21[0m 9us/step[1m 679936/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:21[0m 9us/step[1m 688128/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:23[0m 10us/step[1m 696320/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:23[0m 10us/step[1m 745472/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:19[0m 9us/step [1m 778240/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:16[0m 9us/step[1m 786432/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:18[0m 9us/step[1m 794624/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:22[0m 10us/step[1m 827392/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:24[0m 10us/step[1m 868352/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:21[0m 10us/step[1m 884736/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:22[0m 10us/step[1m 917504/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:19[0m 9us/step [1m 925696/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m1:20[0m 9us/step[1m 966656/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:17[0m 9us/step[1m 974848/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:17[0m 9us/step[1m 991232/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:19[0m 9us/step[1m1040384/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:16[0m 9us/step[1m1081344/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:15[0m 9us/step[1m1097728/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:18[0m 9us/step[1m1146880/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:17[0m 9us/step[1m1196032/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:23[0m 10us/step[1m1245184/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:21[0m 10us/step[1m1253376/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:22[0m 10us/step[1m1261568/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:24[0m 10us/step[1m1294336/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:21[0m 10us/step[1m1318912/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:20[0m 10us/step[1m1327104/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:21[0m 10us/step[1m1376256/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m1:19[0m 10us/step[1m1417216/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:18[0m 10us/step[1m1425408/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:17[0m 10us/step[1m1449984/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:19[0m 10us/step[1m1499136/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:17[0m 10us/step[1m1531904/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:15[0m 10us/step[1m1556480/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:14[0m 9us/step [1m1564672/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:14[0m 9us/step[1m1581056/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:15[0m 10us/step[1m1630208/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:13[0m 9us/step [1m1662976/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:12[0m 9us/step[1m1695744/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:11[0m 9us/step[1m1736704/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:11[0m 9us/step[1m1777664/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:09[0m 9us/step[1m1802240/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:09[0m 9us/step[1m1843200/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:07[0m 9us/step[1m1851392/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1:08[0m 9us/step[1m1900544/9406464[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1:07[0m 9us/step[1m1966080/9406464[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1:05[0m 9us/step[1m1998848/9406464[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1:04[0m 9us/step[1m2056192/9406464[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1:02[0m 9us/step[1m2072576/9406464[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1:02[0m 8us/step[1m2080768/9406464[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1:02[0m 9us/step[1m2138112/9406464[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1:01[0m 8us/step[1m2187264/9406464[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m59s[0m 8us/step [1m2236416/9406464[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m58s[0m 8us/step[1m2269184/9406464[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m57s[0m 8us/step[1m2301952/9406464[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m56s[0m 8us/step[1m2334720/9406464[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m56s[0m 8us/step[1m2375680/9406464[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m55s[0m 8us/step[1m2449408/9406464[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m54s[0m 8us/step[1m2506752/9406464[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m53s[0m 8us/step[1m2547712/9406464[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m52s[0m 8us/step[1m2588672/9406464[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m51s[0m 8us/step[1m2646016/9406464[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m51s[0m 8us/step[1m2736128/9406464[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m49s[0m 7us/step[1m2793472/9406464[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m48s[0m 7us/step[1m2834432/9406464[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m47s[0m 7us/step[1m2883584/9406464[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m46s[0m 7us/step[1m2916352/9406464[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m45s[0m 7us/step[1m2998272/9406464[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m44s[0m 7us/step[1m3047424/9406464[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m43s[0m 7us/step[1m3121152/9406464[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m41s[0m 7us/step[1m3170304/9406464[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m41s[0m 7us/step[1m3235840/9406464[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m39s[0m 6us/step[1m3268608/9406464[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m39s[0m 6us/step[1m3350528/9406464[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m37s[0m 6us/step[1m3416064/9406464[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m36s[0m 6us/step[1m3497984/9406464[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m35s[0m 6us/step[1m3629056/9406464[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m33s[0m 6us/step[1m3776512/9406464[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m31s[0m 6us/step[1m3858432/9406464[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m30s[0m 6us/step[1m3981312/9406464[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m29s[0m 5us/step[1m4071424/9406464[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m28s[0m 5us/step[1m4177920/9406464[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m26s[0m 5us/step[1m4341760/9406464[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m25s[0m 5us/step[1m4456448/9406464[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m23s[0m 5us/step[1m4571136/9406464[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m22s[0m 5us/step[1m4718592/9406464[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m21s[0m 5us/step[1m4898816/9406464[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m20s[0m 4us/step[1m5013504/9406464[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m19s[0m 4us/step[1m5193728/9406464[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m17s[0m 4us/step[1m5324800/9406464[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m16s[0m 4us/step[1m5472256/9406464[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m15s[0m 4us/step[1m5619712/9406464[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m14s[0m 4us/step[1m5734400/9406464[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m14s[0m 4us/step[1m5898240/9406464[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m13s[0m 4us/step[1m6078464/9406464[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m12s[0m 4us/step[1m6291456/9406464[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m11s[0m 4us/step[1m6422528/9406464[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m10s[0m 3us/step[1m6586368/9406464[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m9s[0m 3us/step [1m6766592/9406464[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m8s[0m 3us/step[1m6946816/9406464[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m7s[0m 3us/step[1m7061504/9406464[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m7s[0m 3us/step[1m7225344/9406464[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m6s[0m 3us/step[1m7536640/9406464[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m5s[0m 3us/step[1m8028160/9406464[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m3s[0m 3us/step[1m8142848/9406464[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m3s[0m 3us/step[1m8552448/9406464[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m2s[0m 3us/step[1m8896512/9406464[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m1s[0m 3us/step[1m9207808/9406464[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 2us/step[1m9406464/9406464[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m23s[0m 2us/step
+/Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+
+=== Stage 1: train the new top layer (MobileNetV2 frozen) ===
+15/15 - 7s - 455ms/step - accuracy: 0.0819 - loss: 3.5350 - top3: 0.1940 - val_accuracy: 0.1892 - val_loss: 3.0447 - val_top3: 0.3514 - learning_rate: 0.0010
+Best validation accuracy so far: 0.1892
+
+=== Stage 2: fine-tune the last 60 MobileNetV2 layers ===
+15/15 - 8s - 560ms/step - accuracy: 0.1810 - loss: 2.8718 - top3: 0.3922 - val_accuracy: 0.2162 - val_loss: 2.7720 - val_top3: 0.4324 - learning_rate: 3.0000e-05
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Best validation accuracy so far: 0.2162
+
+Exporting TensorFlow Lite for the backend...
+  /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease/disease_classifier.tflite (8835 KB), checked with ai-edge-litert, max difference from Keras 9.4e-07
+
+Scoring the exported .tflite on the test photos, using the backend's own image code...
+  32/74 photos                                        Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 74
+
+Accuracy (top-1):  24.32%
+Top-3 accuracy:    45.95%
+Macro F1:          0.1886
+
+Per dataset:
+  Chilli_Cleaned            25.00%  (32 photos)
+  PlantVillage_Cleaned      23.33%  (30 photos)
+  Rice_Cleaned_Complete     25.00%  (12 photos)
+
+Healthy vs diseased correct: 71.62%
+Diseased leaves called healthy: 14 of 62 (22.6%)
+Right crop:                  41.89%
+
+class                                         precision  recall     f1  photos
+Brown Spot                                        0.000   0.000  0.000       2
+Chilli__Anthracnos                                0.000   0.000  0.000       4
+Chilli__Leaf_Spot                                 0.000   0.000  0.000       4
+Chilli__Veinal_Mottle_Virus                       0.000   0.000  0.000       4
+Chilli___healthy                                  0.000   0.000  0.000       4
+Healthy Rice Leaf                                 0.000   0.000  0.000       2
+Leaf scald                                        0.000   0.000  0.000       2
+Pepper__bell___Bacterial_spot                     0.000   0.000  0.000       2
+Potato___Early_blight                             0.000   0.000  0.000       2
+Potato___Late_blight                              0.000   0.000  0.000       2
+Potato___healthy                                  0.000   0.000  0.000       2
+Sheath Blight                                     0.000   0.000  0.000       2
+Tomato_Bacterial_spot                             0.000   0.000  0.000       2
+Tomato_Early_blight                               0.000   0.000  0.000       2
+Tomato_Septoria_leaf_spot                         0.000   0.000  0.000       2
+Tomato__Target_Spot                               0.000   0.000  0.000       2
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.000   0.000  0.000       2
+Tomato_healthy                                    0.000   0.000  0.000       2
+Pepper__bell___healthy                            0.091   0.500  0.154       2
+Chilli __Yellowish                                0.143   0.250  0.182       4
+Chilli__Leaf_Curl_Virus                           0.500   0.250  0.333       4
+Chilli __Whitefly                                 0.333   0.500  0.400       4
+Tomato_Spider_mites_Two_spotted_spider_mite       0.333   0.500  0.400       2
+Tomato_Late_blight                                0.333   1.000  0.500       2
+Tomato__Tomato_mosaic_virus                       0.500   0.500  0.500       2
+Chilli__Damping_Off                               0.500   1.000  0.667       4
+Leaf Blast                                        1.000   0.500  0.667       2
+Tomato_Leaf_Mold                                  0.500   1.000  0.667       2
+Bacterial Leaf Blight                             1.000   1.000  1.000       2
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+      4  Chilli__Veinal_Mottle_Virus -> Tomato_healthy
+      2  Chilli__Anthracnos -> Chilli __Whitefly
+      2  Chilli__Anthracnos -> Chilli __Yellowish
+      2  Chilli__Leaf_Curl_Virus -> Tomato__Tomato_YellowLeaf__Curl_Virus
+      2  Chilli__Leaf_Spot -> Tomato_Leaf_Mold
+      2  Chilli__Leaf_Spot -> Pepper__bell___healthy
+      2  Chilli___healthy -> Chilli __Yellowish
+      2  Healthy Rice Leaf -> Chilli__Damping_Off
+      2  Sheath Blight -> Chilli __Whitefly
+      2  Potato___healthy -> Potato___Early_blight
+      2  Tomato__Target_Spot -> Chilli__Damping_Off
+      2  Tomato_healthy -> Pepper__bell___healthy
+      1  Chilli __Whitefly -> Tomato_Spider_mites_Two_spotted_spider_mite
+      1  Chilli __Whitefly -> Sheath Blight
+      1  Chilli __Yellowish -> Tomato_Late_blight
+
+Saved the report and confusion matrix in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease
+
+======================================================================
+Done in 0 min. Test accuracy 24.3% (top-3 45.9%, macro F1 0.189) on 74 photos.
+Everything is in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease
+To put this model into the app's backend:
+  python Codes/copy_to_backend.py "/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease"
+======================================================================
+
+### evaluate --task disease
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/evaluate.py --task disease --data /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets --model /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease/disease_classifier.tflite --model /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease/disease_classifier.keras --out /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/eval
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+
+======================================================================
+Evaluating /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease/disease_classifier.tflite
+  32/74 photos                                        Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 74
+
+Accuracy (top-1):  24.32%
+Top-3 accuracy:    45.95%
+Macro F1:          0.1886
+
+Per dataset:
+  Chilli_Cleaned            25.00%  (32 photos)
+  PlantVillage_Cleaned      23.33%  (30 photos)
+  Rice_Cleaned_Complete     25.00%  (12 photos)
+
+Healthy vs diseased correct: 71.62%
+Diseased leaves called healthy: 14 of 62 (22.6%)
+Right crop:                  41.89%
+
+class                                         precision  recall     f1  photos
+Brown Spot                                        0.000   0.000  0.000       2
+Chilli__Anthracnos                                0.000   0.000  0.000       4
+Chilli__Leaf_Spot                                 0.000   0.000  0.000       4
+Chilli__Veinal_Mottle_Virus                       0.000   0.000  0.000       4
+Chilli___healthy                                  0.000   0.000  0.000       4
+Healthy Rice Leaf                                 0.000   0.000  0.000       2
+Leaf scald                                        0.000   0.000  0.000       2
+Pepper__bell___Bacterial_spot                     0.000   0.000  0.000       2
+Potato___Early_blight                             0.000   0.000  0.000       2
+Potato___Late_blight                              0.000   0.000  0.000       2
+Potato___healthy                                  0.000   0.000  0.000       2
+Sheath Blight                                     0.000   0.000  0.000       2
+Tomato_Bacterial_spot                             0.000   0.000  0.000       2
+Tomato_Early_blight                               0.000   0.000  0.000       2
+Tomato_Septoria_leaf_spot                         0.000   0.000  0.000       2
+Tomato__Target_Spot                               0.000   0.000  0.000       2
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.000   0.000  0.000       2
+Tomato_healthy                                    0.000   0.000  0.000       2
+Pepper__bell___healthy                            0.091   0.500  0.154       2
+Chilli __Yellowish                                0.143   0.250  0.182       4
+Chilli__Leaf_Curl_Virus                           0.500   0.250  0.333       4
+Chilli __Whitefly                                 0.333   0.500  0.400       4
+Tomato_Spider_mites_Two_spotted_spider_mite       0.333   0.500  0.400       2
+Tomato_Late_blight                                0.333   1.000  0.500       2
+Tomato__Tomato_mosaic_virus                       0.500   0.500  0.500       2
+Chilli__Damping_Off                               0.500   1.000  0.667       4
+Leaf Blast                                        1.000   0.500  0.667       2
+Tomato_Leaf_Mold                                  0.500   1.000  0.667       2
+Bacterial Leaf Blight                             1.000   1.000  1.000       2
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+      4  Chilli__Veinal_Mottle_Virus -> Tomato_healthy
+      2  Chilli__Anthracnos -> Chilli __Whitefly
+      2  Chilli__Anthracnos -> Chilli __Yellowish
+      2  Chilli__Leaf_Curl_Virus -> Tomato__Tomato_YellowLeaf__Curl_Virus
+      2  Chilli__Leaf_Spot -> Tomato_Leaf_Mold
+      2  Chilli__Leaf_Spot -> Pepper__bell___healthy
+      2  Chilli___healthy -> Chilli __Yellowish
+      2  Healthy Rice Leaf -> Chilli__Damping_Off
+      2  Sheath Blight -> Chilli __Whitefly
+      2  Potato___healthy -> Potato___Early_blight
+      2  Tomato__Target_Spot -> Chilli__Damping_Off
+      2  Tomato_healthy -> Pepper__bell___healthy
+      1  Chilli __Whitefly -> Tomato_Spider_mites_Two_spotted_spider_mite
+      1  Chilli __Whitefly -> Sheath Blight
+      1  Chilli __Yellowish -> Tomato_Late_blight
+
+Saved the report and confusion matrix in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/eval/run_disease__disease_classifier
+
+======================================================================
+Evaluating /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease/disease_classifier.keras
+  32/74 photos                                        Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease/disease_classifier.keras
+Runs as: keras
+Task: disease, split: test
+Photos: 74
+
+Accuracy (top-1):  24.32%
+Top-3 accuracy:    45.95%
+Macro F1:          0.1886
+
+Per dataset:
+  Chilli_Cleaned            25.00%  (32 photos)
+  PlantVillage_Cleaned      23.33%  (30 photos)
+  Rice_Cleaned_Complete     25.00%  (12 photos)
+
+Healthy vs diseased correct: 71.62%
+Diseased leaves called healthy: 14 of 62 (22.6%)
+Right crop:                  41.89%
+
+class                                         precision  recall     f1  photos
+Brown Spot                                        0.000   0.000  0.000       2
+Chilli__Anthracnos                                0.000   0.000  0.000       4
+Chilli__Leaf_Spot                                 0.000   0.000  0.000       4
+Chilli__Veinal_Mottle_Virus                       0.000   0.000  0.000       4
+Chilli___healthy                                  0.000   0.000  0.000       4
+Healthy Rice Leaf                                 0.000   0.000  0.000       2
+Leaf scald                                        0.000   0.000  0.000       2
+Pepper__bell___Bacterial_spot                     0.000   0.000  0.000       2
+Potato___Early_blight                             0.000   0.000  0.000       2
+Potato___Late_blight                              0.000   0.000  0.000       2
+Potato___healthy                                  0.000   0.000  0.000       2
+Sheath Blight                                     0.000   0.000  0.000       2
+Tomato_Bacterial_spot                             0.000   0.000  0.000       2
+Tomato_Early_blight                               0.000   0.000  0.000       2
+Tomato_Septoria_leaf_spot                         0.000   0.000  0.000       2
+Tomato__Target_Spot                               0.000   0.000  0.000       2
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.000   0.000  0.000       2
+Tomato_healthy                                    0.000   0.000  0.000       2
+Pepper__bell___healthy                            0.091   0.500  0.154       2
+Chilli __Yellowish                                0.143   0.250  0.182       4
+Chilli__Leaf_Curl_Virus                           0.500   0.250  0.333       4
+Chilli __Whitefly                                 0.333   0.500  0.400       4
+Tomato_Spider_mites_Two_spotted_spider_mite       0.333   0.500  0.400       2
+Tomato_Late_blight                                0.333   1.000  0.500       2
+Tomato__Tomato_mosaic_virus                       0.500   0.500  0.500       2
+Chilli__Damping_Off                               0.500   1.000  0.667       4
+Leaf Blast                                        1.000   0.500  0.667       2
+Tomato_Leaf_Mold                                  0.500   1.000  0.667       2
+Bacterial Leaf Blight                             1.000   1.000  1.000       2
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+      4  Chilli__Veinal_Mottle_Virus -> Tomato_healthy
+      2  Chilli__Anthracnos -> Chilli __Whitefly
+      2  Chilli__Anthracnos -> Chilli __Yellowish
+      2  Chilli__Leaf_Curl_Virus -> Tomato__Tomato_YellowLeaf__Curl_Virus
+      2  Chilli__Leaf_Spot -> Tomato_Leaf_Mold
+      2  Chilli__Leaf_Spot -> Pepper__bell___healthy
+      2  Chilli___healthy -> Chilli __Yellowish
+      2  Healthy Rice Leaf -> Chilli__Damping_Off
+      2  Sheath Blight -> Chilli __Whitefly
+      2  Potato___healthy -> Potato___Early_blight
+      2  Tomato__Target_Spot -> Chilli__Damping_Off
+      2  Tomato_healthy -> Pepper__bell___healthy
+      1  Chilli __Whitefly -> Tomato_Spider_mites_Two_spotted_spider_mite
+      1  Chilli __Whitefly -> Sheath Blight
+      1  Chilli __Yellowish -> Tomato_Late_blight
+
+Saved the report and confusion matrix in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/eval/run_disease__disease_classifier
+
+======================================================================
+Comparison (test split)
+model                                                          top-1   top-3  macro F1
+/T/agri_smoke_u578p1be/run_disease/disease_classifier.tflite  24.32%  45.95%    0.1886
+n/T/agri_smoke_u578p1be/run_disease/disease_classifier.keras  24.32%  45.95%    0.1886
+
+### predict --task disease
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/predict.py --task disease --model /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease/disease_classifier.tflite /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets/PlantVillage_Cleaned/test/Tomato_healthy/pv_4.jpeg
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_disease/disease_classifier.tflite (tflite (ai-edge-litert))
+
+/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets/PlantVillage_Cleaned/test/Tomato_healthy/pv_4.jpeg
+   14.5%  Pepper__bell___healthy  (healthy)
+    8.9%  Tomato_Late_blight  (diseased)
+    8.7%  Tomato_Spider_mites_Two_spotted_spider_mite  (diseased)
+
+
+### train --task crop
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/train.py --task crop --data /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets --out /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop --quick --batch 16
+/Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+
+Task: crop (5 classes)
+Photos: 232 train, 74 valid
+TensorFlow 2.22.0, GPU: no (CPU only, slower)
+Output folder: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop
+
+
+=== Stage 1: train the new top layer (MobileNetV2 frozen) ===
+15/15 - 6s - 430ms/step - accuracy: 0.2414 - loss: 1.8553 - top3: 0.6810 - val_accuracy: 0.3649 - val_loss: 1.5641 - val_top3: 0.7838 - learning_rate: 0.0010
+Best validation accuracy so far: 0.3649
+
+=== Stage 2: fine-tune the last 60 MobileNetV2 layers ===
+15/15 - 8s - 526ms/step - accuracy: 0.3147 - loss: 1.5997 - top3: 0.6767 - val_accuracy: 0.2027 - val_loss: 1.7281 - val_top3: 0.5811 - learning_rate: 3.0000e-05
+/Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/.venv/lib/python3.12/site-packages/keras/src/saving/saving_lib.py:841: UserWarning: Skipping variable loading for optimizer 'adam_1', because it has 46 variables whereas the saved optimizer has 6 variables. 
+  saveable.load_own_variables(store)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Best validation accuracy so far: 0.3649
+
+Exporting TensorFlow Lite for the backend...
+  /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop/crop_classifier.tflite (8714 KB), checked with ai-edge-litert, max difference from Keras 7.5e-07
+
+Scoring the exported .tflite on the test photos, using the backend's own image code...
+  32/74 photos                                        Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop/crop_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: crop, split: test
+Photos: 74
+
+Accuracy (top-1):  33.78%
+Top-3 accuracy:    75.68%
+Macro F1:          0.3185
+
+Per dataset:
+  Chilli_Cleaned            40.62%  (32 photos)
+  PlantVillage_Cleaned      33.33%  (30 photos)
+  Rice_Cleaned_Complete     16.67%  (12 photos)
+
+class                                         precision  recall     f1  photos
+Pepper                                            0.050   0.250  0.083       4
+Rice                                              0.400   0.167  0.235      12
+Tomato                                            0.375   0.300  0.333      20
+Chilli                                            0.481   0.406  0.441      32
+Potato                                            0.500   0.500  0.500       6
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+      9  Chilli -> Tomato
+      9  Chilli -> Pepper
+      7  Tomato -> Chilli
+      4  Rice -> Pepper
+      4  Rice -> Chilli
+      4  Tomato -> Pepper
+      2  Pepper -> Chilli
+      2  Potato -> Pepper
+      2  Tomato -> Rice
+      1  Chilli -> Potato
+      1  Rice -> Tomato
+      1  Rice -> Potato
+      1  Pepper -> Rice
+      1  Potato -> Chilli
+      1  Tomato -> Potato
+
+Saved the report and confusion matrix in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop
+
+======================================================================
+Done in 0 min. Test accuracy 33.8% (top-3 75.7%, macro F1 0.319) on 74 photos.
+Everything is in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop
+To put this model into the app's backend:
+  python Codes/copy_to_backend.py "/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop"
+======================================================================
+
+### evaluate --task crop
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/evaluate.py --task crop --data /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets --model /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop/crop_classifier.tflite --model /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop/crop_classifier.keras --out /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/eval
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+
+======================================================================
+Evaluating /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop/crop_classifier.tflite
+  32/74 photos                                        Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop/crop_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: crop, split: test
+Photos: 74
+
+Accuracy (top-1):  33.78%
+Top-3 accuracy:    75.68%
+Macro F1:          0.3185
+
+Per dataset:
+  Chilli_Cleaned            40.62%  (32 photos)
+  PlantVillage_Cleaned      33.33%  (30 photos)
+  Rice_Cleaned_Complete     16.67%  (12 photos)
+
+class                                         precision  recall     f1  photos
+Pepper                                            0.050   0.250  0.083       4
+Rice                                              0.400   0.167  0.235      12
+Tomato                                            0.375   0.300  0.333      20
+Chilli                                            0.481   0.406  0.441      32
+Potato                                            0.500   0.500  0.500       6
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+      9  Chilli -> Tomato
+      9  Chilli -> Pepper
+      7  Tomato -> Chilli
+      4  Rice -> Pepper
+      4  Rice -> Chilli
+      4  Tomato -> Pepper
+      2  Pepper -> Chilli
+      2  Potato -> Pepper
+      2  Tomato -> Rice
+      1  Chilli -> Potato
+      1  Rice -> Tomato
+      1  Rice -> Potato
+      1  Pepper -> Rice
+      1  Potato -> Chilli
+      1  Tomato -> Potato
+
+Saved the report and confusion matrix in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/eval/run_crop__crop_classifier
+
+======================================================================
+Evaluating /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop/crop_classifier.keras
+  32/74 photos                                        Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop/crop_classifier.keras
+Runs as: keras
+Task: crop, split: test
+Photos: 74
+
+Accuracy (top-1):  33.78%
+Top-3 accuracy:    75.68%
+Macro F1:          0.3185
+
+Per dataset:
+  Chilli_Cleaned            40.62%  (32 photos)
+  PlantVillage_Cleaned      33.33%  (30 photos)
+  Rice_Cleaned_Complete     16.67%  (12 photos)
+
+class                                         precision  recall     f1  photos
+Pepper                                            0.050   0.250  0.083       4
+Rice                                              0.400   0.167  0.235      12
+Tomato                                            0.375   0.300  0.333      20
+Chilli                                            0.481   0.406  0.441      32
+Potato                                            0.500   0.500  0.500       6
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+      9  Chilli -> Tomato
+      9  Chilli -> Pepper
+      7  Tomato -> Chilli
+      4  Rice -> Pepper
+      4  Rice -> Chilli
+      4  Tomato -> Pepper
+      2  Pepper -> Chilli
+      2  Potato -> Pepper
+      2  Tomato -> Rice
+      1  Chilli -> Potato
+      1  Rice -> Tomato
+      1  Rice -> Potato
+      1  Pepper -> Rice
+      1  Potato -> Chilli
+      1  Tomato -> Potato
+
+Saved the report and confusion matrix in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/eval/run_crop__crop_classifier
+
+======================================================================
+Comparison (test split)
+model                                                          top-1   top-3  macro F1
+0000gn/T/agri_smoke_u578p1be/run_crop/crop_classifier.tflite  33.78%  75.68%    0.3185
+00000gn/T/agri_smoke_u578p1be/run_crop/crop_classifier.keras  33.78%  75.68%    0.3185
+
+### predict --task crop
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/predict.py --task crop --model /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop/crop_classifier.tflite /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets/PlantVillage_Cleaned/test/Tomato_healthy/pv_4.jpeg
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/run_crop/crop_classifier.tflite (tflite (ai-edge-litert))
+
+/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/Datasets/PlantVillage_Cleaned/test/Tomato_healthy/pv_4.jpeg
+   29.4%  Tomato
+   23.6%  Chilli
+   23.5%  Rice
+
+
+### export_tflite on K-Hai's model
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/export_tflite.py /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/urban_agri_care_finetuned.keras /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/old_model.tflite
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Saved /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_u578p1be/old_model.tflite (8831 KB). Checked with ai-edge-litert: max difference from Keras 2.2e-06
+
+============================================================
+  PASS  prepare_datasets from the raw downloads
+  PASS  no photo group is in two splits
+  PASS  rice aug copies left out
+  PASS  nested PlantVillage copy ignored
+  PASS  check_dataset --full
+  PASS  broken photo and test duplicate were excluded
+  PASS  train --task disease
+  PASS  disease: backend files present with the right class order
+  PASS  evaluate --task disease
+  PASS  predict --task disease
+  PASS  train --task crop
+  PASS  crop: backend files present with the right class order
+  PASS  evaluate --task crop
+  PASS  predict --task crop
+  PASS  export_tflite on K-Hai's model
+============================================================
+All steps passed: the code is ready for the real Datasets folder.

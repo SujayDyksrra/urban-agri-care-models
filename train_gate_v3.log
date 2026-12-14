@@ -1,0 +1,47 @@
+supported_leaf: [3900, 832, 832]  not_leaf: [5338, 1145, 1145] other_plant_leaf: [1508, 321, 321] (train/valid/test), 91 non-leaf categories; left out: ['background_google', 'bonsai', 'butterfly', 'dragonfly', 'faces_easy', 'joshua_tree', 'lotus', 'mayfly', 'strawberry', 'sunflower', 'water_lilly']
+/Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/6
+336/336 - 135s - 401ms/step - accuracy: 0.9263 - loss: 0.2295 - val_accuracy: 0.9800 - val_loss: 0.0756
+Epoch 2/6
+336/336 - 133s - 397ms/step - accuracy: 0.9731 - loss: 0.1029 - val_accuracy: 0.9817 - val_loss: 0.0661
+Epoch 3/6
+336/336 - 134s - 399ms/step - accuracy: 0.9761 - loss: 0.0857 - val_accuracy: 0.9826 - val_loss: 0.0573
+Epoch 4/6
+336/336 - 134s - 399ms/step - accuracy: 0.9808 - loss: 0.0731 - val_accuracy: 0.9852 - val_loss: 0.0502
+Epoch 5/6
+336/336 - 151s - 450ms/step - accuracy: 0.9792 - loss: 0.0675 - val_accuracy: 0.9865 - val_loss: 0.0462
+Epoch 6/6
+336/336 - 151s - 448ms/step - accuracy: 0.9820 - loss: 0.0637 - val_accuracy: 0.9878 - val_loss: 0.0381
+Epoch 1/6
+336/336 - 158s - 471ms/step - accuracy: 0.9848 - loss: 0.0541 - val_accuracy: 0.9874 - val_loss: 0.0315
+Epoch 2/6
+336/336 - 153s - 454ms/step - accuracy: 0.9874 - loss: 0.0415 - val_accuracy: 0.9943 - val_loss: 0.0188
+Epoch 3/6
+336/336 - 155s - 463ms/step - accuracy: 0.9919 - loss: 0.0278 - val_accuracy: 0.9922 - val_loss: 0.0254
+Epoch 4/6
+336/336 - 163s - 485ms/step - accuracy: 0.9933 - loss: 0.0236 - val_accuracy: 0.9948 - val_loss: 0.0192
+Epoch 5/6
+336/336 - 154s - 458ms/step - accuracy: 0.9922 - loss: 0.0237 - val_accuracy: 0.9909 - val_loss: 0.0254
+Epoch 6/6
+336/336 - 162s - 481ms/step - accuracy: 0.9944 - loss: 0.0195 - val_accuracy: 0.9930 - val_loss: 0.0191
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+
+Gate model: /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/gate_20261214-0855/gate_classifier.tflite
+Test photos: 832 supported_leaf, 1145 not_leaf, 321 other_plant_leaf (91 non-leaf categories)
+
+Threshold on P(not a supported leaf), picked on validation (<= 1% of supported leaves rejected): 0.60
+  test accuracy (supported or not): 99.17%
+  false accept rate:  0.34%  (unsupported photos let through as a supported leaf)
+    of which not_leaf: 0.26%
+    of which other_plant_leaf: 0.62%
+  false reject rate:  1.68%  (supported leaves turned away)
+
+At the plain 0.5 threshold: accuracy 99.17%, false accept 0.27%, false reject 1.80%
+
+Per class (top-1 label):
+  supported_leaf     98.20% of its test photos labelled correctly
+  not_leaf           99.65% of its test photos labelled correctly
+  other_plant_leaf   99.38% of its test photos labelled correctly
+
+Done in 30 min. Everything is in /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/gate_20261214-0855

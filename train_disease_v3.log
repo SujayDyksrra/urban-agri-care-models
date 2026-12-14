@@ -1,0 +1,166 @@
+
+Task: disease (26 classes)
+Photos: 27069 train, 5635 valid
+TensorFlow 2.22.0, GPU: no (CPU only, slower)
+Output folder: /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/disease_20261214-0358
+
+
+=== Stage 1: train the new top layer (MobileNetV2 frozen) ===
+/Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/10
+846/846 - 390s - 461ms/step - accuracy: 0.7410 - loss: 1.3919 - top3: 0.9153 - val_accuracy: 0.8355 - val_loss: 1.1780 - val_top3: 0.9657 - learning_rate: 0.0010
+Epoch 2/10
+846/846 - 395s - 466ms/step - accuracy: 0.8389 - loss: 1.1431 - top3: 0.9672 - val_accuracy: 0.8522 - val_loss: 1.1168 - val_top3: 0.9704 - learning_rate: 0.0010
+Epoch 3/10
+846/846 - 376s - 444ms/step - accuracy: 0.8559 - loss: 1.0948 - top3: 0.9732 - val_accuracy: 0.8531 - val_loss: 1.0994 - val_top3: 0.9757 - learning_rate: 0.0010
+Epoch 4/10
+846/846 - 386s - 456ms/step - accuracy: 0.8674 - loss: 1.0736 - top3: 0.9764 - val_accuracy: 0.8547 - val_loss: 1.0995 - val_top3: 0.9723 - learning_rate: 0.0010
+Epoch 5/10
+846/846 - 353s - 417ms/step - accuracy: 0.8724 - loss: 1.0568 - top3: 0.9785 - val_accuracy: 0.8614 - val_loss: 1.0811 - val_top3: 0.9764 - learning_rate: 0.0010
+Epoch 6/10
+846/846 - 347s - 410ms/step - accuracy: 0.8761 - loss: 1.0476 - top3: 0.9803 - val_accuracy: 0.8561 - val_loss: 1.0867 - val_top3: 0.9748 - learning_rate: 0.0010
+Epoch 7/10
+846/846 - 352s - 416ms/step - accuracy: 0.8832 - loss: 1.0369 - top3: 0.9812 - val_accuracy: 0.8724 - val_loss: 1.0638 - val_top3: 0.9769 - learning_rate: 0.0010
+Epoch 8/10
+846/846 - 348s - 411ms/step - accuracy: 0.8806 - loss: 1.0406 - top3: 0.9807 - val_accuracy: 0.8783 - val_loss: 1.0550 - val_top3: 0.9783 - learning_rate: 0.0010
+Epoch 9/10
+846/846 - 358s - 423ms/step - accuracy: 0.8830 - loss: 1.0301 - top3: 0.9808 - val_accuracy: 0.8694 - val_loss: 1.0690 - val_top3: 0.9762 - learning_rate: 0.0010
+Epoch 10/10
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 0.0003000000142492354.
+846/846 - 350s - 414ms/step - accuracy: 0.8845 - loss: 1.0282 - top3: 0.9822 - val_accuracy: 0.8697 - val_loss: 1.0752 - val_top3: 0.9716 - learning_rate: 0.0010
+Best validation accuracy so far: 0.8783
+
+=== Stage 2: fine-tune the last 60 MobileNetV2 layers ===
+Epoch 1/25
+846/846 - 463s - 548ms/step - accuracy: 0.8935 - loss: 1.0025 - top3: 0.9843 - val_accuracy: 0.9052 - val_loss: 0.9628 - val_top3: 0.9858 - learning_rate: 3.0000e-05
+Epoch 2/25
+846/846 - 498s - 588ms/step - accuracy: 0.9231 - loss: 0.9177 - top3: 0.9919 - val_accuracy: 0.9113 - val_loss: 0.9420 - val_top3: 0.9878 - learning_rate: 3.0000e-05
+Epoch 3/25
+846/846 - 524s - 620ms/step - accuracy: 0.9396 - loss: 0.8750 - top3: 0.9945 - val_accuracy: 0.9393 - val_loss: 0.8760 - val_top3: 0.9941 - learning_rate: 3.0000e-05
+Epoch 4/25
+846/846 - 464s - 549ms/step - accuracy: 0.9513 - loss: 0.8413 - top3: 0.9960 - val_accuracy: 0.9414 - val_loss: 0.8592 - val_top3: 0.9934 - learning_rate: 3.0000e-05
+Epoch 5/25
+846/846 - 472s - 558ms/step - accuracy: 0.9543 - loss: 0.8254 - top3: 0.9967 - val_accuracy: 0.9427 - val_loss: 0.8497 - val_top3: 0.9954 - learning_rate: 3.0000e-05
+Epoch 6/25
+846/846 - 469s - 554ms/step - accuracy: 0.9627 - loss: 0.8024 - top3: 0.9977 - val_accuracy: 0.9487 - val_loss: 0.8335 - val_top3: 0.9966 - learning_rate: 3.0000e-05
+Epoch 7/25
+846/846 - 467s - 552ms/step - accuracy: 0.9668 - loss: 0.7841 - top3: 0.9986 - val_accuracy: 0.9443 - val_loss: 0.8359 - val_top3: 0.9945 - learning_rate: 3.0000e-05
+Epoch 8/25
+846/846 - 455s - 538ms/step - accuracy: 0.9716 - loss: 0.7717 - top3: 0.9987 - val_accuracy: 0.9615 - val_loss: 0.7944 - val_top3: 0.9975 - learning_rate: 3.0000e-05
+Epoch 9/25
+846/846 - 458s - 541ms/step - accuracy: 0.9739 - loss: 0.7606 - top3: 0.9989 - val_accuracy: 0.9610 - val_loss: 0.7920 - val_top3: 0.9965 - learning_rate: 3.0000e-05
+Epoch 10/25
+846/846 - 457s - 540ms/step - accuracy: 0.9763 - loss: 0.7506 - top3: 0.9990 - val_accuracy: 0.9560 - val_loss: 0.7966 - val_top3: 0.9966 - learning_rate: 3.0000e-05
+Epoch 11/25
+846/846 - 464s - 548ms/step - accuracy: 0.9778 - loss: 0.7444 - top3: 0.9989 - val_accuracy: 0.9629 - val_loss: 0.7725 - val_top3: 0.9991 - learning_rate: 3.0000e-05
+Epoch 12/25
+846/846 - 455s - 538ms/step - accuracy: 0.9785 - loss: 0.7376 - top3: 0.9992 - val_accuracy: 0.9595 - val_loss: 0.7822 - val_top3: 0.9973 - learning_rate: 3.0000e-05
+Epoch 13/25
+846/846 - 455s - 538ms/step - accuracy: 0.9814 - loss: 0.7287 - top3: 0.9997 - val_accuracy: 0.9657 - val_loss: 0.7621 - val_top3: 0.9984 - learning_rate: 3.0000e-05
+Epoch 14/25
+846/846 - 452s - 535ms/step - accuracy: 0.9824 - loss: 0.7228 - top3: 0.9995 - val_accuracy: 0.9638 - val_loss: 0.7646 - val_top3: 0.9982 - learning_rate: 3.0000e-05
+Epoch 15/25
+846/846 - 456s - 539ms/step - accuracy: 0.9842 - loss: 0.7172 - top3: 0.9997 - val_accuracy: 0.9672 - val_loss: 0.7502 - val_top3: 0.9988 - learning_rate: 3.0000e-05
+Epoch 16/25
+846/846 - 447s - 529ms/step - accuracy: 0.9847 - loss: 0.7134 - top3: 0.9995 - val_accuracy: 0.9627 - val_loss: 0.7633 - val_top3: 0.9982 - learning_rate: 3.0000e-05
+Epoch 17/25
+846/846 - 463s - 547ms/step - accuracy: 0.9858 - loss: 0.7090 - top3: 0.9998 - val_accuracy: 0.9741 - val_loss: 0.7335 - val_top3: 0.9991 - learning_rate: 3.0000e-05
+Epoch 18/25
+846/846 - 538s - 636ms/step - accuracy: 0.9861 - loss: 0.7052 - top3: 0.9996 - val_accuracy: 0.9675 - val_loss: 0.7509 - val_top3: 0.9988 - learning_rate: 3.0000e-05
+Epoch 19/25
+
+Epoch 19: ReduceLROnPlateau reducing learning rate to 8.999999772640877e-06.
+846/846 - 522s - 618ms/step - accuracy: 0.9888 - loss: 0.6998 - top3: 0.9998 - val_accuracy: 0.9746 - val_loss: 0.7358 - val_top3: 0.9988 - learning_rate: 3.0000e-05
+Epoch 20/25
+846/846 - 477s - 563ms/step - accuracy: 0.9937 - loss: 0.6804 - top3: 0.9999 - val_accuracy: 0.9791 - val_loss: 0.7194 - val_top3: 0.9995 - learning_rate: 9.0000e-06
+Epoch 21/25
+846/846 - 513s - 606ms/step - accuracy: 0.9944 - loss: 0.6776 - top3: 0.9999 - val_accuracy: 0.9814 - val_loss: 0.7136 - val_top3: 0.9993 - learning_rate: 9.0000e-06
+Epoch 22/25
+846/846 - 887s - 1s/step - accuracy: 0.9946 - loss: 0.6763 - top3: 1.0000 - val_accuracy: 0.9794 - val_loss: 0.7099 - val_top3: 0.9993 - learning_rate: 9.0000e-06
+Epoch 23/25
+846/846 - 1229s - 1s/step - accuracy: 0.9942 - loss: 0.6749 - top3: 1.0000 - val_accuracy: 0.9764 - val_loss: 0.7179 - val_top3: 0.9995 - learning_rate: 9.0000e-06
+Epoch 24/25
+846/846 - 515s - 608ms/step - accuracy: 0.9952 - loss: 0.6738 - top3: 1.0000 - val_accuracy: 0.9801 - val_loss: 0.7081 - val_top3: 0.9995 - learning_rate: 9.0000e-06
+Epoch 25/25
+846/846 - 471s - 556ms/step - accuracy: 0.9950 - loss: 0.6727 - top3: 1.0000 - val_accuracy: 0.9814 - val_loss: 0.7072 - val_top3: 0.9991 - learning_rate: 9.0000e-06
+Best validation accuracy so far: 0.9814
+
+Exporting TensorFlow Lite for the backend...
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+  /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/disease_20261214-0358/disease_classifier.tflite (8819 KB), checked with ai-edge-litert, max difference from Keras 5.4e-07
+
+Scoring the exported .tflite on the test photos, using the backend's own image code...
+  32/5633 photos  672/5633 photos  1312/5633 photos  1952/5633 photos  2592/5633 photos  3232/5633 photos  3872/5633 photos  4512/5633 photos  5152/5633 photos                                        Model: /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/disease_20261214-0358/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 5633
+
+Accuracy (top-1):  98.40%
+Top-3 accuracy:    99.80%
+Macro F1:          0.9839
+
+Per dataset:
+  Chilli_Cleaned            98.84%  (1295 photos)
+  PlantVillage_Cleaned      98.14%  (3125 photos)
+  Rice_Cleaned_Complete     98.60%  (1213 photos)
+
+Healthy vs diseased correct: 99.79%
+Diseased leaves called healthy: 9 of 4625 (0.2%)
+Right crop:                  99.88%
+
+class                                         precision  recall     f1  photos
+Tomato__Tomato_mosaic_virus                       0.918   1.000  0.957      56
+Tomato_Early_blight                               0.986   0.933  0.959     150
+Tomato__Target_Spot                               0.945   0.981  0.963     211
+Leaf Blast                                        0.946   0.995  0.970     194
+Tomato_Spider_mites_Two_spotted_spider_mite       0.972   0.968  0.970     251
+Tomato_Septoria_leaf_spot                         0.967   0.977  0.972     266
+Brown Spot                                        0.990   0.955  0.972     201
+Tomato_Bacterial_spot                             0.981   0.972  0.976     319
+Tomato_Late_blight                                0.966   0.989  0.977     285
+Bacterial Leaf Blight                             0.989   0.974  0.982     193
+Tomato_Leaf_Mold                                  0.993   0.972  0.982     143
+Chilli__Leaf_Spot                                 0.988   0.979  0.984     335
+Chilli__Leaf_Curl_Virus                           0.981   0.987  0.984     319
+Tomato_healthy                                    0.975   1.000  0.988     238
+Tomato__Tomato_YellowLeaf__Curl_Virus             1.000   0.977  0.988     481
+Potato___Late_blight                              1.000   0.980  0.990     150
+Chilli___healthy                                  0.993   0.990  0.991     287
+Leaf scald                                        0.995   0.990  0.992     194
+Chilli__Anthracnos                                1.000   0.990  0.995      97
+Pepper__bell___Bacterial_spot                     0.993   1.000  0.997     150
+Potato___Early_blight                             0.993   1.000  0.997     150
+Healthy Rice Leaf                                 0.995   1.000  0.998     208
+Sheath Blight                                     0.996   1.000  0.998     223
+Chilli__Veinal_Mottle_Virus                       1.000   1.000  1.000     257
+Pepper__bell___healthy                            1.000   1.000  1.000     222
+Potato___healthy                                  1.000   1.000  1.000      53
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+      5  Brown Spot -> Leaf Blast
+      5  Tomato_Bacterial_spot -> Tomato_Septoria_leaf_spot
+      4  Tomato_Spider_mites_Two_spotted_spider_mite -> Tomato__Target_Spot
+      4  Tomato__Tomato_YellowLeaf__Curl_Virus -> Tomato_Bacterial_spot
+      3  Chilli__Leaf_Curl_Virus -> Chilli__Leaf_Spot
+      3  Chilli__Leaf_Spot -> Chilli__Leaf_Curl_Virus
+      3  Chilli___healthy -> Chilli__Leaf_Curl_Virus
+      3  Bacterial Leaf Blight -> Leaf Blast
+      3  Potato___Late_blight -> Tomato_Late_blight
+      3  Tomato_Early_blight -> Tomato__Target_Spot
+      3  Tomato_Early_blight -> Tomato_Late_blight
+      3  Tomato_Septoria_leaf_spot -> Tomato__Target_Spot
+      3  Tomato__Tomato_YellowLeaf__Curl_Virus -> Tomato__Tomato_mosaic_virus
+      3  Tomato__Tomato_YellowLeaf__Curl_Virus -> Tomato_Spider_mites_Two_spotted_spider_mite
+      2  Brown Spot -> Bacterial Leaf Blight
+
+Saved the report and confusion matrix in /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/disease_20261214-0358
+
+======================================================================
+Done in 279 min. Test accuracy 98.4% (top-3 99.8%, macro F1 0.984) on 5633 photos.
+Everything is in /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/disease_20261214-0358
+To put this model into the app's backend:
+  python Codes/copy_to_backend.py "/Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/disease_20261214-0358"
+======================================================================

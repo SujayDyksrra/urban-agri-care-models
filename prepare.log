@@ -1,0 +1,62 @@
+Chilli_Cleaned: reading /Users/sujaydyksrra/Desktop/SEM 3/WORKSHOP/DATASET/Chilli Plant Diseases Dataset
+  leaving out Chilli __Whitefly (--drop)
+  leaving out Chilli __Yellowish (--drop)
+  leaving out Chilli__Damping_Off (--drop)
+Rice_Cleaned_Complete: reading /Users/sujaydyksrra/Desktop/SEM 3/WORKSHOP/DATASET/Rice_Leaf_AUG
+PlantVillage_Cleaned: reading /Users/sujaydyksrra/Desktop/SEM 3/WORKSHOP/DATASET/archive/PlantVillage
+Extra photos: reading /Users/sujaydyksrra/Desktop/SEM 3/WORKSHOP/DATASET/extra
+
+dataset/class                                              groups  train  valid  test  dupes aug out
+Chilli_Cleaned/Chilli__Anthracnos                             303    294     45    45    100       0
+Chilli_Cleaned/Chilli__Leaf_Curl_Virus                        171    356     26    26     26       0
+Chilli_Cleaned/Chilli__Leaf_Spot                              180    358     27    27     20       0
+Chilli_Cleaned/Chilli__Veinal_Mottle_Virus                   1716   1202    257   257    304       0
+Chilli_Cleaned/Chilli___healthy                              1487   1282    223   223     86       0
+Rice_Cleaned_Complete/Bacterial Leaf Blight                    89     63     13    13      0     547
+Rice_Cleaned_Complete/Brown Spot                              141     99     21    21      9     496
+Rice_Cleaned_Complete/Healthy Rice Leaf                       184    128     28    28      3     466
+Rice_Cleaned_Complete/Leaf Blast                               93     65     14    14     15     526
+Rice_Cleaned_Complete/Leaf scald                               76     54     11    11      0     552
+Rice_Cleaned_Complete/Sheath Blight                           284    198     43    43      4     344
+PlantVillage_Cleaned/Pepper__bell___Bacterial_spot            997    697    150   150      0       0
+PlantVillage_Cleaned/Pepper__bell___healthy                  1478   1034    222   222      0       0
+PlantVillage_Cleaned/Potato___Early_blight                   1000    700    150   150      0       0
+PlantVillage_Cleaned/Potato___Late_blight                    1000    700    150   150      0       0
+PlantVillage_Cleaned/Potato___healthy                         152    106     23    23      0       0
+PlantVillage_Cleaned/Tomato_Bacterial_spot                   2127   1489    319   319      0       0
+PlantVillage_Cleaned/Tomato_Early_blight                     1000    700    150   150      0       0
+PlantVillage_Cleaned/Tomato_Late_blight                      1901   1331    285   285      8       0
+PlantVillage_Cleaned/Tomato_Leaf_Mold                         952    666    143   143      0       0
+PlantVillage_Cleaned/Tomato_Septoria_leaf_spot               1771   1239    266   266      0       0
+PlantVillage_Cleaned/Tomato_Spider_mites_Two_spotted_spider_mite   1676   1174    251   251      0       0
+PlantVillage_Cleaned/Tomato__Target_Spot                     1404    982    211   211      0       0
+PlantVillage_Cleaned/Tomato__Tomato_YellowLeaf__Curl_Virus   3208   2246    481   481      0       0
+PlantVillage_Cleaned/Tomato__Tomato_mosaic_virus              373    261     56    56      0       0
+PlantVillage_Cleaned/Tomato_healthy                          1585   1109    238   238      6       0
+Chilli_Cleaned/Chilli__Anthracnos (extra)                     347    243     52    52      0       0
+Chilli_Cleaned/Chilli__Leaf_Curl_Virus (extra)               1951   1365    293   293      8       0
+Chilli_Cleaned/Chilli__Leaf_Spot (extra)                     2050   1434    308   308    215       0
+Chilli_Cleaned/Chilli___healthy (extra)                       432    302     65    65      0       0
+PlantVillage_Cleaned/Potato___healthy (extra)                 200    140     30    30      1       0
+TOTAL                                                              22017   4551  4551
+
+Left out (--drop): Chilli __Whitefly, Chilli __Yellowish, Chilli__Damping_Off
+  copied 2000/31119
+  copied 4000/31119
+  copied 6000/31119
+  copied 8000/31119
+  copied 10000/31119
+  copied 12000/31119
+  copied 14000/31119
+  copied 16000/31119
+  copied 18000/31119
+  copied 20000/31119
+  copied 22000/31119
+  copied 24000/31119
+  copied 26000/31119
+  copied 28000/31119
+  copied 30000/31119
+Wrote /Users/sujaydyksrra/UrbanAgriCare_local/Datasets/dropped_classes.txt: 3 classes left out
+
+Copied 31119 photos into /Users/sujaydyksrra/UrbanAgriCare_local/Datasets. Manifest: /Users/sujaydyksrra/UrbanAgriCare_local/Datasets/split_manifest.csv. Description: /Users/sujaydyksrra/UrbanAgriCare_local/Datasets/README.md
+Next: python Codes/check_dataset.py --full

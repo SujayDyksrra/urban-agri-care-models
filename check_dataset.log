@@ -1,0 +1,62 @@
+Datasets folder: /Users/sujaydyksrra/UrbanAgriCare_local/Datasets
+Layout OK: 3 datasets, train/valid/test each, 26 classes matching the backend (3 dropped: Chilli __Whitefly, Chilli __Yellowish, Chilli__Damping_Off).
+
+class                                         crop     train  valid   test
+Bacterial Leaf Blight                         Rice        63     13     13
+Brown Spot                                    Rice        99     21     21
+Chilli__Anthracnos                            Chilli     537     97     97
+Chilli__Leaf_Curl_Virus                       Chilli    1721    319    319
+Chilli__Leaf_Spot                             Chilli    1792    335    335
+Chilli__Veinal_Mottle_Virus                   Chilli    1202    257    257
+Chilli___healthy                              Chilli    1584    288    288
+Healthy Rice Leaf                             Rice       128     28     28
+Leaf Blast                                    Rice        65     14     14
+Leaf scald                                    Rice        54     11     11
+Pepper__bell___Bacterial_spot                 Pepper     697    150    150
+Pepper__bell___healthy                        Pepper    1034    222    222
+Potato___Early_blight                         Potato     700    150    150
+Potato___Late_blight                          Potato     700    150    150
+Potato___healthy                              Potato     246     53     53
+Sheath Blight                                 Rice       198     43     43
+Tomato_Bacterial_spot                         Tomato    1489    319    319
+Tomato_Early_blight                           Tomato     700    150    150
+Tomato_Late_blight                            Tomato    1331    285    285
+Tomato_Leaf_Mold                              Tomato     666    143    143
+Tomato_Septoria_leaf_spot                     Tomato    1239    266    266
+Tomato_Spider_mites_Two_spotted_spider_mite   Tomato    1174    251    251
+Tomato__Target_Spot                           Tomato     982    211    211
+Tomato__Tomato_YellowLeaf__Curl_Virus         Tomato    2246    481    481
+Tomato__Tomato_mosaic_virus                   Tomato     261     56     56
+Tomato_healthy                                Tomato    1109    238    238
+TOTAL                                                  22017   4551   4551
+
+Largest / smallest training class: 42x (train.py balances this with class weights)
+
+Opening every photo (this takes a few minutes)...
+  2000/31119
+  4000/31119
+  6000/31119
+  8000/31119
+  10000/31119
+  12000/31119
+  14000/31119
+  16000/31119
+  18000/31119
+  20000/31119
+  22000/31119
+  24000/31119
+  26000/31119
+  28000/31119
+  30000/31119
+Broken photos (TensorFlow can't open them): 0
+Same photo in two splits (leaks into test results): 1 groups
+  train/Chilli__Leaf_Curl_Virus  |  test/Chilli___healthy
+Same photo in two different classes (labelling mistake): 1 groups
+  train/Chilli__Leaf_Curl_Virus: images (6).jpg  |  test/Chilli___healthy: Cabai sehat070.jpg
+
+Warnings:
+  - Some identical photos sit in different class folders; fix those labels by hand
+
+Wrote 1 paths to /Users/sujaydyksrra/UrbanAgriCare_local/Datasets/bad_images.txt; training and evaluation will skip them.
+
+Result: READY to train.

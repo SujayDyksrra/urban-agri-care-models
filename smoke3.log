@@ -1,0 +1,779 @@
+
+### prepare_datasets from the raw downloads
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/prepare_datasets.py --raw /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/RAW --out /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets
+Chilli_Cleaned: reading /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/RAW/Chilli Plant Diseases Dataset
+Rice_Cleaned_Complete: reading /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/RAW/Rice_Leaf_AUG
+PlantVillage_Cleaned: reading /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/RAW/archive/PlantVillage
+Extra photos: reading /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/RAW/extra
+
+dataset/class                                              groups  train  valid  test  dupes aug out
+Chilli_Cleaned/Chilli __Whitefly                               24     25      4     4      0       0
+Chilli_Cleaned/Chilli __Yellowish                              24     24      4     4      0       0
+Chilli_Cleaned/Chilli__Anthracnos                              24     24      4     4      0       0
+Chilli_Cleaned/Chilli__Damping_Off                             24     24      4     4      0       0
+Chilli_Cleaned/Chilli__Leaf_Curl_Virus                         24     23      4     4      0       0
+Chilli_Cleaned/Chilli__Leaf_Spot                               24     24      4     4      0       0
+Chilli_Cleaned/Chilli__Veinal_Mottle_Virus                     24     23      4     4      0       0
+Chilli_Cleaned/Chilli___healthy                                24     24      4     4      0       0
+Rice_Cleaned_Complete/Bacterial Leaf Blight                    12      8      2     2      0      12
+Rice_Cleaned_Complete/Brown Spot                               12      8      2     2      0      12
+Rice_Cleaned_Complete/Healthy Rice Leaf                        12      8      2     2      0      12
+Rice_Cleaned_Complete/Leaf Blast                               12      8      2     2      0      12
+Rice_Cleaned_Complete/Leaf scald                               12      8      2     2      0      12
+Rice_Cleaned_Complete/Sheath Blight                            12      8      2     2      0      12
+PlantVillage_Cleaned/Pepper__bell___Bacterial_spot             12      8      2     2      0       0
+PlantVillage_Cleaned/Pepper__bell___healthy                    12      8      2     2      0       0
+PlantVillage_Cleaned/Potato___Early_blight                     12      8      2     2      0       0
+PlantVillage_Cleaned/Potato___Late_blight                      12      8      2     2      0       0
+PlantVillage_Cleaned/Potato___healthy                          12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Bacterial_spot                     12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Early_blight                       12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Late_blight                        12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Leaf_Mold                          12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Septoria_leaf_spot                 12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Spider_mites_Two_spotted_spider_mite     12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato__Target_Spot                       12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato__Tomato_YellowLeaf__Curl_Virus     12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato__Tomato_mosaic_virus               12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_healthy                            12      8      2     2      0       0
+Rice_Cleaned_Complete/Leaf Blast (extra)                        7      5      1     1      0       0
+PlantVillage_Cleaned/Potato___healthy (extra)                   6      4      1     1      1       0
+TOTAL                                                                368     76    76
+
+Classes with fewer than 50 distinct photos (expect weaker, noisier results): Bacterial Leaf Blight (12), Brown Spot (12), Chilli __Whitefly (24), Chilli __Yellowish (24), Chilli__Anthracnos (24), Chilli__Damping_Off (24), Chilli__Leaf_Curl_Virus (24), Chilli__Leaf_Spot (24), Chilli__Veinal_Mottle_Virus (24), Chilli___healthy (24), Healthy Rice Leaf (12), Leaf Blast (19), Leaf scald (12), Pepper__bell___Bacterial_spot (12), Pepper__bell___healthy (12), Potato___Early_blight (12), Potato___Late_blight (12), Potato___healthy (18), Sheath Blight (12), Tomato_Bacterial_spot (12), Tomato_Early_blight (12), Tomato_Late_blight (12), Tomato_Leaf_Mold (12), Tomato_Septoria_leaf_spot (12), Tomato_Spider_mites_Two_spotted_spider_mite (12), Tomato__Target_Spot (12), Tomato__Tomato_YellowLeaf__Curl_Virus (12), Tomato__Tomato_mosaic_virus (12), Tomato_healthy (12)
+
+Copied 520 photos into /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets. Manifest: /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets/split_manifest.csv. Description: /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets/README.md
+Next: python Codes/check_dataset.py --full
+Stand-in dataset: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets
+
+### check_dataset --full
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/check_dataset.py --data /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets --full --report /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/dataset_check.txt --min-per-class 1
+Datasets folder: /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets
+Layout OK: 3 datasets, train/valid/test each, 29 classes matching the backend.
+
+class                                         crop     train  valid   test
+Bacterial Leaf Blight                         Rice         8      2      2
+Brown Spot                                    Rice         9      2      2
+Chilli __Whitefly                             Chilli      25      4      4
+Chilli __Yellowish                            Chilli      24      4      4
+Chilli__Anthracnos                            Chilli      24      4      4
+Chilli__Damping_Off                           Chilli      24      4      4
+Chilli__Leaf_Curl_Virus                       Chilli      23      4      4
+Chilli__Leaf_Spot                             Chilli      24      4      4
+Chilli__Veinal_Mottle_Virus                   Chilli      23      4      4
+Chilli___healthy                              Chilli      24      4      4
+Healthy Rice Leaf                             Rice         8      2      2
+Leaf Blast                                    Rice        13      3      4
+Leaf scald                                    Rice         8      2      2
+Pepper__bell___Bacterial_spot                 Pepper       8      2      2
+Pepper__bell___healthy                        Pepper       8      2      2
+Potato___Early_blight                         Potato       8      2      2
+Potato___Late_blight                          Potato       8      2      2
+Potato___healthy                              Potato      12      3      3
+Sheath Blight                                 Rice         8      2      2
+Tomato_Bacterial_spot                         Tomato       8      2      2
+Tomato_Early_blight                           Tomato       8      2      2
+Tomato_Late_blight                            Tomato       8      2      2
+Tomato_Leaf_Mold                              Tomato       8      2      2
+Tomato_Septoria_leaf_spot                     Tomato       8      2      2
+Tomato_Spider_mites_Two_spotted_spider_mite   Tomato       8      2      2
+Tomato__Target_Spot                           Tomato       8      2      2
+Tomato__Tomato_YellowLeaf__Curl_Virus         Tomato       8      2      2
+Tomato__Tomato_mosaic_virus                   Tomato       8      2      2
+Tomato_healthy                                Tomato       8      2      2
+TOTAL                                                    369     76     77
+
+Largest / smallest training class: 3x (train.py balances this with class weights)
+
+Opening every photo (this takes a few minutes)...
+Broken photos (TensorFlow can't open them): 1
+  /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets/Rice_Cleaned_Complete/train/Brown Spot/broken.jpg
+Same photo in two splits (leaks into test results): 1 groups
+  train/Leaf Blast  |  test/Leaf Blast
+Same photo in two different classes (labelling mistake): 0 groups
+
+Warnings:
+  - 29 classes have fewer than 10 test photos, so their test scores are noisy: Bacterial Leaf Blight, Brown Spot, Chilli __Whitefly, Chilli __Yellowish, Chilli__Anthracnos, Chilli__Damping_Off, Chilli__Leaf_Curl_Virus, Chilli__Leaf_Spot ...
+
+Wrote 2 paths to /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets/bad_images.txt; training and evaluation will skip them.
+
+Result: READY to train.
+
+### train --task disease
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/train.py --task disease --data /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets --out /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease --quick --batch 16
+/Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+
+Task: disease (29 classes)
+Photos: 232 train, 76 valid
+TensorFlow 2.22.0, GPU: no (CPU only, slower)
+Output folder: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease
+
+
+=== Stage 1: train the new top layer (MobileNetV2 frozen) ===
+15/15 - 7s - 461ms/step - accuracy: 0.0862 - loss: 3.6129 - top3: 0.1767 - val_accuracy: 0.1447 - val_loss: 3.0412 - val_top3: 0.3816 - learning_rate: 0.0010
+Best validation accuracy so far: 0.1447
+
+=== Stage 2: fine-tune the last 60 MobileNetV2 layers ===
+15/15 - 8s - 549ms/step - accuracy: 0.2069 - loss: 2.9576 - top3: 0.4009 - val_accuracy: 0.2237 - val_loss: 2.7158 - val_top3: 0.4211 - learning_rate: 3.0000e-05
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Best validation accuracy so far: 0.2237
+
+Exporting TensorFlow Lite for the backend...
+  /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease/disease_classifier.tflite (8835 KB), checked with ai-edge-litert, max difference from Keras 2.7e-06
+
+Scoring the exported .tflite on the test photos, using the backend's own image code...
+  32/76 photos                                        Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 76
+
+Accuracy (top-1):  23.68%
+Top-3 accuracy:    48.68%
+Macro F1:          0.1500
+
+Per dataset:
+  Chilli_Cleaned            25.00%  (32 photos)
+  PlantVillage_Cleaned      22.58%  (31 photos)
+  Rice_Cleaned_Complete     23.08%  (13 photos)
+
+Healthy vs diseased correct: 76.32%
+Diseased leaves called healthy: 11 of 63 (17.5%)
+Right crop:                  32.89%
+
+class                                         precision  recall     f1  photos
+Brown Spot                                        0.000   0.000  0.000       2
+Chilli __Yellowish                                0.000   0.000  0.000       4
+Chilli__Anthracnos                                0.000   0.000  0.000       4
+Chilli__Leaf_Spot                                 0.000   0.000  0.000       4
+Chilli__Veinal_Mottle_Virus                       0.000   0.000  0.000       4
+Chilli___healthy                                  0.000   0.000  0.000       4
+Healthy Rice Leaf                                 0.000   0.000  0.000       2
+Leaf Blast                                        0.000   0.000  0.000       3
+Leaf scald                                        0.000   0.000  0.000       2
+Pepper__bell___Bacterial_spot                     0.000   0.000  0.000       2
+Potato___Early_blight                             0.000   0.000  0.000       2
+Potato___Late_blight                              0.000   0.000  0.000       2
+Tomato_Bacterial_spot                             0.000   0.000  0.000       2
+Tomato_Late_blight                                0.000   0.000  0.000       2
+Tomato_Septoria_leaf_spot                         0.000   0.000  0.000       2
+Tomato_Spider_mites_Two_spotted_spider_mite       0.000   0.000  0.000       2
+Tomato__Target_Spot                               0.000   0.000  0.000       2
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.000   0.000  0.000       2
+Tomato_healthy                                    0.000   0.000  0.000       2
+Pepper__bell___healthy                            0.091   0.500  0.154       2
+Sheath Blight                                     0.200   0.500  0.286       2
+Tomato_Leaf_Mold                                  0.222   1.000  0.364       2
+Tomato__Tomato_mosaic_virus                       0.222   1.000  0.364       2
+Chilli__Leaf_Curl_Virus                           0.333   0.500  0.400       4
+Chilli __Whitefly                                 0.500   0.500  0.500       4
+Potato___healthy                                  1.000   0.333  0.500       3
+Tomato_Early_blight                               0.500   0.500  0.500       2
+Chilli__Damping_Off                               0.444   1.000  0.615       4
+Bacterial Leaf Blight                             0.500   1.000  0.667       2
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+      3  Chilli__Anthracnos -> Pepper__bell___healthy
+      3  Chilli__Veinal_Mottle_Virus -> Tomato_Leaf_Mold
+      3  Leaf Blast -> Tomato__Tomato_mosaic_virus
+      2  Chilli __Whitefly -> Sheath Blight
+      2  Chilli __Yellowish -> Tomato_Leaf_Mold
+      2  Chilli__Leaf_Spot -> Tomato_Leaf_Mold
+      2  Chilli___healthy -> Tomato_Septoria_leaf_spot
+      2  Healthy Rice Leaf -> Chilli__Damping_Off
+      2  Potato___Late_blight -> Tomato__Tomato_mosaic_virus
+      2  Tomato_Late_blight -> Chilli__Anthracnos
+      2  Tomato__Target_Spot -> Chilli__Damping_Off
+      2  Tomato__Tomato_YellowLeaf__Curl_Virus -> Chilli__Leaf_Curl_Virus
+      2  Tomato_healthy -> Pepper__bell___healthy
+      1  Chilli __Yellowish -> Chilli__Anthracnos
+      1  Chilli __Yellowish -> Bacterial Leaf Blight
+
+Saved the report and confusion matrix in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease
+
+======================================================================
+Done in 0 min. Test accuracy 23.7% (top-3 48.7%, macro F1 0.150) on 76 photos.
+Everything is in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease
+To put this model into the app's backend:
+  python Codes/copy_to_backend.py "/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease"
+======================================================================
+
+### evaluate --task disease
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/evaluate.py --task disease --data /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets --model /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease/disease_classifier.tflite --model /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease/disease_classifier.keras --out /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/eval
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+
+======================================================================
+Evaluating /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease/disease_classifier.tflite
+  32/76 photos                                        Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 76
+
+Accuracy (top-1):  23.68%
+Top-3 accuracy:    48.68%
+Macro F1:          0.1500
+
+Per dataset:
+  Chilli_Cleaned            25.00%  (32 photos)
+  PlantVillage_Cleaned      22.58%  (31 photos)
+  Rice_Cleaned_Complete     23.08%  (13 photos)
+
+Healthy vs diseased correct: 76.32%
+Diseased leaves called healthy: 11 of 63 (17.5%)
+Right crop:                  32.89%
+
+class                                         precision  recall     f1  photos
+Brown Spot                                        0.000   0.000  0.000       2
+Chilli __Yellowish                                0.000   0.000  0.000       4
+Chilli__Anthracnos                                0.000   0.000  0.000       4
+Chilli__Leaf_Spot                                 0.000   0.000  0.000       4
+Chilli__Veinal_Mottle_Virus                       0.000   0.000  0.000       4
+Chilli___healthy                                  0.000   0.000  0.000       4
+Healthy Rice Leaf                                 0.000   0.000  0.000       2
+Leaf Blast                                        0.000   0.000  0.000       3
+Leaf scald                                        0.000   0.000  0.000       2
+Pepper__bell___Bacterial_spot                     0.000   0.000  0.000       2
+Potato___Early_blight                             0.000   0.000  0.000       2
+Potato___Late_blight                              0.000   0.000  0.000       2
+Tomato_Bacterial_spot                             0.000   0.000  0.000       2
+Tomato_Late_blight                                0.000   0.000  0.000       2
+Tomato_Septoria_leaf_spot                         0.000   0.000  0.000       2
+Tomato_Spider_mites_Two_spotted_spider_mite       0.000   0.000  0.000       2
+Tomato__Target_Spot                               0.000   0.000  0.000       2
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.000   0.000  0.000       2
+Tomato_healthy                                    0.000   0.000  0.000       2
+Pepper__bell___healthy                            0.091   0.500  0.154       2
+Sheath Blight                                     0.200   0.500  0.286       2
+Tomato_Leaf_Mold                                  0.222   1.000  0.364       2
+Tomato__Tomato_mosaic_virus                       0.222   1.000  0.364       2
+Chilli__Leaf_Curl_Virus                           0.333   0.500  0.400       4
+Chilli __Whitefly                                 0.500   0.500  0.500       4
+Potato___healthy                                  1.000   0.333  0.500       3
+Tomato_Early_blight                               0.500   0.500  0.500       2
+Chilli__Damping_Off                               0.444   1.000  0.615       4
+Bacterial Leaf Blight                             0.500   1.000  0.667       2
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+      3  Chilli__Anthracnos -> Pepper__bell___healthy
+      3  Chilli__Veinal_Mottle_Virus -> Tomato_Leaf_Mold
+      3  Leaf Blast -> Tomato__Tomato_mosaic_virus
+      2  Chilli __Whitefly -> Sheath Blight
+      2  Chilli __Yellowish -> Tomato_Leaf_Mold
+      2  Chilli__Leaf_Spot -> Tomato_Leaf_Mold
+      2  Chilli___healthy -> Tomato_Septoria_leaf_spot
+      2  Healthy Rice Leaf -> Chilli__Damping_Off
+      2  Potato___Late_blight -> Tomato__Tomato_mosaic_virus
+      2  Tomato_Late_blight -> Chilli__Anthracnos
+      2  Tomato__Target_Spot -> Chilli__Damping_Off
+      2  Tomato__Tomato_YellowLeaf__Curl_Virus -> Chilli__Leaf_Curl_Virus
+      2  Tomato_healthy -> Pepper__bell___healthy
+      1  Chilli __Yellowish -> Chilli__Anthracnos
+      1  Chilli __Yellowish -> Bacterial Leaf Blight
+
+Saved the report and confusion matrix in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/eval/run_disease__disease_classifier
+
+======================================================================
+Evaluating /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease/disease_classifier.keras
+  32/76 photos                                        Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease/disease_classifier.keras
+Runs as: keras
+Task: disease, split: test
+Photos: 76
+
+Accuracy (top-1):  23.68%
+Top-3 accuracy:    48.68%
+Macro F1:          0.1500
+
+Per dataset:
+  Chilli_Cleaned            25.00%  (32 photos)
+  PlantVillage_Cleaned      22.58%  (31 photos)
+  Rice_Cleaned_Complete     23.08%  (13 photos)
+
+Healthy vs diseased correct: 76.32%
+Diseased leaves called healthy: 11 of 63 (17.5%)
+Right crop:                  32.89%
+
+class                                         precision  recall     f1  photos
+Brown Spot                                        0.000   0.000  0.000       2
+Chilli __Yellowish                                0.000   0.000  0.000       4
+Chilli__Anthracnos                                0.000   0.000  0.000       4
+Chilli__Leaf_Spot                                 0.000   0.000  0.000       4
+Chilli__Veinal_Mottle_Virus                       0.000   0.000  0.000       4
+Chilli___healthy                                  0.000   0.000  0.000       4
+Healthy Rice Leaf                                 0.000   0.000  0.000       2
+Leaf Blast                                        0.000   0.000  0.000       3
+Leaf scald                                        0.000   0.000  0.000       2
+Pepper__bell___Bacterial_spot                     0.000   0.000  0.000       2
+Potato___Early_blight                             0.000   0.000  0.000       2
+Potato___Late_blight                              0.000   0.000  0.000       2
+Tomato_Bacterial_spot                             0.000   0.000  0.000       2
+Tomato_Late_blight                                0.000   0.000  0.000       2
+Tomato_Septoria_leaf_spot                         0.000   0.000  0.000       2
+Tomato_Spider_mites_Two_spotted_spider_mite       0.000   0.000  0.000       2
+Tomato__Target_Spot                               0.000   0.000  0.000       2
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.000   0.000  0.000       2
+Tomato_healthy                                    0.000   0.000  0.000       2
+Pepper__bell___healthy                            0.091   0.500  0.154       2
+Sheath Blight                                     0.200   0.500  0.286       2
+Tomato_Leaf_Mold                                  0.222   1.000  0.364       2
+Tomato__Tomato_mosaic_virus                       0.222   1.000  0.364       2
+Chilli__Leaf_Curl_Virus                           0.333   0.500  0.400       4
+Chilli __Whitefly                                 0.500   0.500  0.500       4
+Potato___healthy                                  1.000   0.333  0.500       3
+Tomato_Early_blight                               0.500   0.500  0.500       2
+Chilli__Damping_Off                               0.444   1.000  0.615       4
+Bacterial Leaf Blight                             0.500   1.000  0.667       2
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+      3  Chilli__Anthracnos -> Pepper__bell___healthy
+      3  Chilli__Veinal_Mottle_Virus -> Tomato_Leaf_Mold
+      3  Leaf Blast -> Tomato__Tomato_mosaic_virus
+      2  Chilli __Whitefly -> Sheath Blight
+      2  Chilli __Yellowish -> Tomato_Leaf_Mold
+      2  Chilli__Leaf_Spot -> Tomato_Leaf_Mold
+      2  Chilli___healthy -> Tomato_Septoria_leaf_spot
+      2  Healthy Rice Leaf -> Chilli__Damping_Off
+      2  Potato___Late_blight -> Tomato__Tomato_mosaic_virus
+      2  Tomato_Late_blight -> Chilli__Anthracnos
+      2  Tomato__Target_Spot -> Chilli__Damping_Off
+      2  Tomato__Tomato_YellowLeaf__Curl_Virus -> Chilli__Leaf_Curl_Virus
+      2  Tomato_healthy -> Pepper__bell___healthy
+      1  Chilli __Yellowish -> Chilli__Anthracnos
+      1  Chilli __Yellowish -> Bacterial Leaf Blight
+
+Saved the report and confusion matrix in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/eval/run_disease__disease_classifier
+
+======================================================================
+Comparison (test split)
+model                                                          top-1   top-3  macro F1
+/T/agri_smoke_m9wq35iz/run_disease/disease_classifier.tflite  23.68%  48.68%    0.1500
+n/T/agri_smoke_m9wq35iz/run_disease/disease_classifier.keras  23.68%  48.68%    0.1500
+
+### predict --task disease
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/predict.py --task disease --model /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease/disease_classifier.tflite /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets/PlantVillage_Cleaned/test/Tomato_healthy/pv_4.jpeg
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_disease/disease_classifier.tflite (tflite (ai-edge-litert))
+
+/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets/PlantVillage_Cleaned/test/Tomato_healthy/pv_4.jpeg
+   13.8%  Pepper__bell___healthy  (healthy)
+    8.6%  Chilli__Anthracnos  (diseased)
+    6.9%  Tomato_healthy  (healthy)
+
+
+### train --task crop
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/train.py --task crop --data /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets --out /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop --quick --batch 16
+/Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+
+Task: crop (5 classes)
+Photos: 232 train, 76 valid
+TensorFlow 2.22.0, GPU: no (CPU only, slower)
+Output folder: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop
+
+
+=== Stage 1: train the new top layer (MobileNetV2 frozen) ===
+15/15 - 7s - 486ms/step - accuracy: 0.2371 - loss: 1.8245 - top3: 0.6552 - val_accuracy: 0.3684 - val_loss: 1.5659 - val_top3: 0.7500 - learning_rate: 0.0010
+Best validation accuracy so far: 0.3684
+
+=== Stage 2: fine-tune the last 60 MobileNetV2 layers ===
+15/15 - 8s - 548ms/step - accuracy: 0.2888 - loss: 1.6059 - top3: 0.6897 - val_accuracy: 0.2500 - val_loss: 1.7244 - val_top3: 0.7763 - learning_rate: 3.0000e-05
+/Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/.venv/lib/python3.12/site-packages/keras/src/saving/saving_lib.py:841: UserWarning: Skipping variable loading for optimizer 'adam_1', because it has 46 variables whereas the saved optimizer has 6 variables. 
+  saveable.load_own_variables(store)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Best validation accuracy so far: 0.3684
+
+Exporting TensorFlow Lite for the backend...
+  /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop/crop_classifier.tflite (8714 KB), checked with ai-edge-litert, max difference from Keras 8.6e-07
+
+Scoring the exported .tflite on the test photos, using the backend's own image code...
+  32/76 photos                                        Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop/crop_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: crop, split: test
+Photos: 76
+
+Accuracy (top-1):  31.58%
+Top-3 accuracy:    76.32%
+Macro F1:          0.2838
+
+Per dataset:
+  Chilli_Cleaned            37.50%  (32 photos)
+  PlantVillage_Cleaned      25.81%  (31 photos)
+  Rice_Cleaned_Complete     30.77%  (13 photos)
+
+class                                         precision  recall     f1  photos
+Pepper                                            0.000   0.000  0.000       4
+Tomato                                            0.312   0.250  0.278      20
+Rice                                              0.333   0.308  0.320      13
+Potato                                            0.375   0.429  0.400       7
+Chilli                                            0.480   0.375  0.421      32
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+     10  Chilli -> Tomato
+      7  Tomato -> Chilli
+      5  Chilli -> Pepper
+      5  Tomato -> Pepper
+      4  Rice -> Chilli
+      3  Chilli -> Potato
+      3  Rice -> Pepper
+      3  Tomato -> Rice
+      2  Chilli -> Rice
+      2  Rice -> Potato
+      2  Pepper -> Rice
+      2  Pepper -> Chilli
+      2  Potato -> Pepper
+      1  Potato -> Rice
+      1  Potato -> Tomato
+
+Saved the report and confusion matrix in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop
+
+======================================================================
+Done in 0 min. Test accuracy 31.6% (top-3 76.3%, macro F1 0.284) on 76 photos.
+Everything is in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop
+To put this model into the app's backend:
+  python Codes/copy_to_backend.py "/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop"
+======================================================================
+
+### evaluate --task crop
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/evaluate.py --task crop --data /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets --model /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop/crop_classifier.tflite --model /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop/crop_classifier.keras --out /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/eval
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+
+======================================================================
+Evaluating /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop/crop_classifier.tflite
+  32/76 photos                                        Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop/crop_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: crop, split: test
+Photos: 76
+
+Accuracy (top-1):  31.58%
+Top-3 accuracy:    76.32%
+Macro F1:          0.2838
+
+Per dataset:
+  Chilli_Cleaned            37.50%  (32 photos)
+  PlantVillage_Cleaned      25.81%  (31 photos)
+  Rice_Cleaned_Complete     30.77%  (13 photos)
+
+class                                         precision  recall     f1  photos
+Pepper                                            0.000   0.000  0.000       4
+Tomato                                            0.312   0.250  0.278      20
+Rice                                              0.333   0.308  0.320      13
+Potato                                            0.375   0.429  0.400       7
+Chilli                                            0.480   0.375  0.421      32
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+     10  Chilli -> Tomato
+      7  Tomato -> Chilli
+      5  Chilli -> Pepper
+      5  Tomato -> Pepper
+      4  Rice -> Chilli
+      3  Chilli -> Potato
+      3  Rice -> Pepper
+      3  Tomato -> Rice
+      2  Chilli -> Rice
+      2  Rice -> Potato
+      2  Pepper -> Rice
+      2  Pepper -> Chilli
+      2  Potato -> Pepper
+      1  Potato -> Rice
+      1  Potato -> Tomato
+
+Saved the report and confusion matrix in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/eval/run_crop__crop_classifier
+
+======================================================================
+Evaluating /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop/crop_classifier.keras
+  32/76 photos                                        Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop/crop_classifier.keras
+Runs as: keras
+Task: crop, split: test
+Photos: 76
+
+Accuracy (top-1):  31.58%
+Top-3 accuracy:    76.32%
+Macro F1:          0.2838
+
+Per dataset:
+  Chilli_Cleaned            37.50%  (32 photos)
+  PlantVillage_Cleaned      25.81%  (31 photos)
+  Rice_Cleaned_Complete     30.77%  (13 photos)
+
+class                                         precision  recall     f1  photos
+Pepper                                            0.000   0.000  0.000       4
+Tomato                                            0.312   0.250  0.278      20
+Rice                                              0.333   0.308  0.320      13
+Potato                                            0.375   0.429  0.400       7
+Chilli                                            0.480   0.375  0.421      32
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+     10  Chilli -> Tomato
+      7  Tomato -> Chilli
+      5  Chilli -> Pepper
+      5  Tomato -> Pepper
+      4  Rice -> Chilli
+      3  Chilli -> Potato
+      3  Rice -> Pepper
+      3  Tomato -> Rice
+      2  Chilli -> Rice
+      2  Rice -> Potato
+      2  Pepper -> Rice
+      2  Pepper -> Chilli
+      2  Potato -> Pepper
+      1  Potato -> Rice
+      1  Potato -> Tomato
+
+Saved the report and confusion matrix in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/eval/run_crop__crop_classifier
+
+======================================================================
+Comparison (test split)
+model                                                          top-1   top-3  macro F1
+0000gn/T/agri_smoke_m9wq35iz/run_crop/crop_classifier.tflite  31.58%  76.32%    0.2838
+00000gn/T/agri_smoke_m9wq35iz/run_crop/crop_classifier.keras  31.58%  76.32%    0.2838
+
+### predict --task crop
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/predict.py --task crop --model /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop/crop_classifier.tflite /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets/PlantVillage_Cleaned/test/Tomato_healthy/pv_4.jpeg
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_crop/crop_classifier.tflite (tflite (ai-edge-litert))
+
+/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets/PlantVillage_Cleaned/test/Tomato_healthy/pv_4.jpeg
+   28.3%  Tomato
+   27.5%  Rice
+   23.1%  Chilli
+
+
+### prepare_datasets --drop
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/prepare_datasets.py --raw /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/RAW --out /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets_dropped --drop Chilli__Damping_Off
+Chilli_Cleaned: reading /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/RAW/Chilli Plant Diseases Dataset
+  leaving out Chilli__Damping_Off (--drop)
+Rice_Cleaned_Complete: reading /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/RAW/Rice_Leaf_AUG
+PlantVillage_Cleaned: reading /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/RAW/archive/PlantVillage
+Extra photos: reading /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/RAW/extra
+
+dataset/class                                              groups  train  valid  test  dupes aug out
+Chilli_Cleaned/Chilli __Whitefly                               24     25      4     4      0       0
+Chilli_Cleaned/Chilli __Yellowish                              24     24      4     4      0       0
+Chilli_Cleaned/Chilli__Anthracnos                              24     24      4     4      0       0
+Chilli_Cleaned/Chilli__Leaf_Curl_Virus                         24     24      4     4      0       0
+Chilli_Cleaned/Chilli__Leaf_Spot                               24     23      4     4      0       0
+Chilli_Cleaned/Chilli__Veinal_Mottle_Virus                     24     24      4     4      0       0
+Chilli_Cleaned/Chilli___healthy                                24     23      4     4      0       0
+Rice_Cleaned_Complete/Bacterial Leaf Blight                    12      8      2     2      0      12
+Rice_Cleaned_Complete/Brown Spot                               12      8      2     2      0      12
+Rice_Cleaned_Complete/Healthy Rice Leaf                        12      8      2     2      0      12
+Rice_Cleaned_Complete/Leaf Blast                               12      8      2     2      0      12
+Rice_Cleaned_Complete/Leaf scald                               12      8      2     2      0      12
+Rice_Cleaned_Complete/Sheath Blight                            12      8      2     2      0      12
+PlantVillage_Cleaned/Pepper__bell___Bacterial_spot             12      8      2     2      0       0
+PlantVillage_Cleaned/Pepper__bell___healthy                    12      8      2     2      0       0
+PlantVillage_Cleaned/Potato___Early_blight                     12      8      2     2      0       0
+PlantVillage_Cleaned/Potato___Late_blight                      12      8      2     2      0       0
+PlantVillage_Cleaned/Potato___healthy                          12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Bacterial_spot                     12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Early_blight                       12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Late_blight                        12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Leaf_Mold                          12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Septoria_leaf_spot                 12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_Spider_mites_Two_spotted_spider_mite     12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato__Target_Spot                       12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato__Tomato_YellowLeaf__Curl_Virus     12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato__Tomato_mosaic_virus               12      8      2     2      0       0
+PlantVillage_Cleaned/Tomato_healthy                            12      8      2     2      0       0
+Rice_Cleaned_Complete/Leaf Blast (extra)                        7      5      1     1      0       0
+PlantVillage_Cleaned/Potato___healthy (extra)                   6      4      1     1      1       0
+TOTAL                                                                344     72    72
+
+Classes with fewer than 50 distinct photos (expect weaker, noisier results): Bacterial Leaf Blight (12), Brown Spot (12), Chilli __Whitefly (24), Chilli __Yellowish (24), Chilli__Anthracnos (24), Chilli__Leaf_Curl_Virus (24), Chilli__Leaf_Spot (24), Chilli__Veinal_Mottle_Virus (24), Chilli___healthy (24), Healthy Rice Leaf (12), Leaf Blast (19), Leaf scald (12), Pepper__bell___Bacterial_spot (12), Pepper__bell___healthy (12), Potato___Early_blight (12), Potato___Late_blight (12), Potato___healthy (18), Sheath Blight (12), Tomato_Bacterial_spot (12), Tomato_Early_blight (12), Tomato_Late_blight (12), Tomato_Leaf_Mold (12), Tomato_Septoria_leaf_spot (12), Tomato_Spider_mites_Two_spotted_spider_mite (12), Tomato__Target_Spot (12), Tomato__Tomato_YellowLeaf__Curl_Virus (12), Tomato__Tomato_mosaic_virus (12), Tomato_healthy (12)
+
+Left out (--drop): Chilli__Damping_Off
+Wrote /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets_dropped/dropped_classes.txt: 1 classes left out
+
+Copied 488 photos into /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets_dropped. Manifest: /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets_dropped/split_manifest.csv. Description: /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets_dropped/README.md
+Next: python Codes/check_dataset.py --full
+
+### check_dataset with a dropped class
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/check_dataset.py --data /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets_dropped --report /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/dataset_check2.txt --min-per-class 1
+Datasets folder: /private/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets_dropped
+Layout OK: 3 datasets, train/valid/test each, 28 classes matching the backend (1 dropped: Chilli__Damping_Off).
+
+class                                         crop     train  valid   test
+Bacterial Leaf Blight                         Rice         8      2      2
+Brown Spot                                    Rice         8      2      2
+Chilli __Whitefly                             Chilli      25      4      4
+Chilli __Yellowish                            Chilli      24      4      4
+Chilli__Anthracnos                            Chilli      24      4      4
+Chilli__Leaf_Curl_Virus                       Chilli      24      4      4
+Chilli__Leaf_Spot                             Chilli      23      4      4
+Chilli__Veinal_Mottle_Virus                   Chilli      24      4      4
+Chilli___healthy                              Chilli      23      4      4
+Healthy Rice Leaf                             Rice         8      2      2
+Leaf Blast                                    Rice        13      3      3
+Leaf scald                                    Rice         8      2      2
+Pepper__bell___Bacterial_spot                 Pepper       8      2      2
+Pepper__bell___healthy                        Pepper       8      2      2
+Potato___Early_blight                         Potato       8      2      2
+Potato___Late_blight                          Potato       8      2      2
+Potato___healthy                              Potato      12      3      3
+Sheath Blight                                 Rice         8      2      2
+Tomato_Bacterial_spot                         Tomato       8      2      2
+Tomato_Early_blight                           Tomato       8      2      2
+Tomato_Late_blight                            Tomato       8      2      2
+Tomato_Leaf_Mold                              Tomato       8      2      2
+Tomato_Septoria_leaf_spot                     Tomato       8      2      2
+Tomato_Spider_mites_Two_spotted_spider_mite   Tomato       8      2      2
+Tomato__Target_Spot                           Tomato       8      2      2
+Tomato__Tomato_YellowLeaf__Curl_Virus         Tomato       8      2      2
+Tomato__Tomato_mosaic_virus                   Tomato       8      2      2
+Tomato_healthy                                Tomato       8      2      2
+TOTAL                                                    344     72     72
+
+Largest / smallest training class: 3x (train.py balances this with class weights)
+
+Warnings:
+  - 28 classes have fewer than 10 test photos, so their test scores are noisy: Bacterial Leaf Blight, Brown Spot, Chilli __Whitefly, Chilli __Yellowish, Chilli__Anthracnos, Chilli__Leaf_Curl_Virus, Chilli__Leaf_Spot, Chilli__Veinal_Mottle_Virus ...
+
+Result: READY to train. (Run with --full once for the deeper checks.)
+
+### train --task disease with a dropped class
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/train.py --task disease --data /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/Datasets_dropped --out /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_dropped --quick --batch 16
+/Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+
+Task: disease (28 classes)
+Photos: 224 train, 72 valid
+TensorFlow 2.22.0, GPU: no (CPU only, slower)
+Output folder: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_dropped
+
+
+=== Stage 1: train the new top layer (MobileNetV2 frozen) ===
+14/14 - 5s - 385ms/step - accuracy: 0.0893 - loss: 3.6281 - top3: 0.1339 - val_accuracy: 0.2222 - val_loss: 3.2511 - val_top3: 0.3056 - learning_rate: 0.0010
+Best validation accuracy so far: 0.2222
+
+=== Stage 2: fine-tune the last 60 MobileNetV2 layers ===
+14/14 - 6s - 455ms/step - accuracy: 0.1473 - loss: 3.0295 - top3: 0.3527 - val_accuracy: 0.2222 - val_loss: 2.8818 - val_top3: 0.3750 - learning_rate: 3.0000e-05
+/Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/.venv/lib/python3.12/site-packages/keras/src/saving/saving_lib.py:841: UserWarning: Skipping variable loading for optimizer 'adam_1', because it has 46 variables whereas the saved optimizer has 6 variables. 
+  saveable.load_own_variables(store)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Best validation accuracy so far: 0.2222
+
+Exporting TensorFlow Lite for the backend...
+  /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_dropped/disease_classifier.tflite (8830 KB), checked with ai-edge-litert, max difference from Keras 6.3e-07
+
+Scoring the exported .tflite on the test photos, using the backend's own image code...
+  32/72 photos                                        Model: /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_dropped/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 72
+
+Accuracy (top-1):  18.06%
+Top-3 accuracy:    29.17%
+Macro F1:          0.0914
+
+Per dataset:
+  Chilli_Cleaned            25.00%  (28 photos)
+  PlantVillage_Cleaned       9.68%  (31 photos)
+  Rice_Cleaned_Complete     23.08%  (13 photos)
+
+Healthy vs diseased correct: 52.78%
+Diseased leaves called healthy: 29 of 59 (49.2%)
+Right crop:                  44.44%
+
+class                                         precision  recall     f1  photos
+Brown Spot                                        0.000   0.000  0.000       2
+Chilli __Whitefly                                 0.000   0.000  0.000       4
+Chilli __Yellowish                                0.000   0.000  0.000       4
+Chilli__Anthracnos                                0.000   0.000  0.000       4
+Chilli__Leaf_Spot                                 0.000   0.000  0.000       4
+Chilli__Veinal_Mottle_Virus                       0.000   0.000  0.000       4
+Healthy Rice Leaf                                 0.000   0.000  0.000       2
+Leaf Blast                                        0.000   0.000  0.000       3
+Pepper__bell___Bacterial_spot                     0.000   0.000  0.000       2
+Potato___Early_blight                             0.000   0.000  0.000       2
+Potato___Late_blight                              0.000   0.000  0.000       2
+Potato___healthy                                  0.000   0.000  0.000       3
+Sheath Blight                                     0.000   0.000  0.000       2
+Tomato_Bacterial_spot                             0.000   0.000  0.000       2
+Tomato_Early_blight                               0.000   0.000  0.000       2
+Tomato_Late_blight                                0.000   0.000  0.000       2
+Tomato_Leaf_Mold                                  0.000   0.000  0.000       2
+Tomato_Septoria_leaf_spot                         0.000   0.000  0.000       2
+Tomato__Target_Spot                               0.000   0.000  0.000       2
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.000   0.000  0.000       2
+Tomato__Tomato_mosaic_virus                       0.000   0.000  0.000       2
+Tomato_healthy                                    0.000   0.000  0.000       2
+Chilli___healthy                                  0.120   0.750  0.207       4
+Tomato_Spider_mites_Two_spotted_spider_mite       0.167   0.500  0.250       2
+Pepper__bell___healthy                            0.182   1.000  0.308       2
+Leaf scald                                        0.250   1.000  0.400       2
+Bacterial Leaf Blight                             1.000   0.500  0.667       2
+Chilli__Leaf_Curl_Virus                           0.571   1.000  0.727       4
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+      4  Chilli __Whitefly -> Chilli___healthy
+      4  Chilli__Veinal_Mottle_Virus -> Pepper__bell___healthy
+      3  Chilli __Yellowish -> Chilli___healthy
+      3  Chilli__Anthracnos -> Chilli___healthy
+      2  Chilli__Leaf_Spot -> Pepper__bell___healthy
+      2  Leaf Blast -> Leaf scald
+      2  Sheath Blight -> Chilli___healthy
+      2  Potato___Late_blight -> Chilli__Leaf_Curl_Virus
+      2  Potato___healthy -> Leaf scald
+      2  Tomato_Bacterial_spot -> Tomato_Spider_mites_Two_spotted_spider_mite
+      2  Tomato_Septoria_leaf_spot -> Chilli___healthy
+      2  Tomato__Target_Spot -> Chilli___healthy
+      2  Tomato_healthy -> Pepper__bell___healthy
+      1  Chilli __Yellowish -> Tomato_Spider_mites_Two_spotted_spider_mite
+      1  Chilli__Anthracnos -> Tomato_Spider_mites_Two_spotted_spider_mite
+
+Saved the report and confusion matrix in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_dropped
+
+======================================================================
+Done in 0 min. Test accuracy 18.1% (top-3 29.2%, macro F1 0.091) on 72 photos.
+Everything is in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_dropped
+To put this model into the app's backend:
+  python Codes/copy_to_backend.py "/var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_dropped"
+======================================================================
+
+### copy_to_backend with a 28-class model
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/copy_to_backend.py /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/run_dropped --backend /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/backend
+This model leaves out 1 classes: Chilli__Damping_Off
+Copied disease_classifier.tflite, disease_class_names.json into /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/backend/models
+Old files backed up in /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/backend/models_backup/20261213-191819
+Test accuracy of this model: 18.1%
+Next: bump MODEL_VERSION in backend/classifier.py, try it locally, then commit and push (don't commit models_backup/).
+
+### export_tflite on K-Hai's model
+$ /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/Codes/export_tflite.py /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/urban_agri_care_finetuned.keras /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/old_model.tflite
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Saved /var/folders/w2/hlb6mh191337djkvdd15g9b00000gn/T/agri_smoke_m9wq35iz/old_model.tflite (8831 KB). Checked with ai-edge-litert: max difference from Keras 2.2e-06
+
+============================================================
+  PASS  prepare_datasets from the raw downloads
+  PASS  no photo group is in two splits
+  PASS  rice aug copies left out
+  PASS  nested PlantVillage copy ignored
+  PASS  extra photos added to the right datasets, the copy left out
+  PASS  Datasets/README.md and manifest list classes, sources and licenses
+  PASS  big photos shrunk to 384 px JPEGs
+  PASS  check_dataset --full
+  PASS  broken photo and test duplicate were excluded
+  PASS  train --task disease
+  PASS  disease: backend files present with the right class order
+  PASS  evaluate --task disease
+  PASS  predict --task disease
+  PASS  train --task crop
+  PASS  crop: backend files present with the right class order
+  PASS  evaluate --task crop
+  PASS  predict --task crop
+  PASS  prepare_datasets --drop
+  PASS  dropped class not copied and listed in dropped_classes.txt
+  PASS  check_dataset with a dropped class
+  PASS  train --task disease with a dropped class
+  PASS  dropped-class model has 28 classes in backend order
+  PASS  copy_to_backend with a 28-class model
+  PASS  backend got the 28-class files and a backup of the old ones
+  PASS  export_tflite on K-Hai's model
+============================================================
+All steps passed: the code is ready for the real Datasets folder.

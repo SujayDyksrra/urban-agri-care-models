@@ -1,0 +1,27 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Model: models/runs/disease_20261213-2155/disease_classifier.tflite
+Validation photos: 4551, overall accuracy 97.17%
+
+threshold acc above  share below (not sure)
+     0.00    97.17%                   0.00%
+     0.05    97.17%                   0.00%
+     0.10    97.17%                   0.00%
+     0.15    97.21%                   0.04%
+     0.20    97.27%                   0.15%
+     0.25    97.42%                   0.42%
+     0.30    97.58%                   0.94%
+     0.35    97.77%                   1.56%
+     0.40    98.11%                   2.57%
+     0.45    98.40%                   3.76%
+     0.50    98.70%                   5.41%
+     0.55    98.96%                   6.99%
+     0.60    99.20%                   8.99%
+     0.65    99.38%                  11.43%
+     0.70    99.48%                  14.72%
+     0.75    99.73%                  19.20%
+     0.80    99.85%                  25.80%
+     0.85    99.93%                  36.96%
+     0.90   100.00%                  57.26%
+     0.95   100.00%                  85.98%
+
+Suggested threshold: 0.00: predictions at or above it are 97.17% correct; 0.00% of validation photos fall below it ("Not sure, retake the photo").
