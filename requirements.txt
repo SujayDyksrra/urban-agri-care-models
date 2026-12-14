@@ -1,0 +1,8 @@
+# Training and evaluation (tested with Python 3.12/3.13, TensorFlow 2.22, Keras 3.16).
+tensorflow>=2.16,<2.23
+numpy
+pillow
+matplotlib
+# Same TFLite runtime as the backend, used to double-check exported models.
+# Optional: the scripts fall back to TensorFlow's own interpreter without it.
+ai-edge-litert==2.4.0

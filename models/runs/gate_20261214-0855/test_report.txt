@@ -1,0 +1,16 @@
+Gate model: /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/gate_20261214-0855/gate_classifier.tflite
+Test photos: 832 supported_leaf, 1145 not_leaf, 321 other_plant_leaf (91 non-leaf categories)
+
+Threshold on P(not a supported leaf), picked on validation (<= 1% of supported leaves rejected): 0.60
+  test accuracy (supported or not): 99.17%
+  false accept rate:  0.34%  (unsupported photos let through as a supported leaf)
+    of which not_leaf: 0.26%
+    of which other_plant_leaf: 0.62%
+  false reject rate:  1.68%  (supported leaves turned away)
+
+At the plain 0.5 threshold: accuracy 99.17%, false accept 0.27%, false reject 1.80%
+
+Per class (top-1 label):
+  supported_leaf     98.20% of its test photos labelled correctly
+  not_leaf           99.65% of its test photos labelled correctly
+  other_plant_leaf   99.38% of its test photos labelled correctly

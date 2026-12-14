@@ -1,0 +1,47 @@
+{
+  "_about": "Where the raw photos come from, for Datasets/README.md and split_manifest.csv. prepare_datasets.py first matches a photo's file name against by_file_prefix, then its path inside the raw folder against by_path; the longest matching key wins. Add an entry when you add photos from a new source.",
+  "by_file_prefix": {
+    "mdl_tm3v4zmh7c_": {
+      "name": "Mendeley Data tm3v4zmh7c v1 (chilli: Cercospora leaf spot, leaf curl)",
+      "license": "CC BY 4.0",
+      "url": "https://data.mendeley.com/datasets/tm3v4zmh7c/1"
+    },
+    "mdl_ptz377bwb8_": {
+      "name": "Mendeley Data ptz377bwb8 v1 (potato healthy)",
+      "license": "CC BY 4.0",
+      "url": "https://data.mendeley.com/datasets/ptz377bwb8/1"
+    },
+    "mdl_zfwkkdj6dk_": {
+      "name": "Mendeley Data zfwkkdj6dk v2 (rice leaf diseases)",
+      "license": "CC BY 4.0",
+      "url": "https://data.mendeley.com/datasets/zfwkkdj6dk/2"
+    },
+    "mdl_wzc6r6w5w5_": {
+      "name": "Mendeley Data wzc6r6w5w5 v3 (chilli: anthracnose, leaf curl, healthy)",
+      "license": "CC BY 4.0",
+      "url": "https://data.mendeley.com/datasets/wzc6r6w5w5/3"
+    }
+  },
+  "by_path": {
+    "Chilli Plant Diseases Dataset": {
+      "name": "Chilli Plant Diseases Dataset (Kaggle)",
+      "license": "not recorded: check before publishing",
+      "url": ""
+    },
+    "Rice_Leaf_AUG": {
+      "name": "Rice_Leaf_AUG (Kaggle)",
+      "license": "not recorded: check before publishing",
+      "url": ""
+    },
+    "archive/PlantVillage": {
+      "name": "PlantVillage (Hughes and Salathé 2015, arXiv:1511.08060)",
+      "license": "not verified: see the original repository",
+      "url": "https://github.com/spMohanty/PlantVillage-Dataset"
+    },
+    "extra": {
+      "name": "extra photos (source not recorded)",
+      "license": "not recorded",
+      "url": ""
+    }
+  }
+}

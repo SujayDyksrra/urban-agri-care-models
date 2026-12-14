@@ -1,0 +1,29 @@
+Model: models/runs/crop_20261214-0124/crop_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: crop, split: test
+Photos: 4550
+
+Accuracy (top-1):  99.47%
+Top-3 accuracy:    100.00%
+Macro F1:          0.9918
+
+Per dataset:
+  Chilli_Cleaned            99.46%  (1295 photos)
+  PlantVillage_Cleaned      99.46%  (3125 photos)
+  Rice_Cleaned_Complete    100.00%  (130 photos)
+
+class                                         precision  recall     f1  photos
+Potato                                            0.983   0.969  0.976     353
+Pepper                                            0.979   1.000  0.989     372
+Tomato                                            0.996   0.998  0.997    2400
+Chilli                                            1.000   0.995  0.997    1295
+Rice                                              1.000   1.000  1.000     130
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+     10  Potato -> Tomato
+      4  Chilli -> Pepper
+      3  Chilli -> Potato
+      3  Tomato -> Pepper
+      3  Tomato -> Potato
+      1  Potato -> Pepper

@@ -1,0 +1,5 @@
+gate ON: threshold 0.4, test false reject 1.32%, false accept 0.34%
+open-set ON: keep 0.99, test leaves flagged 1.65%, other_leaves_heldout caught 33.11%, negatives caught 74.83%
+not-sure threshold 0.40 (<= 3% of validation photos below it)
+Wrote /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/backend_bundle_20261214-0402
+backup of the old models: ~/UrbanAgriCare_local/models_backup/20261214-0402

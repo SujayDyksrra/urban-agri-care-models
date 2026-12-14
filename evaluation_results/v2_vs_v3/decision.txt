@@ -1,0 +1,24 @@
+v2 vs v3 disease model (both scored on Datasets_v3)
+
+valid:
+  v2: accuracy 86.19%  macro F1 0.8319  Chilli 97.77%  Pepper 99.72%  Potato 98.58%  Rice 45.63%  Tomato 96.55%
+  v3: accuracy 98.19%  macro F1 0.9804  Chilli 98.75%  Pepper 100.00%  Potato 98.83%  Rice 98.02%  Tomato 97.58%
+
+test:
+  v2: accuracy 86.15%  macro F1 0.8325  Chilli 98.37%  Pepper 98.90%  Potato 99.70%  Rice 45.67%  Tomato 96.04%
+  v3: accuracy 98.40%  macro F1 0.9839  Chilli 98.84%  Pepper 100.00%  Potato 99.15%  Rice 98.60%  Tomato 97.69%
+
+Decision (validation):
+  macro F1 higher:        True  (0.8319 -> 0.9804)
+  rice accuracy higher:   True  (45.63% -> 98.02%)
+  no other crop down >0.5 pt: True  Chilli +0.98 pt, Pepper +0.28 pt, Potato +0.25 pt, Tomato +1.03 pt
+
+Rice classes (validation recall v2 -> v3):
+  Bacterial Leaf Blight          0.052 -> 0.974
+  Brown Spot                     0.821 -> 0.935
+  Healthy Rice Leaf              0.452 -> 0.995
+  Leaf Blast                     0.247 -> 0.985
+  Leaf scald                     0.123 -> 1.000
+  Sheath Blight                  0.955 -> 0.991
+
+ADOPT

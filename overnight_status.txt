@@ -1,0 +1,50 @@
+2026-12-13 21:05 overnight run started (pid 49986)
+2026-12-13 21:05 build: waiting for the running dataset build (fetching photos from iCloud)
+2026-12-13 21:54 build: finished (Copied 31119 photos into /Users/sujaydyksrra/UrbanAgriCare_l)
+2026-12-13 21:54 check_dataset: started
+2026-12-13 21:55 check_dataset: finished, READY
+2026-12-13 21:55 train disease: started (log train_disease.log)
+2026-12-14 01:24 train disease: finished
+2026-12-14 01:24 train crop: started (log train_crop.log)
+2026-12-14 02:32 rice: download complete (8.7 GB zip checked). Extract 6 rice classes -> DATASET/extra, then build Datasets_v3 and retrain disease model, queued after tonight's v2 work
+2026-12-14 02:32 rice extract: started (log ~/UrbanAgriCare_local/extract_rice.log)
+2026-12-14 03:06 rice extract: not needed, the rice photos were already copied into DATASET/extra (see DATASET/extra/STATUS.txt); my copy wrote nothing
+2026-12-14 03:16 train crop: finished
+2026-12-14 03:16 evaluate: started (models/runs/disease_20261213-2155, models/runs/crop_20261214-0124)
+2026-12-14 03:22 evaluate: finished (evaluation_results/)
+2026-12-14 03:22 ALL DONE
+2026-12-14 03:23 threshold: started
+2026-12-14 03:24 threshold: finished
+2026-12-14 03:24 gate: started (log train_gate.log)
+2026-12-14 03:53 rice v3: near-duplicate check passed (dry run: 1,200 new photos per rice class, look-alike copies kept in one split); v3 build + retrain start right after the gate
+2026-12-14 03:53 gate: finished
+2026-12-14 03:53 openset: started
+2026-12-14 03:54 v3 dataset: building (log build_v3.log)
+2026-12-14 03:58 openset: finished
+2026-12-14 03:58 REPORT READY: evaluation_results/morning_report/summary.md
+2026-12-14 03:58 improvement run: not needed (disease val acc 0.9723137617111206)
+2026-12-14 03:58 AFTER-RUN DONE
+2026-12-14 03:58 v3 dataset: built and checked, READY
+2026-12-14 03:58 v3 train disease: started (log train_disease_v3.log)
+2026-12-14 03:59 gallery: started (models/runs/disease_20261214-0358)
+2026-12-14 03:59 gallery: failed (gallery.log)
+2026-12-14 04:00 gallery: restarted for models/runs/disease_20261213-2155 (the first try picked the new rice run by mistake)
+2026-12-14 04:02 gallery: finished (evaluation_results/morning_report/gallery.html)
+2026-12-14 04:53 app: new models merged into main of SujayDyksrra/urban-agri-care-frontend (91e48a5); live Render still old (builds from another repo), waiting for your choice
+2026-12-14 05:25 app: LIVE on new Render service https://urban-agri-care-api.onrender.com (your account, free plan); app .env points there; live tests passed
+2026-12-14 08:38 v3 train disease: finished (models/runs/disease_20261214-0358)
+2026-12-14 08:48 v3 ADOPT: better on validation (see evaluation_results/v2_vs_v3/decision.txt); threshold + open-set redone; goes live after 11:00
+2026-12-14 08:48 RICE V3 DONE
+2026-12-14 08:55 gate v3: retraining on Datasets_v3 (old gate turned away 8% of the new rice photos) (log train_gate_v3.log)
+2026-12-14 09:29 gate v3: finished (models/runs/gate_20261214-0855): test 99.2% right, objects let through 0.3%, other plants let through 0.6%
+2026-12-14 09:29 bad-photo review: done, the rice mix-ups (Brown Spot vs Leaf Blast) are look-alike small spots, not broken or mislabelled photos; nothing excluded
+2026-12-14 09:29 not-sure threshold v3: 0.45 (picked on validation: 99.0% right above it, 2.3% asked to retake)
+2026-12-14 09:30 app tests v3: started (all test photos, objects, unknown plants, API tests)
+2026-12-14 09:38 app tests v3: finished, PASSED: 95.9% of leaves answered, 99.0% of those right; unknown plants 87.8% turned away; objects 99.4% turned away; rice classes 93-100% right
+2026-12-14 09:35 merge + deploy v3: started
+2026-12-14 09:36 merge + deploy v3: merged into main (4bfe22c), Render deploy of urban-agri-care-api started
+2026-12-14 09:38 v3 LIVE on https://urban-agri-care-api.onrender.com (model mobilenetv2-26class-v3); live tests passed: every crop incl. rice right, laptop -> not a leaf, squash -> not supported, 104 photos with no errors
+2026-12-14 09:38 report: adding v3 section
+2026-12-14 09:38 report: v3 section added (evaluation_results/morning_report/summary.md)
+2026-12-14 09:38 dataset move: raw DATASET moved (mv) from Desktop/SEM 3/WORKSHOP/DATASET to Workshop-2-AI-Models/raw_data/DATASET
+2026-12-14 09:39 dataset move: zips left in ~/Downloads (17.5 GB would upload to iCloud); list and locations in raw_data/README.md. ALL FINISHED

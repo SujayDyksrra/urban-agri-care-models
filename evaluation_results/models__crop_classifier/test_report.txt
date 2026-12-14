@@ -1,0 +1,29 @@
+Model: models/crop_classifier.keras
+Runs as: keras
+Task: crop, split: test
+Photos: 4550
+
+Accuracy (top-1):  72.46%
+Top-3 accuracy:    92.22%
+Macro F1:          0.6257
+
+Per dataset:
+  Chilli_Cleaned            34.36%  (1295 photos)
+  PlantVillage_Cleaned      87.10%  (3125 photos)
+  Rice_Cleaned_Complete    100.00%  (130 photos)
+
+class                                         precision  recall     f1  photos
+Chilli                                            0.955   0.344  0.505    1295
+Potato                                            1.000   0.340  0.507     353
+Pepper                                            0.539   0.543  0.541     372
+Rice                                              0.591   1.000  0.743     130
+Tomato                                            0.712   1.000  0.832    2400
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+    587  Chilli -> Tomato
+    212  Potato -> Tomato
+    173  Chilli -> Pepper
+    170  Pepper -> Tomato
+     90  Chilli -> Rice
+     21  Potato -> Chilli

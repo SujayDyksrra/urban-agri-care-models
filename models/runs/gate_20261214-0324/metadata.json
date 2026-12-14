@@ -1,0 +1,74 @@
+{
+  "task": "gate",
+  "classes": [
+    "supported_leaf",
+    "not_leaf",
+    "other_plant_leaf"
+  ],
+  "threshold_not_supported": 0.4,
+  "per_class_recall": {
+    "supported_leaf": 0.9920948616600791,
+    "not_leaf": 0.9956331877729258,
+    "other_plant_leaf": 0.9937694704049844
+  },
+  "training_minutes": 28.8,
+  "best_val_accuracy": 0.9941573143005371,
+  "test": {
+    "accuracy": 0.9932584269662922,
+    "false_accept": 0.0034106412005457027,
+    "false_reject": 0.013175230566534914,
+    "at_0.5": {
+      "accuracy": 0.9950561797752809,
+      "false_accept": 0.0034106412005457027,
+      "false_reject": 0.007905138339920948
+    }
+  },
+  "photos": {
+    "train": {
+      "supported_leaf": 3559,
+      "not_leaf": 5338,
+      "other_plant_leaf": 1508
+    },
+    "valid": {
+      "supported_leaf": 759,
+      "not_leaf": 1145,
+      "other_plant_leaf": 321
+    },
+    "test": {
+      "supported_leaf": 759,
+      "not_leaf": 1145,
+      "other_plant_leaf": 321
+    }
+  },
+  "negatives": "/Users/sujaydyksrra/UrbanAgriCare_local/negatives",
+  "left_out_categories": [
+    "background_google",
+    "bonsai",
+    "butterfly",
+    "dragonfly",
+    "faces_easy",
+    "joshua_tree",
+    "lotus",
+    "mayfly",
+    "strawberry",
+    "sunflower",
+    "water_lilly"
+  ],
+  "input": "float32 [1,224,224,3], RGB, bilinear resize, x/127.5-1",
+  "args": {
+    "data": "/Users/sujaydyksrra/UrbanAgriCare_local/Datasets",
+    "negatives": "/Users/sujaydyksrra/UrbanAgriCare_local/negatives",
+    "other_leaves": "/Users/sujaydyksrra/UrbanAgriCare_local/other_leaves",
+    "other_per_plant": 400,
+    "exclude": [],
+    "leaf_per_class": 150,
+    "out": null,
+    "head_epochs": 6,
+    "fine_epochs": 6,
+    "unfreeze": 30,
+    "batch": 32,
+    "patience": 3,
+    "seed": 42,
+    "quick": false
+  }
+}

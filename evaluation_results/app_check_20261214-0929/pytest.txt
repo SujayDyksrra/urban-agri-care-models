@@ -1,0 +1,22 @@
+......                                                                   [100%]
+=============================== warnings summary ===============================
+main.py:29
+  /Users/sujaydyksrra/UrbanAgriCare_local/app-model-v2/backend/main.py:29: DeprecationWarning: 
+          on_event is deprecated, use lifespan dependencies instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
+          
+    @app.on_event("startup")
+
+../../backend-venv/lib/python3.12/site-packages/fastapi/applications.py:5037
+  /Users/sujaydyksrra/UrbanAgriCare_local/backend-venv/lib/python3.12/site-packages/fastapi/applications.py:5037: DeprecationWarning: 
+          on_event is deprecated, use lifespan dependencies instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 2 warnings in 2.40s

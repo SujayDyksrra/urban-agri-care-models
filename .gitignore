@@ -37,3 +37,16 @@ Thumbs.db
 # TensorFlow logs
 logs/
 tensorboard/
+
+# Training runs: the best-epoch weights are a duplicate of the saved .keras model
+best.weights.h5
+
+# Added 14 Dec 2026: big or rebuildable files stay out of git
+Datasets*/
+*.zip
+*.h5
+models/runs/**/*.keras
+models/runs/**/*.tflite
+models/backend_bundle_20261214-0402/
+models/backend_bundle_20261214-0848/
+*.dmg

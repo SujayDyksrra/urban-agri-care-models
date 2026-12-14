@@ -1,0 +1,63 @@
+{
+  "task": "crop",
+  "created": "2026-12-14T03:16:34",
+  "training_minutes": 110.7,
+  "classes": [
+    "Chilli",
+    "Pepper",
+    "Potato",
+    "Rice",
+    "Tomato"
+  ],
+  "train_photos_per_class": {
+    "Chilli": 6836,
+    "Pepper": 1731,
+    "Potato": 1646,
+    "Rice": 607,
+    "Tomato": 11197
+  },
+  "class_weights": {
+    "Chilli": 0.644,
+    "Pepper": 2.544,
+    "Potato": 2.675,
+    "Rice": 7.254,
+    "Tomato": 0.393
+  },
+  "best_val_accuracy": 0.9938474893569946,
+  "test": {
+    "accuracy": 0.9947252747252747,
+    "top3": 1.0,
+    "macro_f1": 0.9918140094517606,
+    "images": 4550
+  },
+  "input": "float32 [1,224,224,3], RGB, bilinear resize, x/127.5-1 (backend PREPROCESSING=mobilenet_v2)",
+  "backend_files": [
+    "crop_classifier.tflite",
+    "crop_names.json"
+  ],
+  "args": {
+    "task": "crop",
+    "data": "/Users/sujaydyksrra/UrbanAgriCare_local/Datasets",
+    "out": null,
+    "head_epochs": 10,
+    "fine_epochs": 25,
+    "unfreeze": 60,
+    "head_lr": 0.001,
+    "fine_lr": 3e-05,
+    "batch": 32,
+    "patience": 5,
+    "label_smoothing": 0.1,
+    "dropout": 0.3,
+    "max_class_weight": 10.0,
+    "no_augment": false,
+    "limit_per_class": 0,
+    "weights": "imagenet",
+    "seed": 42,
+    "quick": false
+  },
+  "versions": {
+    "python": "3.12.10",
+    "tensorflow": "2.22.0",
+    "keras": "3.16.0"
+  }
+}

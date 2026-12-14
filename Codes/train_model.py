@@ -1,3 +1,7 @@
+# NOTE (Dec 2026): the recommended script is now Codes/train.py (see README.md).
+# This file is kept for reference, with its shuffling bug fixed: it used to read
+# the photos class by class and shuffle only inside a 512-photo window, so each
+# epoch showed one class after another and the model favoured the last classes.
 from collections import Counter
 from pathlib import Path
 import json
@@ -56,7 +60,8 @@ def build_split(split, shuffle=False):
             label_mode="int",
             image_size=image_size,
             batch_size=batch_size,
-            shuffle=False,
+            shuffle=shuffle,
+            seed=42,
         )
 
         label_lookup = tf.constant(
@@ -72,16 +77,19 @@ def build_split(split, shuffle=False):
             dataset.map(remap, num_parallel_calls=autotune)
         )
 
-    combined = datasets[0]
-    for dataset in datasets[1:]:
-        combined = combined.concatenate(dataset)
-
     if shuffle:
-        combined = (
-            combined.unbatch()
-            .shuffle(512, seed=42, reshuffle_each_iteration=True)
-            .batch(batch_size)
-        )
+        # FIXED: mix all three datasets photo by photo (each one already shuffled
+        # file by file above) instead of reading them one after another.
+        sizes = [max(int(d.cardinality()), 1) for d in datasets]
+        combined = tf.data.Dataset.sample_from_datasets(
+            [d.unbatch() for d in datasets],
+            weights=[s / sum(sizes) for s in sizes],
+            seed=42,
+        ).batch(batch_size)
+    else:
+        combined = datasets[0]
+        for dataset in datasets[1:]:
+            combined = combined.concatenate(dataset)
 
     return combined.prefetch(autotune)
 
