@@ -1,0 +1,12 @@
+Gate fine-tuned for phone photos: ../models/runs/gate_rw
+Threshold on P(not a supported leaf): old gate 0.6, new gate 0.37 (picked on validation photos)
+
+                                            old gate    new gate
+clean_test_false_reject                        1.68%       1.44%
+test_false_accept                              0.34%       0.89%
+test_false_accept_not_leaf                     0.26%       0.44%
+test_false_accept_other_plant                  0.62%       2.49%
+phone_style_test_false_reject                 41.55%      31.15%
+other_leaves_heldout_false_accept             28.11%      25.78%
+
+Do-no-harm rule (clean false reject, false accept and held-out other plants let through at most +0.5%, phone-style false reject lower): FAILS

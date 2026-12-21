@@ -1,0 +1,19 @@
+clean        full photo old  accuracy  98.40%  right crop  99.88%  (5633 photos)
+clean        full photo new  accuracy  98.22%  right crop  99.75%  (5633 photos)
+clean        leaf-crop  old  accuracy  98.03%  right crop  99.77%  (5633 photos)
+clean        leaf-crop  new  accuracy  97.66%  right crop  99.52%  (5633 photos)
+phone_style  full photo old  accuracy  44.31%  right crop  66.24%  (2029 photos)
+phone_style  full photo new  accuracy  74.72%  right crop  91.72%  (2029 photos)
+phone_style  leaf-crop  old  accuracy  46.43%  right crop  69.15%  (2029 photos)
+phone_style  leaf-crop  new  accuracy  76.34%  right crop  92.41%  (2029 photos)
+plantdoc     full photo old  accuracy  14.71%  right crop  26.47%  (102 photos)
+plantdoc     full photo new  accuracy  22.55%  right crop  39.22%  (102 photos)
+plantdoc     leaf-crop  old  accuracy  14.71%  right crop  24.51%  (102 photos)
+plantdoc     leaf-crop  new  accuracy  22.55%  right crop  37.25%  (102 photos)
+
+clean accuracy within 1 pt of old: True  (98.40% -> 98.22%)
+better on phone_style: True  (44.31% -> 74.72%)
+better on plantdoc: True  (14.71% -> 22.55%)
+leaf crop helps the new model: False
+LEAF_CROP=off
+ADOPT

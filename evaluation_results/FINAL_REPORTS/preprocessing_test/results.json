@@ -1,0 +1,782 @@
+{
+  "v3|clean|none": {
+    "Tomato": [
+      390,
+      400
+    ],
+    "Potato": [
+      120,
+      120
+    ],
+    "Pepper": [
+      80,
+      80
+    ],
+    "Chilli": [
+      198,
+      200
+    ],
+    "Rice": [
+      237,
+      240
+    ],
+    "ALL": [
+      1025,
+      1040
+    ]
+  },
+  "v3|clean|tta": {
+    "Tomato": [
+      393,
+      400
+    ],
+    "Potato": [
+      120,
+      120
+    ],
+    "Pepper": [
+      80,
+      80
+    ],
+    "Chilli": [
+      198,
+      200
+    ],
+    "Rice": [
+      239,
+      240
+    ],
+    "ALL": [
+      1030,
+      1040
+    ]
+  },
+  "run1|clean|none": {
+    "Tomato": [
+      388,
+      400
+    ],
+    "Potato": [
+      120,
+      120
+    ],
+    "Pepper": [
+      80,
+      80
+    ],
+    "Chilli": [
+      198,
+      200
+    ],
+    "Rice": [
+      238,
+      240
+    ],
+    "ALL": [
+      1024,
+      1040
+    ]
+  },
+  "run1|clean|tta": {
+    "Tomato": [
+      391,
+      400
+    ],
+    "Potato": [
+      120,
+      120
+    ],
+    "Pepper": [
+      80,
+      80
+    ],
+    "Chilli": [
+      196,
+      200
+    ],
+    "Rice": [
+      236,
+      240
+    ],
+    "ALL": [
+      1023,
+      1040
+    ]
+  },
+  "v3|clean|leaf_crop": {
+    "Tomato": [
+      389,
+      400
+    ],
+    "Potato": [
+      120,
+      120
+    ],
+    "Pepper": [
+      80,
+      80
+    ],
+    "Chilli": [
+      194,
+      200
+    ],
+    "Rice": [
+      237,
+      240
+    ],
+    "ALL": [
+      1020,
+      1040
+    ]
+  },
+  "run1|clean|leaf_crop": {
+    "Tomato": [
+      387,
+      400
+    ],
+    "Potato": [
+      120,
+      120
+    ],
+    "Pepper": [
+      80,
+      80
+    ],
+    "Chilli": [
+      193,
+      200
+    ],
+    "Rice": [
+      237,
+      240
+    ],
+    "ALL": [
+      1017,
+      1040
+    ]
+  },
+  "v3|clean|bg_remove": {
+    "Tomato": [
+      260,
+      400
+    ],
+    "Potato": [
+      111,
+      120
+    ],
+    "Pepper": [
+      69,
+      80
+    ],
+    "Chilli": [
+      164,
+      200
+    ],
+    "Rice": [
+      200,
+      240
+    ],
+    "ALL": [
+      804,
+      1040
+    ]
+  },
+  "run1|clean|bg_remove": {
+    "Tomato": [
+      341,
+      400
+    ],
+    "Potato": [
+      116,
+      120
+    ],
+    "Pepper": [
+      74,
+      80
+    ],
+    "Chilli": [
+      184,
+      200
+    ],
+    "Rice": [
+      219,
+      240
+    ],
+    "ALL": [
+      934,
+      1040
+    ]
+  },
+  "v3|clean|light_fix": {
+    "Tomato": [
+      382,
+      400
+    ],
+    "Potato": [
+      120,
+      120
+    ],
+    "Pepper": [
+      80,
+      80
+    ],
+    "Chilli": [
+      197,
+      200
+    ],
+    "Rice": [
+      238,
+      240
+    ],
+    "ALL": [
+      1017,
+      1040
+    ]
+  },
+  "run1|clean|light_fix": {
+    "Tomato": [
+      384,
+      400
+    ],
+    "Potato": [
+      120,
+      120
+    ],
+    "Pepper": [
+      80,
+      80
+    ],
+    "Chilli": [
+      196,
+      200
+    ],
+    "Rice": [
+      236,
+      240
+    ],
+    "ALL": [
+      1016,
+      1040
+    ]
+  },
+  "v3|phone_style|none": {
+    "Tomato": [
+      111,
+      400
+    ],
+    "Potato": [
+      63,
+      120
+    ],
+    "Pepper": [
+      38,
+      80
+    ],
+    "Chilli": [
+      126,
+      200
+    ],
+    "Rice": [
+      127,
+      240
+    ],
+    "ALL": [
+      465,
+      1040
+    ]
+  },
+  "v3|phone_style|tta": {
+    "Tomato": [
+      113,
+      400
+    ],
+    "Potato": [
+      66,
+      120
+    ],
+    "Pepper": [
+      41,
+      80
+    ],
+    "Chilli": [
+      127,
+      200
+    ],
+    "Rice": [
+      131,
+      240
+    ],
+    "ALL": [
+      478,
+      1040
+    ]
+  },
+  "run1|phone_style|none": {
+    "Tomato": [
+      275,
+      400
+    ],
+    "Potato": [
+      106,
+      120
+    ],
+    "Pepper": [
+      59,
+      80
+    ],
+    "Chilli": [
+      165,
+      200
+    ],
+    "Rice": [
+      184,
+      240
+    ],
+    "ALL": [
+      789,
+      1040
+    ]
+  },
+  "run1|phone_style|tta": {
+    "Tomato": [
+      275,
+      400
+    ],
+    "Potato": [
+      103,
+      120
+    ],
+    "Pepper": [
+      62,
+      80
+    ],
+    "Chilli": [
+      169,
+      200
+    ],
+    "Rice": [
+      184,
+      240
+    ],
+    "ALL": [
+      793,
+      1040
+    ]
+  },
+  "v3|phone_style|leaf_crop": {
+    "Tomato": [
+      121,
+      400
+    ],
+    "Potato": [
+      68,
+      120
+    ],
+    "Pepper": [
+      41,
+      80
+    ],
+    "Chilli": [
+      127,
+      200
+    ],
+    "Rice": [
+      130,
+      240
+    ],
+    "ALL": [
+      487,
+      1040
+    ]
+  },
+  "run1|phone_style|leaf_crop": {
+    "Tomato": [
+      283,
+      400
+    ],
+    "Potato": [
+      108,
+      120
+    ],
+    "Pepper": [
+      63,
+      80
+    ],
+    "Chilli": [
+      163,
+      200
+    ],
+    "Rice": [
+      184,
+      240
+    ],
+    "ALL": [
+      801,
+      1040
+    ]
+  },
+  "v3|phone_style|bg_remove": {
+    "Tomato": [
+      72,
+      400
+    ],
+    "Potato": [
+      49,
+      120
+    ],
+    "Pepper": [
+      22,
+      80
+    ],
+    "Chilli": [
+      127,
+      200
+    ],
+    "Rice": [
+      121,
+      240
+    ],
+    "ALL": [
+      391,
+      1040
+    ]
+  },
+  "run1|phone_style|bg_remove": {
+    "Tomato": [
+      233,
+      400
+    ],
+    "Potato": [
+      88,
+      120
+    ],
+    "Pepper": [
+      51,
+      80
+    ],
+    "Chilli": [
+      152,
+      200
+    ],
+    "Rice": [
+      175,
+      240
+    ],
+    "ALL": [
+      699,
+      1040
+    ]
+  },
+  "v3|phone_style|light_fix": {
+    "Tomato": [
+      104,
+      400
+    ],
+    "Potato": [
+      67,
+      120
+    ],
+    "Pepper": [
+      38,
+      80
+    ],
+    "Chilli": [
+      126,
+      200
+    ],
+    "Rice": [
+      125,
+      240
+    ],
+    "ALL": [
+      460,
+      1040
+    ]
+  },
+  "run1|phone_style|light_fix": {
+    "Tomato": [
+      269,
+      400
+    ],
+    "Potato": [
+      103,
+      120
+    ],
+    "Pepper": [
+      53,
+      80
+    ],
+    "Chilli": [
+      159,
+      200
+    ],
+    "Rice": [
+      179,
+      240
+    ],
+    "ALL": [
+      763,
+      1040
+    ]
+  },
+  "v3|plantdoc|none": {
+    "Tomato": [
+      11,
+      69
+    ],
+    "Potato": [
+      2,
+      16
+    ],
+    "Pepper": [
+      2,
+      17
+    ],
+    "Chilli": [
+      0,
+      0
+    ],
+    "Rice": [
+      0,
+      0
+    ],
+    "ALL": [
+      15,
+      102
+    ]
+  },
+  "v3|plantdoc|tta": {
+    "Tomato": [
+      10,
+      69
+    ],
+    "Potato": [
+      2,
+      16
+    ],
+    "Pepper": [
+      2,
+      17
+    ],
+    "Chilli": [
+      0,
+      0
+    ],
+    "Rice": [
+      0,
+      0
+    ],
+    "ALL": [
+      14,
+      102
+    ]
+  },
+  "run1|plantdoc|none": {
+    "Tomato": [
+      14,
+      69
+    ],
+    "Potato": [
+      7,
+      16
+    ],
+    "Pepper": [
+      4,
+      17
+    ],
+    "Chilli": [
+      0,
+      0
+    ],
+    "Rice": [
+      0,
+      0
+    ],
+    "ALL": [
+      25,
+      102
+    ]
+  },
+  "run1|plantdoc|tta": {
+    "Tomato": [
+      10,
+      69
+    ],
+    "Potato": [
+      7,
+      16
+    ],
+    "Pepper": [
+      4,
+      17
+    ],
+    "Chilli": [
+      0,
+      0
+    ],
+    "Rice": [
+      0,
+      0
+    ],
+    "ALL": [
+      21,
+      102
+    ]
+  },
+  "v3|plantdoc|leaf_crop": {
+    "Tomato": [
+      11,
+      69
+    ],
+    "Potato": [
+      2,
+      16
+    ],
+    "Pepper": [
+      2,
+      17
+    ],
+    "Chilli": [
+      0,
+      0
+    ],
+    "Rice": [
+      0,
+      0
+    ],
+    "ALL": [
+      15,
+      102
+    ]
+  },
+  "run1|plantdoc|leaf_crop": {
+    "Tomato": [
+      14,
+      69
+    ],
+    "Potato": [
+      7,
+      16
+    ],
+    "Pepper": [
+      4,
+      17
+    ],
+    "Chilli": [
+      0,
+      0
+    ],
+    "Rice": [
+      0,
+      0
+    ],
+    "ALL": [
+      25,
+      102
+    ]
+  },
+  "v3|plantdoc|bg_remove": {
+    "Tomato": [
+      7,
+      69
+    ],
+    "Potato": [
+      3,
+      16
+    ],
+    "Pepper": [
+      2,
+      17
+    ],
+    "Chilli": [
+      0,
+      0
+    ],
+    "Rice": [
+      0,
+      0
+    ],
+    "ALL": [
+      12,
+      102
+    ]
+  },
+  "run1|plantdoc|bg_remove": {
+    "Tomato": [
+      14,
+      69
+    ],
+    "Potato": [
+      6,
+      16
+    ],
+    "Pepper": [
+      4,
+      17
+    ],
+    "Chilli": [
+      0,
+      0
+    ],
+    "Rice": [
+      0,
+      0
+    ],
+    "ALL": [
+      24,
+      102
+    ]
+  },
+  "v3|plantdoc|light_fix": {
+    "Tomato": [
+      10,
+      69
+    ],
+    "Potato": [
+      2,
+      16
+    ],
+    "Pepper": [
+      2,
+      17
+    ],
+    "Chilli": [
+      0,
+      0
+    ],
+    "Rice": [
+      0,
+      0
+    ],
+    "ALL": [
+      14,
+      102
+    ]
+  },
+  "run1|plantdoc|light_fix": {
+    "Tomato": [
+      11,
+      69
+    ],
+    "Potato": [
+      5,
+      16
+    ],
+    "Pepper": [
+      4,
+      17
+    ],
+    "Chilli": [
+      0,
+      0
+    ],
+    "Rice": [
+      0,
+      0
+    ],
+    "ALL": [
+      20,
+      102
+    ]
+  }
+}

@@ -1,5 +1,19 @@
 # Urban Agri-Care leaf disease models
 
+## Where everything is (Dec 2026)
+
+| What | Where |
+|---|---|
+| **All results on one page** (v1, v2, v3, run 1, run 2: accuracy, F1, confusion matrices, training curves, galleries, leaf gate, logs) | `evaluation_results/FINAL_REPORTS/index.html` (file list in its `README.txt`) |
+| Model in the app (v4-realworld = run 2, 26 classes) | `models/runs/disease_rw2`, app bundle `models/backend_bundle_rw2` |
+| Earlier models | v1 `models/urban_agri_care_finetuned.keras`, v2 `models/runs/disease_20261213-2155`, v3 `models/runs/disease_20261214-0358`, run 1 `models/runs/disease_rw_20261221-1910` |
+| Leaf gate in the app | `models/runs/gate_20261214-0855` (fine-tune attempts not installed: `models/runs/gate_rw_attempt*`) |
+| Logs, by stage | `logs/` (see `logs/README.txt`) |
+| Dataset sources and download links | `raw_data/DATASET_SOURCES.md` |
+| Pipeline scripts | `Codes/pipeline/` (real-world fine-tune: `run_realworld.sh`; report page: `python Codes/build_final_report.py`) |
+
+The sections below describe the original 29-class setup; the app now uses the 26-class models above.
+
 Code to train, test and export the two leaf models used by the Urban Agri-Care app:
 
 | Model | Classes | What it answers | File the backend loads |

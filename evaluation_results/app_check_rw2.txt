@@ -1,0 +1,22 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Leaf photos: 5634
+  answered:      4383 (77.80%); accuracy of those 99.79%
+  correct overall (turned-away photos count as wrong): 77.64%
+  turned away:   1251 (22.20%)
+     1127  We're not sure about this photo. Please retake it in good light, close to one leaf.
+      119  This leaf isn't one of the plants we support (chilli, pepper, potato, rice, tomato).
+        5  This doesn't look like a plant leaf. Please photograph a single leaf.
+
+/Users/sujaydyksrra/UrbanAgriCare_local/other_leaves_heldout: 900 photos, 864 turned away (96.00%)
+      705  This leaf isn't one of the plants we support (chilli, pepper, potato, rice, tomato).
+      159  We're not sure about this photo. Please retake it in good light, close to one leaf.
+       16  answered: Tomato___healthy
+       12  answered: Pepper,_bell___healthy
+        5  answered: Tomato___Early_blight
+        2  answered: Tomato___Septoria_leaf_spot
+
+/Users/sujaydyksrra/UrbanAgriCare_local/negatives/101_ObjectCategories: 9144 photos, 9139 turned away (99.95%)
+     8943  This doesn't look like a plant leaf. Please photograph a single leaf.
+       99  We're not sure about this photo. Please retake it in good light, close to one leaf.
+       97  This leaf isn't one of the plants we support (chilli, pepper, potato, rice, tomato).
+        5  answered: Chilli___healthy

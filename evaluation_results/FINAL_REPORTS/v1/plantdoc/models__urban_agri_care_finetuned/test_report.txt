@@ -1,0 +1,53 @@
+Model: models/urban_agri_care_finetuned.keras
+Runs as: keras
+Task: disease, split: test
+Photos: 102
+
+Accuracy (top-1):  13.73%
+Top-3 accuracy:    27.45%
+Macro F1:          0.1176
+
+Per dataset:
+  test                      13.73%  (102 photos)
+
+Healthy vs diseased correct: 64.71%
+Diseased leaves called healthy: 29 of 86 (33.7%)
+Right crop:                  39.22%
+
+class                                         precision  recall     f1  photos
+Chilli__Leaf_Curl_Virus                           0.000   0.000  0.000       0
+Chilli__Leaf_Spot                                 0.000   0.000  0.000       0
+Chilli__Veinal_Mottle_Virus                       0.000   0.000  0.000       0
+Chilli___healthy                                  0.000   0.000  0.000       0
+Healthy Rice Leaf                                 0.000   0.000  0.000       0
+Pepper__bell___Bacterial_spot                     0.000   0.000  0.000       9
+Potato___Late_blight                              0.000   0.000  0.000       8
+Sheath Blight                                     0.000   0.000  0.000       0
+Tomato_Bacterial_spot                             0.000   0.000  0.000       9
+Tomato_Early_blight                               0.000   0.000  0.000       9
+Tomato_Leaf_Mold                                  0.000   0.000  0.000       6
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.000   0.000  0.000       6
+Tomato__Tomato_mosaic_virus                       0.000   0.000  0.000      10
+Tomato_healthy                                    0.200   0.125  0.154       8
+Tomato_Late_blight                                0.135   0.500  0.213      10
+Pepper__bell___healthy                            1.000   0.125  0.222       8
+Potato___Early_blight                             1.000   0.125  0.222       8
+Tomato_Septoria_leaf_spot                         0.667   0.545  0.600      11
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+      7  Potato___Late_blight -> Tomato_Late_blight
+      6  Tomato_Bacterial_spot -> Tomato_Late_blight
+      5  Tomato__Tomato_YellowLeaf__Curl_Virus -> Chilli___healthy
+      4  Potato___Early_blight -> Tomato_Late_blight
+      4  Tomato_Early_blight -> Tomato_Late_blight
+      4  Tomato_Early_blight -> Chilli___healthy
+      4  Tomato__Tomato_mosaic_virus -> Chilli___healthy
+      3  Pepper__bell___healthy -> Chilli___healthy
+      3  Tomato_Late_blight -> Chilli___healthy
+      3  Tomato_Leaf_Mold -> Chilli___healthy
+      3  Tomato_Septoria_leaf_spot -> Chilli___healthy
+      3  Tomato__Tomato_mosaic_virus -> Tomato_healthy
+      3  Tomato_healthy -> Chilli___healthy
+      2  Pepper__bell___Bacterial_spot -> Sheath Blight
+      2  Pepper__bell___Bacterial_spot -> Tomato_Late_blight

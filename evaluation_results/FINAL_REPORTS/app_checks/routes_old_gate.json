@@ -1,0 +1,38 @@
+{
+  "models_dir": "/Users/sujaydyksrra/Desktop/urban-agri-care-frontend/backend/models",
+  "gate_threshold": 0.6,
+  "sets": {
+    "supported_clean": {
+      "photos": 5634,
+      "answer_right": 0.7763578274760383,
+      "answer_wrong": 0.001597444089456869,
+      "not_leaf": 0.0008874689385871495,
+      "plantnet_by_gate": 0.010294639687610933,
+      "plantnet_by_openset": 0.010827121050763224,
+      "retake": 0.20003549875754348
+    },
+    "supported_phone_style": {
+      "photos": 2029,
+      "answer_right": 0.2370625924100542,
+      "answer_wrong": 0.0049285362247412515,
+      "not_leaf": 0.38442582552981763,
+      "plantnet_by_gate": 0.031049778215869888,
+      "plantnet_by_openset": 0.07836372597338591,
+      "retake": 0.2641695416461311
+    },
+    "other_plants": {
+      "photos": 1221,
+      "answer": 0.029484029484029485,
+      "plantnet_by_gate": 0.7911547911547911,
+      "plantnet_by_openset": 0.04832104832104832,
+      "retake": 0.13104013104013104
+    },
+    "objects": {
+      "photos": 1145,
+      "not_leaf": 0.9956331877729258,
+      "plantnet_by_gate": 0.0017467248908296944,
+      "plantnet_by_openset": 0.0008733624454148472,
+      "retake": 0.0017467248908296944
+    }
+  }
+}

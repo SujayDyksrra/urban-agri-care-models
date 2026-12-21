@@ -1,0 +1,13 @@
+Model: models/runs/disease_rw_20261221-1910
+Accept zone per class: 95% of validation photos
+
+Supported test photos (5633): 5.93% wrongly flagged as 'not supported'
+  accuracy of the photos it accepts: 98.09% (all photos: 97.64%)
+Unseen photos in /Users/sujaydyksrra/UrbanAgriCare_local/other_leaves_heldout (900): 47.33% correctly flagged as 'not supported'
+Unseen photos in /Users/sujaydyksrra/UrbanAgriCare_local/negatives (3000): 88.57% correctly flagged as 'not supported'
+
+Other accept zones (test leaves wrongly flagged / unseen photos correctly flagged):
+  keep 0.950: 5.93% / other_leaves_heldout 47.33%, negatives 88.57%
+  keep 0.980: 2.31% / other_leaves_heldout 29.89%, negatives 80.60%
+  keep 0.990: 1.21% / other_leaves_heldout 20.33%, negatives 73.47%
+  keep 0.995: 0.80% / other_leaves_heldout 17.11%, negatives 68.97%

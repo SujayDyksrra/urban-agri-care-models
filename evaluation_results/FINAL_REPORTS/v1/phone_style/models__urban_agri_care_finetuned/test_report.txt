@@ -1,0 +1,61 @@
+Model: models/urban_agri_care_finetuned.keras
+Runs as: keras
+Task: disease, split: test
+Photos: 2029
+
+Accuracy (top-1):  25.97%
+Top-3 accuracy:    43.32%
+Macro F1:          0.2457
+
+Per dataset:
+  test                      25.97%  (2029 photos)
+
+Healthy vs diseased correct: 76.44%
+Diseased leaves called healthy: 296 of 1656 (17.9%)
+Right crop:                  59.34%
+
+class                                         precision  recall     f1  photos
+Bacterial Leaf Blight                             0.000   0.000  0.000      80
+Tomato_Bacterial_spot                             0.000   0.000  0.000      80
+Tomato_Early_blight                               0.062   0.025  0.036      80
+Chilli__Leaf_Spot                                 0.133   0.025  0.042      80
+Tomato_Spider_mites_Two_spotted_spider_mite       0.333   0.037  0.067      80
+Potato___healthy                                  0.600   0.057  0.103      53
+Tomato_Leaf_Mold                                  0.556   0.062  0.112      80
+Chilli__Leaf_Curl_Virus                           0.195   0.100  0.132      80
+Leaf Blast                                        0.583   0.087  0.152      80
+Tomato__Target_Spot                               0.265   0.113  0.158      80
+Chilli__Anthracnos                                0.227   0.125  0.161      80
+Tomato_healthy                                    0.122   0.287  0.172      80
+Pepper__bell___Bacterial_spot                     0.800   0.100  0.178      80
+Tomato_Septoria_leaf_spot                         0.450   0.113  0.180      80
+Potato___Late_blight                              0.529   0.113  0.186      80
+Tomato_Late_blight                                0.116   0.550  0.192      80
+Brown Spot                                        0.632   0.150  0.242      80
+Tomato__Tomato_mosaic_virus                       0.500   0.179  0.263      56
+Leaf scald                                        0.283   0.512  0.364      80
+Pepper__bell___healthy                            0.905   0.237  0.376      80
+Healthy Rice Leaf                                 0.330   0.463  0.385      80
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.438   0.400  0.418      80
+Chilli___healthy                                  0.354   0.713  0.473      80
+Sheath Blight                                     0.357   0.887  0.509      80
+Potato___Early_blight                             0.932   0.512  0.661      80
+Chilli__Veinal_Mottle_Virus                       0.833   0.812  0.823      80
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+     30  Potato___Late_blight -> Tomato_Late_blight
+     28  Leaf Blast -> Leaf scald
+     26  Tomato_Early_blight -> Tomato_Late_blight
+     26  Tomato__Target_Spot -> Tomato_healthy
+     25  Chilli__Anthracnos -> Chilli___healthy
+     23  Bacterial Leaf Blight -> Chilli__Damping_Off
+     23  Tomato_Bacterial_spot -> Tomato_Late_blight
+     22  Chilli__Leaf_Curl_Virus -> Tomato_Late_blight
+     22  Chilli__Leaf_Spot -> Tomato_Late_blight
+     22  Tomato__Target_Spot -> Tomato_Late_blight
+     21  Leaf scald -> Sheath Blight
+     21  Tomato_Spider_mites_Two_spotted_spider_mite -> Tomato_healthy
+     20  Bacterial Leaf Blight -> Sheath Blight
+     20  Brown Spot -> Chilli__Damping_Off
+     20  Chilli__Leaf_Spot -> Chilli__Damping_Off

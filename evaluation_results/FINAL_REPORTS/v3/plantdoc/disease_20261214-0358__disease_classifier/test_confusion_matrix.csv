@@ -1,0 +1,27 @@
+true \ predicted,"Bacterial Leaf Blight","Brown Spot","Chilli__Anthracnos","Chilli__Leaf_Curl_Virus","Chilli__Leaf_Spot","Chilli__Veinal_Mottle_Virus","Chilli___healthy","Healthy Rice Leaf","Leaf Blast","Leaf scald","Pepper__bell___Bacterial_spot","Pepper__bell___healthy","Potato___Early_blight","Potato___Late_blight","Potato___healthy","Sheath Blight","Tomato_Bacterial_spot","Tomato_Early_blight","Tomato_Late_blight","Tomato_Leaf_Mold","Tomato_Septoria_leaf_spot","Tomato_Spider_mites_Two_spotted_spider_mite","Tomato__Target_Spot","Tomato__Tomato_YellowLeaf__Curl_Virus","Tomato__Tomato_mosaic_virus","Tomato_healthy"
+"Bacterial Leaf Blight",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Brown Spot",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Chilli__Anthracnos",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Chilli__Leaf_Curl_Virus",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Chilli__Leaf_Spot",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Chilli__Veinal_Mottle_Virus",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Chilli___healthy",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Healthy Rice Leaf",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Leaf Blast",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Leaf scald",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Pepper__bell___Bacterial_spot",0,0,0,0,6,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Pepper__bell___healthy",0,0,0,1,2,2,0,0,0,0,0,1,0,0,1,0,0,0,1,0,0,0,0,0,0,0
+"Potato___Early_blight",0,0,0,0,3,1,1,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0
+"Potato___Late_blight",0,0,0,0,4,1,0,0,0,0,0,0,0,1,0,0,0,0,2,0,0,0,0,0,0,0
+"Potato___healthy",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Sheath Blight",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Tomato_Bacterial_spot",0,0,0,2,4,0,0,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0
+"Tomato_Early_blight",0,1,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+"Tomato_Late_blight",0,0,0,0,2,0,2,0,0,0,0,0,0,0,1,0,0,0,5,0,0,0,0,0,0,0
+"Tomato_Leaf_Mold",0,0,0,0,2,0,1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0
+"Tomato_Septoria_leaf_spot",0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,3,0,0,0,0,0
+"Tomato_Spider_mites_Two_spotted_spider_mite",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Tomato__Target_Spot",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Tomato__Tomato_YellowLeaf__Curl_Virus",0,0,0,4,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"Tomato__Tomato_mosaic_virus",0,0,2,1,0,1,2,0,0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0,0
+"Tomato_healthy",0,0,0,0,0,0,2,0,0,0,0,0,0,0,5,0,0,1,0,0,0,0,0,0,0,0

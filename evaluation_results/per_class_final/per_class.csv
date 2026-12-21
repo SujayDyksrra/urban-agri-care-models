@@ -1,0 +1,28 @@
+class,test_v3,test_run1,test_run2,phone_v3,phone_run1,phone_run2,test_photos,phone_photos
+Bacterial Leaf Blight,97.4,97.9,97.9,21.2,55.0,58.8,193,80
+Brown Spot,95.5,94.5,96.0,40.0,68.8,67.5,201,80
+Chilli__Anthracnos,99.0,99.0,99.0,48.8,87.5,80.0,97,80
+Chilli__Leaf_Curl_Virus,98.7,98.1,98.1,41.2,77.5,76.2,319,80
+Chilli__Leaf_Spot,97.9,97.6,98.2,42.5,55.0,63.7,335,80
+Chilli__Veinal_Mottle_Virus,100.0,100.0,100.0,91.2,95.0,95.0,257,80
+Chilli___healthy,99.0,96.9,98.3,80.0,85.0,91.2,287,80
+Healthy Rice Leaf,100.0,99.5,99.5,52.5,90.0,83.8,208,80
+Leaf Blast,99.5,97.9,98.5,48.8,68.8,62.5,194,80
+Leaf scald,99.0,99.5,99.5,57.5,77.5,81.2,194,80
+Pepper__bell___Bacterial_spot,100.0,99.3,99.3,53.8,76.2,78.8,150,80
+Pepper__bell___healthy,100.0,99.5,100.0,42.5,73.8,71.2,222,80
+Potato___Early_blight,100.0,100.0,100.0,52.5,86.2,83.8,150,80
+Potato___Late_blight,98.0,98.0,98.7,35.0,81.2,83.8,150,80
+Potato___healthy,100.0,100.0,100.0,64.2,88.7,88.7,53,53
+Sheath Blight,100.0,99.6,99.6,98.8,95.0,96.2,223,80
+Tomato_Bacterial_spot,97.2,98.1,98.4,11.2,46.2,47.5,319,80
+Tomato_Early_blight,93.3,89.3,91.3,42.5,62.5,65.0,150,80
+Tomato_Late_blight,98.9,96.8,97.5,53.8,63.7,63.7,285,80
+Tomato_Leaf_Mold,97.2,97.9,98.6,31.2,70.0,72.5,143,80
+Tomato_Septoria_leaf_spot,97.7,94.4,95.9,28.7,71.2,68.8,266,80
+Tomato_Spider_mites_Two_spotted_spider_mite,96.8,92.4,94.8,21.2,66.2,66.2,251,80
+Tomato__Target_Spot,98.1,97.6,98.1,27.5,63.7,71.2,211,80
+Tomato__Tomato_YellowLeaf__Curl_Virus,97.7,98.3,99.0,35.0,78.8,75.0,481,80
+Tomato__Tomato_mosaic_virus,100.0,98.2,98.2,10.7,89.3,91.1,56,56
+Tomato_healthy,100.0,100.0,100.0,16.2,73.8,68.8,238,80
+ALL,98.4,97.6,98.2,44.3,74.5,74.7,5633,2029

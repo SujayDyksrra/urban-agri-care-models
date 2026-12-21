@@ -1,0 +1,68 @@
+{
+  "results": {
+    "clean|full|old": {
+      "accuracy": 0.9840227232380614,
+      "right_crop": 0.9987573229185159,
+      "photos": 5633
+    },
+    "clean|full|new": {
+      "accuracy": 0.9673353452867034,
+      "right_crop": 0.9930765134031599,
+      "photos": 5633
+    },
+    "clean|crop|old": {
+      "accuracy": 0.9802946919936091,
+      "right_crop": 0.9976921711343867,
+      "photos": 5633
+    },
+    "clean|crop|new": {
+      "accuracy": 0.9591691816083792,
+      "right_crop": 0.9877507544825137,
+      "photos": 5633
+    },
+    "phone_style|full|old": {
+      "accuracy": 0.44307540660423855,
+      "right_crop": 0.6623952686052242,
+      "photos": 2029
+    },
+    "phone_style|full|new": {
+      "accuracy": 0.6826022671266634,
+      "right_crop": 0.8861508132084771,
+      "photos": 2029
+    },
+    "phone_style|crop|old": {
+      "accuracy": 0.46426811237062593,
+      "right_crop": 0.6914736323311976,
+      "photos": 2029
+    },
+    "phone_style|crop|new": {
+      "accuracy": 0.7013307047806802,
+      "right_crop": 0.8965007392804337,
+      "photos": 2029
+    },
+    "plantdoc|full|old": {
+      "accuracy": 0.14705882352941177,
+      "right_crop": 0.2647058823529412,
+      "photos": 102
+    },
+    "plantdoc|full|new": {
+      "accuracy": 0.24509803921568626,
+      "right_crop": 0.43137254901960786,
+      "photos": 102
+    },
+    "plantdoc|crop|old": {
+      "accuracy": 0.14705882352941177,
+      "right_crop": 0.24509803921568626,
+      "photos": 102
+    },
+    "plantdoc|crop|new": {
+      "accuracy": 0.24509803921568626,
+      "right_crop": 0.4215686274509804,
+      "photos": 102
+    }
+  },
+  "adopt": false,
+  "leaf_crop": false,
+  "old": "models/runs/disease_20261214-0358",
+  "new": "/Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/disease_rw_20261221-1910"
+}

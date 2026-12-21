@@ -1,0 +1,1199 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Urban Agri-Care: final model reports</title><style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
+main{max-width:1150px;margin:auto;padding:24px}h1{margin:0 0 4px}h2{margin-top:36px;border-bottom:2px solid #dde;padding-bottom:4px}
+table{border-collapse:collapse;background:#fff;margin:8px 0 16px;font-size:13px}td,th{border:1px solid #dde;padding:4px 8px;text-align:right}
+th{background:#eef1f5}td:first-child,th:first-child{text-align:left}.best{background:#e3f5e9;font-weight:600}
+img{max-width:100%;background:#fff;border:1px solid #dde;margin:6px 0}pre{background:#fff;border:1px solid #dde;padding:10px;overflow:auto;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+.note{color:#555;font-size:13px}nav a{margin-right:12px}</style></head><body><main>
+<h1>Urban Agri-Care: final model reports</h1><p class='note'>All five disease-model versions scored the same way (Codes/evaluate.py, the backend's own image code) on the same photos.</p>
+<nav><a href='#where'>Where everything is</a><a href='#versions'>Versions</a><a href='#summary'>Results</a><a href='#classes'>26 classes</a><a href='#details'>Per version</a><a href='#gate'>Leaf gate</a><a href='#app'>App check</a><a href='#pre'>Preprocessing test</a><a href='#gallery'>Galleries</a><a href='#logs'>Logs</a></nav>
+<h2 id='where'>Where everything is</h2><ul><li><b>Live app model</b>: run 2 (v4-realworld) in ~/Desktop/urban-agri-care-frontend/backend/models (bundle: models/backend_bundle_rw2, with the original leaf gate)</li><li><b>This page</b>: evaluation_results/FINAL_REPORTS/index.html (charts as PNGs in charts/, README.txt lists every file)</li><li><b>Photo gallery of run 2 on every test photo</b>: <a href='run2/gallery/gallery_run2.html'>run2/gallery/gallery_run2.html</a></li><li><b>Logs</b>: ../../logs/ (README.txt inside explains each folder)</li><li><b>Model folders</b>: v1 models/urban_agri_care_finetuned.keras; v2 models/runs/disease_20261213-2155; v3 models/runs/disease_20261214-0358; run 1 models/runs/disease_rw_20261221-1910; run 2 models/runs/disease_rw2; gate models/runs/gate_20261214-0855 (in the app); tried, not installed: models/runs/gate_rw_attempt1_fixed_threshold, models/runs/gate_rw_attempt2_not_installed</li><li><b>App bundles</b>: models/backend_bundle_20261214-0929 (v3), backend_bundle_rw1, backend_bundle_rw2</li><li><b>v3 backup of the app's model files</b>: ~/UrbanAgriCare_local/models_backup/20261221-2316_v3</li><li><b>Dataset sources and download links</b>: raw_data/DATASET_SOURCES.md</li></ul>
+<h2 id='versions'>Version history</h2><table><tr><th>version</th><th>what it is</th><th>model</th><th>training data</th><th>date</th></tr>
+<tr><td><b>v1</b></td><td style='text-align:left'>Teammate&#x27;s first model</td><td style='text-align:left'>models/urban_agri_care_finetuned.keras</td><td style='text-align:left'>29 classes (incl. 3 chilli classes later dropped for lack of public data). Original Kaggle/PlantVillage data, before cleaning.</td><td>Dec 2026 (before 10 Dec)</td></tr>
+<tr><td><b>v2</b></td><td style='text-align:left'>Rebuilt pipeline, 26 classes</td><td style='text-align:left'>models/runs/disease_20261213-2155</td><td style='text-align:left'>Cleaned Datasets v2 (31,119 photos): PlantVillage, Kaggle chilli, Mendeley chilli/potato, Kaggle Rice_Leaf_AUG. Missing the 7,219 Mendeley rice photos.</td><td>13 Dec 2026</td></tr>
+<tr><td><b>v3</b></td><td style='text-align:left'>Full dataset (was live until 21 Dec)</td><td style='text-align:left'>models/runs/disease_20261214-0358</td><td style='text-align:left'>Datasets_v3 (38,338 photos) = v2 + Mendeley rice zfwkkdj6dk.</td><td>14 Dec 2026</td></tr>
+<tr><td><b>run1</b></td><td style='text-align:left'>Real-world fine-tune 1</td><td style='text-align:left'>models/runs/disease_rw_20261221-1910</td><td style='text-align:left'>Starts from v3; same training photos with phone-camera augmentation (busy backgrounds, light, blur, noise, JPEG). Picks the epoch with the best clean + phone-style validation accuracy.</td><td>21 Dec 2026</td></tr>
+<tr><td><b>run2</b></td><td style='text-align:left'>Real-world fine-tune 2 (v4, the app model)</td><td style='text-align:left'>models/runs/disease_rw2</td><td style='text-align:left'>Starts from run 1&#x27;s best; gentler augmentation; keeps only epochs whose clean validation accuracy is within 0.7 pt of v3, then picks the best phone-style accuracy.</td><td>21 Dec 2026</td></tr>
+</table>
+<h2 id='summary'>Results: all versions, all test sets</h2><p class='note'>Normal test set: 5,633 held-out photos of Datasets_v3. Phone-style: 2,029 test photos re-shot by software as a phone would (busy backgrounds, light, blur, JPEG). PlantDoc: 102 real field photos (tomato, potato, pepper only; small, so treat as rough). v1 knows 29 classes; its extra classes count as wrong.</p>
+<table><tr><th>version</th><th>Normal test set<br>accuracy</th><th>macro F1</th><th>Phone-style test<br>accuracy</th><th>macro F1</th><th>PlantDoc field photos<br>accuracy</th><th>macro F1</th><th>top-3 (normal)</th><th>right crop (phone)</th></tr>
+<tr><td><b>v1</b></td><td class=''>47.54%</td><td>0.421</td><td class=''>25.97%</td><td>0.246</td><td class=''>13.73%</td><td>0.118</td><td>77.42%</td><td>59.34%</td></tr>
+<tr><td><b>v2</b></td><td class=''>86.15%</td><td>0.833</td><td class=''>39.38%</td><td>0.384</td><td class=''>12.75%</td><td>0.159</td><td>91.96%</td><td>65.20%</td></tr>
+<tr><td><b>v3</b></td><td class='best'>98.40%</td><td>0.984</td><td class=''>44.31%</td><td>0.454</td><td class=''>14.71%</td><td>0.188</td><td>99.80%</td><td>66.24%</td></tr>
+<tr><td><b>run1</b></td><td class=''>97.64%</td><td>0.975</td><td class=''>74.52%</td><td>0.744</td><td class='best'>24.51%</td><td>0.294</td><td>99.77%</td><td>91.57%</td></tr>
+<tr><td><b>run2</b></td><td class=''>98.22%</td><td>0.982</td><td class='best'>74.72%</td><td>0.747</td><td class=''>22.55%</td><td>0.278</td><td>99.82%</td><td>91.72%</td></tr>
+</table><div class='grid'><img src='charts/accuracy_by_test_set.png'><img src='charts/macro_f1_by_test_set.png'><img src='charts/per_crop_accuracy_normal_test.png'><img src='charts/per_crop_accuracy_phone_style.png'></div>
+<h2 id='classes'>The 26 classes: accuracy (recall) per version</h2>
+<h3>Normal test set</h3><table><tr><th>class</th><th>v1</th><th>v2</th><th>v3</th><th>run1</th><th>run2</th><th>photos</th></tr>
+<tr><td>Bacterial Leaf Blight</td><td class=''>0.0</td><td class=''>4.1</td><td class=''>97.4</td><td class='best'>97.9</td><td class='best'>97.9</td><td>193</td></tr>
+<tr><td>Brown Spot</td><td class=''>38.8</td><td class=''>77.6</td><td class=''>95.5</td><td class=''>94.5</td><td class='best'>96.0</td><td>201</td></tr>
+<tr><td>Chilli__Anthracnos</td><td class=''>14.4</td><td class=''>96.9</td><td class='best'>99.0</td><td class='best'>99.0</td><td class='best'>99.0</td><td>97</td></tr>
+<tr><td>Chilli__Leaf_Curl_Virus</td><td class=''>3.4</td><td class=''>98.1</td><td class='best'>98.7</td><td class=''>98.1</td><td class=''>98.1</td><td>319</td></tr>
+<tr><td>Chilli__Leaf_Spot</td><td class=''>20.0</td><td class=''>97.6</td><td class=''>97.9</td><td class=''>97.6</td><td class='best'>98.2</td><td>335</td></tr>
+<tr><td>Chilli__Veinal_Mottle_Virus</td><td class=''>99.6</td><td class='best'>100.0</td><td class='best'>100.0</td><td class='best'>100.0</td><td class='best'>100.0</td><td>257</td></tr>
+<tr><td>Chilli___healthy</td><td class=''>74.9</td><td class=''>98.6</td><td class='best'>99.0</td><td class=''>96.9</td><td class=''>98.3</td><td>287</td></tr>
+<tr><td>Healthy Rice Leaf</td><td class=''>39.9</td><td class=''>51.0</td><td class='best'>100.0</td><td class=''>99.5</td><td class=''>99.5</td><td>208</td></tr>
+<tr><td>Leaf Blast</td><td class=''>8.8</td><td class=''>25.3</td><td class='best'>99.5</td><td class=''>97.9</td><td class=''>98.5</td><td>194</td></tr>
+<tr><td>Leaf scald</td><td class=''>81.4</td><td class=''>10.3</td><td class=''>99.0</td><td class='best'>99.5</td><td class='best'>99.5</td><td>194</td></tr>
+<tr><td>Pepper__bell___Bacterial_spot</td><td class=''>43.3</td><td class=''>98.0</td><td class='best'>100.0</td><td class=''>99.3</td><td class=''>99.3</td><td>150</td></tr>
+<tr><td>Pepper__bell___healthy</td><td class=''>77.0</td><td class=''>99.5</td><td class='best'>100.0</td><td class=''>99.5</td><td class='best'>100.0</td><td>222</td></tr>
+<tr><td>Potato___Early_blight</td><td class=''>84.7</td><td class='best'>100.0</td><td class='best'>100.0</td><td class='best'>100.0</td><td class='best'>100.0</td><td>150</td></tr>
+<tr><td>Potato___Late_blight</td><td class=''>37.3</td><td class='best'>99.3</td><td class=''>98.0</td><td class=''>98.0</td><td class=''>98.7</td><td>150</td></tr>
+<tr><td>Potato___healthy</td><td class=''>18.9</td><td class='best'>100.0</td><td class='best'>100.0</td><td class='best'>100.0</td><td class='best'>100.0</td><td>53</td></tr>
+<tr><td>Sheath Blight</td><td class=''>97.8</td><td class=''>96.4</td><td class='best'>100.0</td><td class=''>99.6</td><td class=''>99.6</td><td>223</td></tr>
+<tr><td>Tomato_Bacterial_spot</td><td class=''>13.2</td><td class=''>95.6</td><td class=''>97.2</td><td class=''>98.1</td><td class='best'>98.4</td><td>319</td></tr>
+<tr><td>Tomato_Early_blight</td><td class=''>10.7</td><td class=''>86.7</td><td class='best'>93.3</td><td class=''>89.3</td><td class=''>91.3</td><td>150</td></tr>
+<tr><td>Tomato_Late_blight</td><td class=''>72.6</td><td class=''>96.8</td><td class='best'>98.9</td><td class=''>96.8</td><td class=''>97.5</td><td>285</td></tr>
+<tr><td>Tomato_Leaf_Mold</td><td class=''>32.9</td><td class=''>95.1</td><td class=''>97.2</td><td class=''>97.9</td><td class='best'>98.6</td><td>143</td></tr>
+<tr><td>Tomato_Septoria_leaf_spot</td><td class=''>38.3</td><td class=''>95.9</td><td class='best'>97.7</td><td class=''>94.4</td><td class=''>95.9</td><td>266</td></tr>
+<tr><td>Tomato_Spider_mites_Two_spotted_spider_mite</td><td class=''>7.6</td><td class=''>94.0</td><td class='best'>96.8</td><td class=''>92.4</td><td class=''>94.8</td><td>251</td></tr>
+<tr><td>Tomato__Target_Spot</td><td class=''>0.9</td><td class=''>96.7</td><td class='best'>98.1</td><td class=''>97.6</td><td class='best'>98.1</td><td>211</td></tr>
+<tr><td>Tomato__Tomato_YellowLeaf__Curl_Virus</td><td class=''>84.0</td><td class=''>97.7</td><td class=''>97.7</td><td class=''>98.3</td><td class='best'>99.0</td><td>481</td></tr>
+<tr><td>Tomato__Tomato_mosaic_virus</td><td class=''>98.2</td><td class=''>98.2</td><td class='best'>100.0</td><td class=''>98.2</td><td class=''>98.2</td><td>56</td></tr>
+<tr><td>Tomato_healthy</td><td class='best'>100.0</td><td class='best'>100.0</td><td class='best'>100.0</td><td class='best'>100.0</td><td class='best'>100.0</td><td>238</td></tr>
+</table>
+<h3>Phone-style test</h3><table><tr><th>class</th><th>v1</th><th>v2</th><th>v3</th><th>run1</th><th>run2</th><th>photos</th></tr>
+<tr><td>Bacterial Leaf Blight</td><td class=''>0.0</td><td class=''>2.5</td><td class=''>21.2</td><td class=''>55.0</td><td class='best'>58.8</td><td>80</td></tr>
+<tr><td>Brown Spot</td><td class=''>15.0</td><td class=''>31.2</td><td class=''>40.0</td><td class='best'>68.8</td><td class=''>67.5</td><td>80</td></tr>
+<tr><td>Chilli__Anthracnos</td><td class=''>12.5</td><td class=''>51.2</td><td class=''>48.7</td><td class='best'>87.5</td><td class=''>80.0</td><td>80</td></tr>
+<tr><td>Chilli__Leaf_Curl_Virus</td><td class=''>10.0</td><td class=''>46.3</td><td class=''>41.2</td><td class='best'>77.5</td><td class=''>76.2</td><td>80</td></tr>
+<tr><td>Chilli__Leaf_Spot</td><td class=''>2.5</td><td class=''>37.5</td><td class=''>42.5</td><td class=''>55.0</td><td class='best'>63.7</td><td>80</td></tr>
+<tr><td>Chilli__Veinal_Mottle_Virus</td><td class=''>81.2</td><td class=''>92.5</td><td class=''>91.2</td><td class='best'>95.0</td><td class='best'>95.0</td><td>80</td></tr>
+<tr><td>Chilli___healthy</td><td class=''>71.3</td><td class=''>85.0</td><td class=''>80.0</td><td class=''>85.0</td><td class='best'>91.2</td><td>80</td></tr>
+<tr><td>Healthy Rice Leaf</td><td class=''>46.3</td><td class=''>51.2</td><td class=''>52.5</td><td class='best'>90.0</td><td class=''>83.8</td><td>80</td></tr>
+<tr><td>Leaf Blast</td><td class=''>8.7</td><td class=''>10.0</td><td class=''>48.7</td><td class='best'>68.8</td><td class=''>62.5</td><td>80</td></tr>
+<tr><td>Leaf scald</td><td class=''>51.2</td><td class=''>5.0</td><td class=''>57.5</td><td class=''>77.5</td><td class='best'>81.2</td><td>80</td></tr>
+<tr><td>Pepper__bell___Bacterial_spot</td><td class=''>10.0</td><td class=''>51.2</td><td class=''>53.7</td><td class=''>76.2</td><td class='best'>78.7</td><td>80</td></tr>
+<tr><td>Pepper__bell___healthy</td><td class=''>23.7</td><td class=''>43.8</td><td class=''>42.5</td><td class='best'>73.8</td><td class=''>71.3</td><td>80</td></tr>
+<tr><td>Potato___Early_blight</td><td class=''>51.2</td><td class=''>58.8</td><td class=''>52.5</td><td class='best'>86.3</td><td class=''>83.8</td><td>80</td></tr>
+<tr><td>Potato___Late_blight</td><td class=''>11.3</td><td class=''>36.2</td><td class=''>35.0</td><td class=''>81.2</td><td class='best'>83.8</td><td>80</td></tr>
+<tr><td>Potato___healthy</td><td class=''>5.7</td><td class=''>60.4</td><td class=''>64.2</td><td class='best'>88.7</td><td class='best'>88.7</td><td>53</td></tr>
+<tr><td>Sheath Blight</td><td class=''>88.7</td><td class=''>95.0</td><td class='best'>98.8</td><td class=''>95.0</td><td class=''>96.3</td><td>80</td></tr>
+<tr><td>Tomato_Bacterial_spot</td><td class=''>0.0</td><td class=''>17.5</td><td class=''>11.3</td><td class=''>46.3</td><td class='best'>47.5</td><td>80</td></tr>
+<tr><td>Tomato_Early_blight</td><td class=''>2.5</td><td class=''>40.0</td><td class=''>42.5</td><td class=''>62.5</td><td class='best'>65.0</td><td>80</td></tr>
+<tr><td>Tomato_Late_blight</td><td class=''>55.0</td><td class=''>53.7</td><td class=''>53.7</td><td class='best'>63.7</td><td class='best'>63.7</td><td>80</td></tr>
+<tr><td>Tomato_Leaf_Mold</td><td class=''>6.2</td><td class=''>35.0</td><td class=''>31.2</td><td class=''>70.0</td><td class='best'>72.5</td><td>80</td></tr>
+<tr><td>Tomato_Septoria_leaf_spot</td><td class=''>11.3</td><td class=''>23.7</td><td class=''>28.7</td><td class='best'>71.3</td><td class=''>68.8</td><td>80</td></tr>
+<tr><td>Tomato_Spider_mites_Two_spotted_spider_mite</td><td class=''>3.7</td><td class=''>21.2</td><td class=''>21.2</td><td class='best'>66.2</td><td class='best'>66.2</td><td>80</td></tr>
+<tr><td>Tomato__Target_Spot</td><td class=''>11.3</td><td class=''>30.0</td><td class=''>27.5</td><td class=''>63.7</td><td class='best'>71.3</td><td>80</td></tr>
+<tr><td>Tomato__Tomato_YellowLeaf__Curl_Virus</td><td class=''>40.0</td><td class=''>26.3</td><td class=''>35.0</td><td class='best'>78.7</td><td class=''>75.0</td><td>80</td></tr>
+<tr><td>Tomato__Tomato_mosaic_virus</td><td class=''>17.9</td><td class=''>8.9</td><td class=''>10.7</td><td class=''>89.3</td><td class='best'>91.1</td><td>56</td></tr>
+<tr><td>Tomato_healthy</td><td class=''>28.7</td><td class=''>7.5</td><td class=''>16.3</td><td class='best'>73.8</td><td class=''>68.8</td><td>80</td></tr>
+</table>
+<h2 id='details'>Each version in detail</h2>
+<details><summary>v1: Teammate&#x27;s first model</summary>
+<table><tr><th>test set</th><th>accuracy</th><th>top-3</th><th>macro P</th><th>macro R</th><th>macro F1</th><th>weighted P</th><th>weighted R</th><th>weighted F1</th></tr>
+<tr><td>Normal test set</td><td>47.54%</td><td>77.42%</td><td>0.614</td><td>0.461</td><td>0.421</td><td>0.646</td><td>0.475</td><td>0.440</td></tr>
+<tr><td>Phone-style test</td><td>25.97%</td><td>43.32%</td><td>0.405</td><td>0.256</td><td>0.246</td><td>0.401</td><td>0.260</td><td>0.247</td></tr>
+<tr><td>PlantDoc field photos</td><td>13.73%</td><td>27.45%</td><td>0.167</td><td>0.079</td><td>0.118</td><td>0.258</td><td>0.137</td><td>0.132</td></tr>
+</table>
+<p><b>Training curves</b></p><img src='charts/training_curves_v1.png'>
+<div class='grid'>
+<div><b>Confusion matrix, Normal test set</b><a href='v1/normal_test/models__urban_agri_care_finetuned/test_confusion_matrix.png'><img src='v1/normal_test/models__urban_agri_care_finetuned/test_confusion_matrix.png'></a></div>
+<div><b>Confusion matrix, Phone-style test</b><a href='v1/phone_style/models__urban_agri_care_finetuned/test_confusion_matrix.png'><img src='v1/phone_style/models__urban_agri_care_finetuned/test_confusion_matrix.png'></a></div>
+<div><b>Confusion matrix, PlantDoc field photos</b><a href='v1/plantdoc/models__urban_agri_care_finetuned/test_confusion_matrix.png'><img src='v1/plantdoc/models__urban_agri_care_finetuned/test_confusion_matrix.png'></a></div>
+</div>
+<details><summary>Full report, Normal test set (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/urban_agri_care_finetuned.keras
+Runs as: keras
+Task: disease, split: test
+Photos: 5633
+
+Accuracy (top-1):  47.54%
+Top-3 accuracy:    77.42%
+Macro F1:          0.4207
+
+Per dataset:
+  Chilli_Cleaned            43.47%  (1295 photos)
+  PlantVillage_Cleaned      49.95%  (3125 photos)
+  Rice_Cleaned_Complete     45.67%  (1213 photos)
+
+Healthy vs diseased correct: 75.61%
+Diseased leaves called healthy: 1187 of 4625 (25.7%)
+Right crop:                  83.28%
+
+class                                         precision  recall     f1  photos
+Bacterial Leaf Blight                             0.000   0.000  0.000     193
+Tomato__Target_Spot                               0.051   0.009  0.016     211
+Chilli__Leaf_Curl_Virus                           1.000   0.034  0.067     319
+Tomato_Spider_mites_Two_spotted_spider_mite       0.655   0.076  0.136     251
+Leaf Blast                                        0.347   0.088  0.140     194
+Tomato_Early_blight                               0.696   0.107  0.185     150
+Tomato_Bacterial_spot                             0.977   0.132  0.232     319
+Potato___healthy                                  0.303   0.189  0.233      53
+Chilli__Anthracnos                                0.737   0.144  0.241      97
+Tomato_healthy                                    0.178   1.000  0.303     238
+Tomato__Tomato_mosaic_virus                       0.180   0.982  0.304      56
+Chilli__Leaf_Spot                                 0.985   0.200  0.333     335
+Leaf scald                                        0.269   0.814  0.404     194
+Tomato_Septoria_leaf_spot                         0.520   0.383  0.442     266
+Tomato_Leaf_Mold                                  0.712   0.329  0.450     143
+Healthy Rice Leaf                                 0.761   0.399  0.524     208
+Brown Spot                                        0.848   0.388  0.532     201
+Potato___Late_blight                              0.949   0.373  0.536     150
+Pepper__bell___Bacterial_spot                     0.855   0.433  0.575     150
+Tomato_Late_blight                                0.511   0.726  0.600     285
+Sheath Blight                                     0.465   0.978  0.630     223
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.593   0.840  0.695     481
+Pepper__bell___healthy                            0.707   0.770  0.737     222
+Chilli___healthy                                  0.744   0.749  0.747     287
+Potato___Early_blight                             0.948   0.847  0.894     150
+Chilli__Veinal_Mottle_Virus                       0.973   0.996  0.985     257
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+    223  Tomato_Spider_mites_Two_spotted_spider_mite -&gt; Tomato_healthy
+    204  Tomato__Target_Spot -&gt; Tomato_healthy
+    175  Tomato_Bacterial_spot -&gt; Tomato_healthy
+    137  Chilli__Leaf_Curl_Virus -&gt; Tomato__Tomato_YellowLeaf__Curl_Virus
+    108  Chilli__Leaf_Spot -&gt; Tomato__Tomato_YellowLeaf__Curl_Virus
+    106  Healthy Rice Leaf -&gt; Leaf scald
+    102  Tomato_Septoria_leaf_spot -&gt; Tomato_healthy
+     96  Bacterial Leaf Blight -&gt; Sheath Blight
+     93  Leaf Blast -&gt; Leaf scald
+     82  Bacterial Leaf Blight -&gt; Leaf scald
+     67  Tomato_Early_blight -&gt; Tomato_healthy
+     64  Brown Spot -&gt; Leaf scald
+     63  Tomato_Bacterial_spot -&gt; Tomato_Septoria_leaf_spot
+     60  Leaf Blast -&gt; Sheath Blight
+     59  Potato___Late_blight -&gt; Tomato_healthy
+</pre></details>
+<details><summary>Full report, Phone-style test (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/urban_agri_care_finetuned.keras
+Runs as: keras
+Task: disease, split: test
+Photos: 2029
+
+Accuracy (top-1):  25.97%
+Top-3 accuracy:    43.32%
+Macro F1:          0.2457
+
+Per dataset:
+  test                      25.97%  (2029 photos)
+
+Healthy vs diseased correct: 76.44%
+Diseased leaves called healthy: 296 of 1656 (17.9%)
+Right crop:                  59.34%
+
+class                                         precision  recall     f1  photos
+Bacterial Leaf Blight                             0.000   0.000  0.000      80
+Tomato_Bacterial_spot                             0.000   0.000  0.000      80
+Tomato_Early_blight                               0.062   0.025  0.036      80
+Chilli__Leaf_Spot                                 0.133   0.025  0.042      80
+Tomato_Spider_mites_Two_spotted_spider_mite       0.333   0.037  0.067      80
+Potato___healthy                                  0.600   0.057  0.103      53
+Tomato_Leaf_Mold                                  0.556   0.062  0.112      80
+Chilli__Leaf_Curl_Virus                           0.195   0.100  0.132      80
+Leaf Blast                                        0.583   0.087  0.152      80
+Tomato__Target_Spot                               0.265   0.113  0.158      80
+Chilli__Anthracnos                                0.227   0.125  0.161      80
+Tomato_healthy                                    0.122   0.287  0.172      80
+Pepper__bell___Bacterial_spot                     0.800   0.100  0.178      80
+Tomato_Septoria_leaf_spot                         0.450   0.113  0.180      80
+Potato___Late_blight                              0.529   0.113  0.186      80
+Tomato_Late_blight                                0.116   0.550  0.192      80
+Brown Spot                                        0.632   0.150  0.242      80
+Tomato__Tomato_mosaic_virus                       0.500   0.179  0.263      56
+Leaf scald                                        0.283   0.512  0.364      80
+Pepper__bell___healthy                            0.905   0.237  0.376      80
+Healthy Rice Leaf                                 0.330   0.463  0.385      80
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.438   0.400  0.418      80
+Chilli___healthy                                  0.354   0.713  0.473      80
+Sheath Blight                                     0.357   0.887  0.509      80
+Potato___Early_blight                             0.932   0.512  0.661      80
+Chilli__Veinal_Mottle_Virus                       0.833   0.812  0.823      80
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+     30  Potato___Late_blight -&gt; Tomato_Late_blight
+     28  Leaf Blast -&gt; Leaf scald
+     26  Tomato_Early_blight -&gt; Tomato_Late_blight
+     26  Tomato__Target_Spot -&gt; Tomato_healthy
+     25  Chilli__Anthracnos -&gt; Chilli___healthy
+     23  Bacterial Leaf Blight -&gt; Chilli__Damping_Off
+     23  Tomato_Bacterial_spot -&gt; Tomato_Late_blight
+     22  Chilli__Leaf_Curl_Virus -&gt; Tomato_Late_blight
+     22  Chilli__Leaf_Spot -&gt; Tomato_Late_blight
+     22  Tomato__Target_Spot -&gt; Tomato_Late_blight
+     21  Leaf scald -&gt; Sheath Blight
+     21  Tomato_Spider_mites_Two_spotted_spider_mite -&gt; Tomato_healthy
+     20  Bacterial Leaf Blight -&gt; Sheath Blight
+     20  Brown Spot -&gt; Chilli__Damping_Off
+     20  Chilli__Leaf_Spot -&gt; Chilli__Damping_Off
+</pre></details>
+<details><summary>Full report, PlantDoc field photos (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/urban_agri_care_finetuned.keras
+Runs as: keras
+Task: disease, split: test
+Photos: 102
+
+Accuracy (top-1):  13.73%
+Top-3 accuracy:    27.45%
+Macro F1:          0.1176
+
+Per dataset:
+  test                      13.73%  (102 photos)
+
+Healthy vs diseased correct: 64.71%
+Diseased leaves called healthy: 29 of 86 (33.7%)
+Right crop:                  39.22%
+
+class                                         precision  recall     f1  photos
+Chilli__Leaf_Curl_Virus                           0.000   0.000  0.000       0
+Chilli__Leaf_Spot                                 0.000   0.000  0.000       0
+Chilli__Veinal_Mottle_Virus                       0.000   0.000  0.000       0
+Chilli___healthy                                  0.000   0.000  0.000       0
+Healthy Rice Leaf                                 0.000   0.000  0.000       0
+Pepper__bell___Bacterial_spot                     0.000   0.000  0.000       9
+Potato___Late_blight                              0.000   0.000  0.000       8
+Sheath Blight                                     0.000   0.000  0.000       0
+Tomato_Bacterial_spot                             0.000   0.000  0.000       9
+Tomato_Early_blight                               0.000   0.000  0.000       9
+Tomato_Leaf_Mold                                  0.000   0.000  0.000       6
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.000   0.000  0.000       6
+Tomato__Tomato_mosaic_virus                       0.000   0.000  0.000      10
+Tomato_healthy                                    0.200   0.125  0.154       8
+Tomato_Late_blight                                0.135   0.500  0.213      10
+Pepper__bell___healthy                            1.000   0.125  0.222       8
+Potato___Early_blight                             1.000   0.125  0.222       8
+Tomato_Septoria_leaf_spot                         0.667   0.545  0.600      11
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+      7  Potato___Late_blight -&gt; Tomato_Late_blight
+      6  Tomato_Bacterial_spot -&gt; Tomato_Late_blight
+      5  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Chilli___healthy
+      4  Potato___Early_blight -&gt; Tomato_Late_blight
+      4  Tomato_Early_blight -&gt; Tomato_Late_blight
+      4  Tomato_Early_blight -&gt; Chilli___healthy
+      4  Tomato__Tomato_mosaic_virus -&gt; Chilli___healthy
+      3  Pepper__bell___healthy -&gt; Chilli___healthy
+      3  Tomato_Late_blight -&gt; Chilli___healthy
+      3  Tomato_Leaf_Mold -&gt; Chilli___healthy
+      3  Tomato_Septoria_leaf_spot -&gt; Chilli___healthy
+      3  Tomato__Tomato_mosaic_virus -&gt; Tomato_healthy
+      3  Tomato_healthy -&gt; Chilli___healthy
+      2  Pepper__bell___Bacterial_spot -&gt; Sheath Blight
+      2  Pepper__bell___Bacterial_spot -&gt; Tomato_Late_blight
+</pre></details>
+</details>
+<details><summary>v2: Rebuilt pipeline, 26 classes</summary>
+<table><tr><th>test set</th><th>accuracy</th><th>top-3</th><th>macro P</th><th>macro R</th><th>macro F1</th><th>weighted P</th><th>weighted R</th><th>weighted F1</th></tr>
+<tr><td>Normal test set</td><td>86.15%</td><td>91.96%</td><td>0.860</td><td>0.850</td><td>0.833</td><td>0.866</td><td>0.861</td><td>0.844</td></tr>
+<tr><td>Phone-style test</td><td>39.38%</td><td>56.33%</td><td>0.492</td><td>0.393</td><td>0.384</td><td>0.494</td><td>0.394</td><td>0.384</td></tr>
+<tr><td>PlantDoc field photos</td><td>12.75%</td><td>29.41%</td><td>0.289</td><td>0.075</td><td>0.159</td><td>0.479</td><td>0.127</td><td>0.167</td></tr>
+</table>
+<p><b>Training curves</b></p><img src='charts/training_curves_v2.png'>
+<div class='grid'>
+<div><b>Confusion matrix, Normal test set</b><a href='v2/normal_test/disease_20261213-2155__disease_classifier/test_confusion_matrix.png'><img src='v2/normal_test/disease_20261213-2155__disease_classifier/test_confusion_matrix.png'></a></div>
+<div><b>Confusion matrix, Phone-style test</b><a href='v2/phone_style/disease_20261213-2155__disease_classifier/test_confusion_matrix.png'><img src='v2/phone_style/disease_20261213-2155__disease_classifier/test_confusion_matrix.png'></a></div>
+<div><b>Confusion matrix, PlantDoc field photos</b><a href='v2/plantdoc/disease_20261213-2155__disease_classifier/test_confusion_matrix.png'><img src='v2/plantdoc/disease_20261213-2155__disease_classifier/test_confusion_matrix.png'></a></div>
+</div>
+<details><summary>Full report, Normal test set (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/runs/disease_20261213-2155/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 5633
+
+Accuracy (top-1):  86.15%
+Top-3 accuracy:    91.96%
+Macro F1:          0.8325
+
+Per dataset:
+  Chilli_Cleaned            98.38%  (1295 photos)
+  PlantVillage_Cleaned      96.80%  (3125 photos)
+  Rice_Cleaned_Complete     45.67%  (1213 photos)
+
+Healthy vs diseased correct: 96.88%
+Diseased leaves called healthy: 70 of 4625 (1.5%)
+Right crop:                  97.09%
+
+class                                         precision  recall     f1  photos
+Bacterial Leaf Blight                             0.258   0.041  0.071     193
+Leaf scald                                        0.833   0.103  0.183     194
+Leaf Blast                                        0.576   0.253  0.351     194
+Brown Spot                                        0.324   0.776  0.457     201
+Healthy Rice Leaf                                 0.667   0.510  0.578     208
+Chilli__Leaf_Curl_Virus                           0.756   0.981  0.854     319
+Sheath Blight                                     0.768   0.964  0.855     223
+Chilli__Anthracnos                                0.777   0.969  0.862      97
+Tomato__Target_Spot                               0.854   0.967  0.907     211
+Tomato_Early_blight                               0.985   0.867  0.922     150
+Chilli__Leaf_Spot                                 0.901   0.976  0.937     335
+Tomato_Spider_mites_Two_spotted_spider_mite       0.963   0.940  0.952     251
+Tomato_Leaf_Mold                                  0.965   0.951  0.958     143
+Tomato_Bacterial_spot                             0.965   0.956  0.961     319
+Tomato_Late_blight                                0.958   0.968  0.963     285
+Tomato__Tomato_mosaic_virus                       0.948   0.982  0.965      56
+Tomato_Septoria_leaf_spot                         0.973   0.959  0.966     266
+Tomato_healthy                                    0.952   1.000  0.975     238
+Potato___Late_blight                              0.961   0.993  0.977     150
+Chilli___healthy                                  0.986   0.986  0.986     287
+Pepper__bell___Bacterial_spot                     0.993   0.980  0.987     150
+Tomato__Tomato_YellowLeaf__Curl_Virus             1.000   0.977  0.988     481
+Pepper__bell___healthy                            0.991   0.995  0.993     222
+Potato___Early_blight                             0.993   1.000  0.997     150
+Chilli__Veinal_Mottle_Virus                       1.000   1.000  1.000     257
+Potato___healthy                                  1.000   1.000  1.000      53
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+    103  Leaf Blast -&gt; Brown Spot
+    101  Healthy Rice Leaf -&gt; Brown Spot
+     96  Bacterial Leaf Blight -&gt; Brown Spot
+     54  Leaf scald -&gt; Chilli__Leaf_Curl_Virus
+     46  Leaf scald -&gt; Sheath Blight
+     34  Bacterial Leaf Blight -&gt; Healthy Rice Leaf
+     23  Leaf scald -&gt; Brown Spot
+     18  Bacterial Leaf Blight -&gt; Chilli__Leaf_Spot
+     17  Leaf scald -&gt; Bacterial Leaf Blight
+     16  Leaf scald -&gt; Leaf Blast
+     14  Bacterial Leaf Blight -&gt; Sheath Blight
+     13  Bacterial Leaf Blight -&gt; Chilli__Leaf_Curl_Virus
+     13  Brown Spot -&gt; Chilli__Leaf_Curl_Virus
+     13  Leaf Blast -&gt; Chilli__Leaf_Curl_Virus
+     12  Brown Spot -&gt; Leaf Blast
+</pre></details>
+<details><summary>Full report, Phone-style test (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/runs/disease_20261213-2155/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 2029
+
+Accuracy (top-1):  39.38%
+Top-3 accuracy:    56.33%
+Macro F1:          0.3836
+
+Per dataset:
+  test                      39.38%  (2029 photos)
+
+Healthy vs diseased correct: 80.63%
+Diseased leaves called healthy: 243 of 1656 (14.7%)
+Right crop:                  65.20%
+
+class                                         precision  recall     f1  photos
+Bacterial Leaf Blight                             0.154   0.025  0.043      80
+Leaf scald                                        0.400   0.050  0.089      80
+Tomato_healthy                                    0.300   0.075  0.120      80
+Tomato__Tomato_mosaic_virus                       0.294   0.089  0.137      56
+Leaf Blast                                        0.667   0.100  0.174      80
+Tomato_Bacterial_spot                             0.304   0.175  0.222      80
+Tomato_Late_blight                                0.143   0.537  0.226      80
+Chilli__Leaf_Curl_Virus                           0.208   0.463  0.287      80
+Tomato_Spider_mites_Two_spotted_spider_mite       0.472   0.212  0.293      80
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.339   0.263  0.296      80
+Chilli__Leaf_Spot                                 0.270   0.375  0.314      80
+Tomato_Early_blight                               0.264   0.400  0.318      80
+Tomato_Septoria_leaf_spot                         0.679   0.237  0.352      80
+Brown Spot                                        0.431   0.312  0.362      80
+Chilli__Anthracnos                                0.318   0.512  0.392      80
+Chilli___healthy                                  0.263   0.850  0.401      80
+Tomato_Leaf_Mold                                  0.583   0.350  0.438      80
+Potato___Late_blight                              0.592   0.362  0.450      80
+Tomato__Target_Spot                               0.923   0.300  0.453      80
+Healthy Rice Leaf                                 0.482   0.512  0.497      80
+Potato___healthy                                  0.492   0.604  0.542      53
+Pepper__bell___healthy                            0.946   0.438  0.598      80
+Pepper__bell___Bacterial_spot                     0.891   0.512  0.651      80
+Sheath Blight                                     0.559   0.950  0.704      80
+Potato___Early_blight                             0.979   0.588  0.734      80
+Chilli__Veinal_Mottle_Virus                       0.841   0.925  0.881      80
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+     24  Tomato_Spider_mites_Two_spotted_spider_mite -&gt; Tomato_Late_blight
+     24  Tomato__Tomato_mosaic_virus -&gt; Tomato_Late_blight
+     20  Leaf scald -&gt; Sheath Blight
+     20  Potato___Late_blight -&gt; Tomato_Late_blight
+     18  Leaf Blast -&gt; Brown Spot
+     18  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Chilli__Leaf_Curl_Virus
+     17  Bacterial Leaf Blight -&gt; Chilli___healthy
+     17  Tomato_healthy -&gt; Chilli__Leaf_Curl_Virus
+     16  Chilli__Leaf_Curl_Virus -&gt; Chilli___healthy
+     15  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Tomato_Late_blight
+     14  Chilli__Anthracnos -&gt; Chilli___healthy
+     14  Tomato_Bacterial_spot -&gt; Tomato_Late_blight
+     14  Tomato_Early_blight -&gt; Tomato_Late_blight
+     14  Tomato_Leaf_Mold -&gt; Tomato_Late_blight
+     14  Tomato_healthy -&gt; Tomato_Late_blight
+</pre></details>
+<details><summary>Full report, PlantDoc field photos (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/runs/disease_20261213-2155/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 102
+
+Accuracy (top-1):  12.75%
+Top-3 accuracy:    29.41%
+Macro F1:          0.1590
+
+Per dataset:
+  test                      12.75%  (102 photos)
+
+Healthy vs diseased correct: 82.35%
+Diseased leaves called healthy: 13 of 86 (15.1%)
+Right crop:                  25.49%
+
+class                                         precision  recall     f1  photos
+Chilli__Anthracnos                                0.000   0.000  0.000       0
+Chilli__Leaf_Curl_Virus                           0.000   0.000  0.000       0
+Chilli__Leaf_Spot                                 0.000   0.000  0.000       0
+Chilli__Veinal_Mottle_Virus                       0.000   0.000  0.000       0
+Chilli___healthy                                  0.000   0.000  0.000       0
+Potato___healthy                                  0.000   0.000  0.000       0
+Tomato_Leaf_Mold                                  0.000   0.000  0.000       6
+Tomato_Spider_mites_Two_spotted_spider_mite       0.000   0.000  0.000       0
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.000   0.000  0.000       6
+Tomato__Tomato_mosaic_virus                       0.000   0.000  0.000      10
+Tomato_healthy                                    0.000   0.000  0.000       8
+Tomato_Early_blight                               0.167   0.111  0.133       9
+Tomato_Septoria_leaf_spot                         1.000   0.091  0.167      11
+Pepper__bell___Bacterial_spot                     0.500   0.111  0.182       9
+Tomato_Bacterial_spot                             0.500   0.111  0.182       9
+Pepper__bell___healthy                            1.000   0.125  0.222       8
+Potato___Late_blight                              1.000   0.125  0.222       8
+Potato___Early_blight                             1.000   0.250  0.400       8
+Tomato_Late_blight                                0.333   0.500  0.400      10
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+      6  Pepper__bell___Bacterial_spot -&gt; Chilli__Leaf_Spot
+      6  Tomato_Septoria_leaf_spot -&gt; Chilli__Leaf_Spot
+      5  Tomato_Early_blight -&gt; Chilli__Leaf_Spot
+      5  Tomato_healthy -&gt; Potato___healthy
+      3  Potato___Early_blight -&gt; Chilli__Leaf_Spot
+      3  Potato___Late_blight -&gt; Tomato_Late_blight
+      3  Potato___Late_blight -&gt; Chilli__Leaf_Spot
+      3  Tomato_Bacterial_spot -&gt; Chilli__Leaf_Spot
+      3  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Chilli__Leaf_Curl_Virus
+      3  Tomato__Tomato_mosaic_virus -&gt; Tomato_Late_blight
+      3  Tomato__Tomato_mosaic_virus -&gt; Chilli___healthy
+      2  Pepper__bell___healthy -&gt; Chilli__Veinal_Mottle_Virus
+      2  Pepper__bell___healthy -&gt; Potato___healthy
+      2  Tomato_Bacterial_spot -&gt; Chilli__Leaf_Curl_Virus
+      2  Tomato_Early_blight -&gt; Chilli___healthy
+</pre></details>
+</details>
+<details><summary>v3: Full dataset (was live until 21 Dec)</summary>
+<table><tr><th>test set</th><th>accuracy</th><th>top-3</th><th>macro P</th><th>macro R</th><th>macro F1</th><th>weighted P</th><th>weighted R</th><th>weighted F1</th></tr>
+<tr><td>Normal test set</td><td>98.40%</td><td>99.80%</td><td>0.983</td><td>0.985</td><td>0.984</td><td>0.984</td><td>0.984</td><td>0.984</td></tr>
+<tr><td>Phone-style test</td><td>44.31%</td><td>61.11%</td><td>0.578</td><td>0.442</td><td>0.454</td><td>0.578</td><td>0.443</td><td>0.455</td></tr>
+<tr><td>PlantDoc field photos</td><td>14.71%</td><td>32.35%</td><td>0.320</td><td>0.087</td><td>0.188</td><td>0.520</td><td>0.147</td><td>0.198</td></tr>
+</table>
+<p><b>Training curves</b></p><img src='charts/training_curves_v3.png'>
+<div class='grid'>
+<div><b>Confusion matrix, Normal test set</b><a href='v3/normal_test/disease_20261214-0358__disease_classifier/test_confusion_matrix.png'><img src='v3/normal_test/disease_20261214-0358__disease_classifier/test_confusion_matrix.png'></a></div>
+<div><b>Confusion matrix, Phone-style test</b><a href='v3/phone_style/disease_20261214-0358__disease_classifier/test_confusion_matrix.png'><img src='v3/phone_style/disease_20261214-0358__disease_classifier/test_confusion_matrix.png'></a></div>
+<div><b>Confusion matrix, PlantDoc field photos</b><a href='v3/plantdoc/disease_20261214-0358__disease_classifier/test_confusion_matrix.png'><img src='v3/plantdoc/disease_20261214-0358__disease_classifier/test_confusion_matrix.png'></a></div>
+</div>
+<details><summary>Full report, Normal test set (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/runs/disease_20261214-0358/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 5633
+
+Accuracy (top-1):  98.40%
+Top-3 accuracy:    99.80%
+Macro F1:          0.9839
+
+Per dataset:
+  Chilli_Cleaned            98.84%  (1295 photos)
+  PlantVillage_Cleaned      98.14%  (3125 photos)
+  Rice_Cleaned_Complete     98.60%  (1213 photos)
+
+Healthy vs diseased correct: 99.79%
+Diseased leaves called healthy: 9 of 4625 (0.2%)
+Right crop:                  99.88%
+
+class                                         precision  recall     f1  photos
+Tomato__Tomato_mosaic_virus                       0.918   1.000  0.957      56
+Tomato_Early_blight                               0.986   0.933  0.959     150
+Tomato__Target_Spot                               0.945   0.981  0.963     211
+Leaf Blast                                        0.946   0.995  0.970     194
+Tomato_Spider_mites_Two_spotted_spider_mite       0.972   0.968  0.970     251
+Tomato_Septoria_leaf_spot                         0.967   0.977  0.972     266
+Brown Spot                                        0.990   0.955  0.972     201
+Tomato_Bacterial_spot                             0.981   0.972  0.976     319
+Tomato_Late_blight                                0.966   0.989  0.977     285
+Bacterial Leaf Blight                             0.989   0.974  0.982     193
+Tomato_Leaf_Mold                                  0.993   0.972  0.982     143
+Chilli__Leaf_Spot                                 0.988   0.979  0.984     335
+Chilli__Leaf_Curl_Virus                           0.981   0.987  0.984     319
+Tomato_healthy                                    0.975   1.000  0.988     238
+Tomato__Tomato_YellowLeaf__Curl_Virus             1.000   0.977  0.988     481
+Potato___Late_blight                              1.000   0.980  0.990     150
+Chilli___healthy                                  0.993   0.990  0.991     287
+Leaf scald                                        0.995   0.990  0.992     194
+Chilli__Anthracnos                                1.000   0.990  0.995      97
+Pepper__bell___Bacterial_spot                     0.993   1.000  0.997     150
+Potato___Early_blight                             0.993   1.000  0.997     150
+Healthy Rice Leaf                                 0.995   1.000  0.998     208
+Sheath Blight                                     0.996   1.000  0.998     223
+Chilli__Veinal_Mottle_Virus                       1.000   1.000  1.000     257
+Pepper__bell___healthy                            1.000   1.000  1.000     222
+Potato___healthy                                  1.000   1.000  1.000      53
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+      5  Brown Spot -&gt; Leaf Blast
+      5  Tomato_Bacterial_spot -&gt; Tomato_Septoria_leaf_spot
+      4  Tomato_Spider_mites_Two_spotted_spider_mite -&gt; Tomato__Target_Spot
+      4  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Tomato_Bacterial_spot
+      3  Chilli__Leaf_Curl_Virus -&gt; Chilli__Leaf_Spot
+      3  Chilli__Leaf_Spot -&gt; Chilli__Leaf_Curl_Virus
+      3  Chilli___healthy -&gt; Chilli__Leaf_Curl_Virus
+      3  Bacterial Leaf Blight -&gt; Leaf Blast
+      3  Potato___Late_blight -&gt; Tomato_Late_blight
+      3  Tomato_Early_blight -&gt; Tomato__Target_Spot
+      3  Tomato_Early_blight -&gt; Tomato_Late_blight
+      3  Tomato_Septoria_leaf_spot -&gt; Tomato__Target_Spot
+      3  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Tomato__Tomato_mosaic_virus
+      3  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Tomato_Spider_mites_Two_spotted_spider_mite
+      2  Brown Spot -&gt; Bacterial Leaf Blight
+</pre></details>
+<details><summary>Full report, Phone-style test (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/runs/disease_20261214-0358/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 2029
+
+Accuracy (top-1):  44.31%
+Top-3 accuracy:    61.11%
+Macro F1:          0.4542
+
+Per dataset:
+  test                      44.31%  (2029 photos)
+
+Healthy vs diseased correct: 82.50%
+Diseased leaves called healthy: 211 of 1656 (12.7%)
+Right crop:                  66.24%
+
+class                                         precision  recall     f1  photos
+Tomato_Bacterial_spot                             0.429   0.113  0.178      80
+Tomato__Tomato_mosaic_virus                       0.545   0.107  0.179      56
+Tomato_Late_blight                                0.134   0.537  0.214      80
+Tomato_healthy                                    0.542   0.163  0.250      80
+Chilli__Leaf_Spot                                 0.197   0.425  0.269      80
+Tomato_Spider_mites_Two_spotted_spider_mite       0.486   0.212  0.296      80
+Bacterial Leaf Blight                             0.531   0.212  0.304      80
+Tomato_Early_blight                               0.291   0.425  0.345      80
+Chilli__Leaf_Curl_Virus                           0.306   0.412  0.351      80
+Chilli___healthy                                  0.253   0.800  0.384      80
+Tomato_Leaf_Mold                                  0.521   0.312  0.391      80
+Tomato_Septoria_leaf_spot                         0.676   0.287  0.404      80
+Chilli__Anthracnos                                0.348   0.487  0.406      80
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.528   0.350  0.421      80
+Tomato__Target_Spot                               0.917   0.275  0.423      80
+Potato___Late_blight                              0.609   0.350  0.444      80
+Brown Spot                                        0.727   0.400  0.516      80
+Pepper__bell___healthy                            0.872   0.425  0.571      80
+Leaf Blast                                        0.722   0.487  0.582      80
+Healthy Rice Leaf                                 0.667   0.525  0.587      80
+Potato___healthy                                  0.557   0.642  0.596      53
+Pepper__bell___Bacterial_spot                     0.843   0.537  0.656      80
+Leaf scald                                        0.780   0.575  0.662      80
+Potato___Early_blight                             0.977   0.525  0.683      80
+Sheath Blight                                     0.648   0.988  0.782      80
+Chilli__Veinal_Mottle_Virus                       0.912   0.912  0.912      80
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+     23  Tomato_Bacterial_spot -&gt; Tomato_Late_blight
+     22  Tomato__Tomato_mosaic_virus -&gt; Tomato_Late_blight
+     21  Potato___Late_blight -&gt; Tomato_Late_blight
+     17  Chilli__Leaf_Spot -&gt; Tomato_Late_blight
+     17  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Tomato_Late_blight
+     17  Tomato_healthy -&gt; Tomato_Late_blight
+     16  Bacterial Leaf Blight -&gt; Chilli___healthy
+     15  Chilli__Leaf_Curl_Virus -&gt; Chilli___healthy
+     15  Chilli__Leaf_Curl_Virus -&gt; Tomato_Late_blight
+     15  Tomato_Leaf_Mold -&gt; Tomato_Late_blight
+     15  Tomato_Septoria_leaf_spot -&gt; Chilli__Leaf_Spot
+     14  Chilli__Anthracnos -&gt; Chilli___healthy
+     14  Tomato_Early_blight -&gt; Tomato_Late_blight
+     13  Brown Spot -&gt; Chilli___healthy
+     13  Pepper__bell___healthy -&gt; Tomato_Late_blight
+</pre></details>
+<details><summary>Full report, PlantDoc field photos (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/runs/disease_20261214-0358/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 102
+
+Accuracy (top-1):  14.71%
+Top-3 accuracy:    32.35%
+Macro F1:          0.1882
+
+Per dataset:
+  test                      14.71%  (102 photos)
+
+Healthy vs diseased correct: 82.35%
+Diseased leaves called healthy: 11 of 86 (12.8%)
+Right crop:                  26.47%
+
+class                                         precision  recall     f1  photos
+Brown Spot                                        0.000   0.000  0.000       0
+Chilli__Anthracnos                                0.000   0.000  0.000       0
+Chilli__Leaf_Curl_Virus                           0.000   0.000  0.000       0
+Chilli__Leaf_Spot                                 0.000   0.000  0.000       0
+Chilli__Veinal_Mottle_Virus                       0.000   0.000  0.000       0
+Chilli___healthy                                  0.000   0.000  0.000       0
+Potato___healthy                                  0.000   0.000  0.000       0
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.000   0.000  0.000       6
+Tomato__Tomato_mosaic_virus                       0.000   0.000  0.000      10
+Tomato_healthy                                    0.000   0.000  0.000       8
+Tomato_Early_blight                               0.250   0.111  0.154       9
+Pepper__bell___Bacterial_spot                     0.500   0.111  0.182       9
+Tomato_Bacterial_spot                             1.000   0.111  0.200       9
+Pepper__bell___healthy                            0.500   0.125  0.200       8
+Potato___Early_blight                             1.000   0.125  0.222       8
+Potato___Late_blight                              1.000   0.125  0.222       8
+Tomato_Leaf_Mold                                  0.500   0.167  0.250       6
+Tomato_Late_blight                                0.333   0.500  0.400      10
+Tomato_Septoria_leaf_spot                         1.000   0.273  0.429      11
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+      7  Tomato_Early_blight -&gt; Chilli__Leaf_Spot
+      6  Pepper__bell___Bacterial_spot -&gt; Chilli__Leaf_Spot
+      6  Tomato_Septoria_leaf_spot -&gt; Chilli__Leaf_Spot
+      5  Tomato_healthy -&gt; Potato___healthy
+      4  Potato___Late_blight -&gt; Chilli__Leaf_Spot
+      4  Tomato_Bacterial_spot -&gt; Chilli__Leaf_Spot
+      4  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Chilli__Leaf_Curl_Virus
+      3  Potato___Early_blight -&gt; Chilli__Leaf_Spot
+      3  Tomato__Tomato_mosaic_virus -&gt; Tomato_Late_blight
+      2  Pepper__bell___healthy -&gt; Chilli__Veinal_Mottle_Virus
+      2  Pepper__bell___healthy -&gt; Chilli__Leaf_Spot
+      2  Potato___Late_blight -&gt; Tomato_Late_blight
+      2  Tomato_Bacterial_spot -&gt; Chilli__Leaf_Curl_Virus
+      2  Tomato_Late_blight -&gt; Chilli__Leaf_Spot
+      2  Tomato_Late_blight -&gt; Chilli___healthy
+</pre></details>
+</details>
+<details><summary>run1: Real-world fine-tune 1</summary>
+<table><tr><th>test set</th><th>accuracy</th><th>top-3</th><th>macro P</th><th>macro R</th><th>macro F1</th><th>weighted P</th><th>weighted R</th><th>weighted F1</th></tr>
+<tr><td>Normal test set</td><td>97.64%</td><td>99.77%</td><td>0.974</td><td>0.977</td><td>0.975</td><td>0.977</td><td>0.976</td><td>0.976</td></tr>
+<tr><td>Phone-style test</td><td>74.52%</td><td>90.14%</td><td>0.753</td><td>0.749</td><td>0.744</td><td>0.757</td><td>0.745</td><td>0.744</td></tr>
+<tr><td>PlantDoc field photos</td><td>24.51%</td><td>41.18%</td><td>0.293</td><td>0.149</td><td>0.294</td><td>0.480</td><td>0.245</td><td>0.306</td></tr>
+</table>
+<p><b>Training curves</b></p><img src='charts/training_curves_run1.png'>
+<div class='grid'>
+<div><b>Confusion matrix, Normal test set</b><a href='run1/normal_test/disease_rw_20261221-1910__disease_classifier/test_confusion_matrix.png'><img src='run1/normal_test/disease_rw_20261221-1910__disease_classifier/test_confusion_matrix.png'></a></div>
+<div><b>Confusion matrix, Phone-style test</b><a href='run1/phone_style/disease_rw_20261221-1910__disease_classifier/test_confusion_matrix.png'><img src='run1/phone_style/disease_rw_20261221-1910__disease_classifier/test_confusion_matrix.png'></a></div>
+<div><b>Confusion matrix, PlantDoc field photos</b><a href='run1/plantdoc/disease_rw_20261221-1910__disease_classifier/test_confusion_matrix.png'><img src='run1/plantdoc/disease_rw_20261221-1910__disease_classifier/test_confusion_matrix.png'></a></div>
+</div>
+<details><summary>Full report, Normal test set (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/runs/disease_rw_20261221-1910/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 5633
+
+Accuracy (top-1):  97.64%
+Top-3 accuracy:    99.77%
+Macro F1:          0.9754
+
+Per dataset:
+  Chilli_Cleaned            98.15%  (1295 photos)
+  PlantVillage_Cleaned      97.22%  (3125 photos)
+  Rice_Cleaned_Complete     98.19%  (1213 photos)
+
+Healthy vs diseased correct: 99.45%
+Diseased leaves called healthy: 22 of 4625 (0.5%)
+Right crop:                  99.68%
+
+class                                         precision  recall     f1  photos
+Tomato__Target_Spot                               0.873   0.976  0.922     211
+Tomato_Early_blight                               0.993   0.893  0.940     150
+Tomato_Spider_mites_Two_spotted_spider_mite       0.987   0.924  0.955     251
+Tomato_Septoria_leaf_spot                         0.980   0.944  0.962     266
+Leaf Blast                                        0.950   0.979  0.964     194
+Brown Spot                                        0.984   0.945  0.964     201
+Tomato__Tomato_mosaic_virus                       0.948   0.982  0.965      56
+Chilli__Anthracnos                                0.950   0.990  0.970      97
+Tomato_healthy                                    0.944   1.000  0.971     238
+Tomato_Bacterial_spot                             0.963   0.981  0.972     319
+Tomato_Late_blight                                0.979   0.968  0.974     285
+Chilli__Leaf_Curl_Virus                           0.969   0.981  0.975     319
+Potato___Late_blight                              0.980   0.980  0.980     150
+Pepper__bell___Bacterial_spot                     0.968   0.993  0.980     150
+Potato___healthy                                  0.964   1.000  0.981      53
+Chilli___healthy                                  0.996   0.969  0.982     287
+Tomato_Leaf_Mold                                  0.986   0.979  0.982     143
+Bacterial Leaf Blight                             0.990   0.979  0.984     193
+Chilli__Leaf_Spot                                 0.994   0.976  0.985     335
+Leaf scald                                        0.980   0.995  0.987     194
+Pepper__bell___healthy                            0.982   0.995  0.989     222
+Healthy Rice Leaf                                 0.986   0.995  0.990     208
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.998   0.983  0.991     481
+Sheath Blight                                     0.996   0.996  0.996     223
+Potato___Early_blight                             0.993   1.000  0.997     150
+Chilli__Veinal_Mottle_Virus                       1.000   1.000  1.000     257
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+     11  Tomato_Septoria_leaf_spot -&gt; Tomato__Target_Spot
+     10  Tomato_Spider_mites_Two_spotted_spider_mite -&gt; Tomato__Target_Spot
+      7  Brown Spot -&gt; Leaf Blast
+      6  Chilli__Leaf_Spot -&gt; Chilli__Leaf_Curl_Virus
+      6  Tomato_Early_blight -&gt; Tomato__Target_Spot
+      6  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Tomato_Bacterial_spot
+      5  Tomato_Spider_mites_Two_spotted_spider_mite -&gt; Tomato_healthy
+      4  Chilli___healthy -&gt; Chilli__Anthracnos
+      4  Chilli___healthy -&gt; Chilli__Leaf_Curl_Virus
+      4  Tomato__Target_Spot -&gt; Tomato_healthy
+      3  Brown Spot -&gt; Healthy Rice Leaf
+      3  Leaf Blast -&gt; Leaf scald
+      3  Tomato_Late_blight -&gt; Potato___Late_blight
+      2  Potato___Late_blight -&gt; Tomato_Late_blight
+      2  Tomato_Bacterial_spot -&gt; Tomato_Septoria_leaf_spot
+</pre></details>
+<details><summary>Full report, Phone-style test (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/runs/disease_rw_20261221-1910/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 2029
+
+Accuracy (top-1):  74.52%
+Top-3 accuracy:    90.14%
+Macro F1:          0.7436
+
+Per dataset:
+  test                      74.52%  (2029 photos)
+
+Healthy vs diseased correct: 92.66%
+Diseased leaves called healthy: 91 of 1656 (5.5%)
+Right crop:                  91.57%
+
+class                                         precision  recall     f1  photos
+Tomato_Bacterial_spot                             0.740   0.463  0.569      80
+Tomato_Early_blight                               0.617   0.625  0.621      80
+Bacterial Leaf Blight                             0.733   0.550  0.629      80
+Tomato_Late_blight                                0.646   0.637  0.642      80
+Tomato_Spider_mites_Two_spotted_spider_mite       0.624   0.662  0.642      80
+Chilli__Leaf_Spot                                 0.815   0.550  0.657      80
+Tomato_Septoria_leaf_spot                         0.620   0.713  0.663      80
+Tomato__Tomato_mosaic_virus                       0.532   0.893  0.667      56
+Tomato__Target_Spot                               0.718   0.637  0.675      80
+Leaf Blast                                        0.679   0.688  0.683      80
+Brown Spot                                        0.724   0.688  0.705      80
+Tomato_healthy                                    0.686   0.738  0.711      80
+Chilli__Leaf_Curl_Virus                           0.681   0.775  0.725      80
+Chilli__Anthracnos                                0.648   0.875  0.745      80
+Tomato_Leaf_Mold                                  0.812   0.700  0.752      80
+Potato___healthy                                  0.671   0.887  0.764      53
+Leaf scald                                        0.765   0.775  0.770      80
+Pepper__bell___healthy                            0.894   0.738  0.808      80
+Healthy Rice Leaf                                 0.735   0.900  0.809      80
+Pepper__bell___Bacterial_spot                     0.884   0.762  0.819      80
+Chilli___healthy                                  0.791   0.850  0.819      80
+Potato___Late_blight                              0.844   0.812  0.828      80
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.900   0.787  0.840      80
+Potato___Early_blight                             0.958   0.863  0.908      80
+Sheath Blight                                     0.905   0.950  0.927      80
+Chilli__Veinal_Mottle_Virus                       0.962   0.950  0.956      80
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+     12  Bacterial Leaf Blight -&gt; Healthy Rice Leaf
+     12  Chilli__Leaf_Spot -&gt; Chilli__Anthracnos
+     11  Leaf Blast -&gt; Brown Spot
+     11  Tomato_Bacterial_spot -&gt; Tomato_Septoria_leaf_spot
+      9  Brown Spot -&gt; Leaf Blast
+      9  Tomato__Target_Spot -&gt; Tomato_healthy
+      8  Tomato_Bacterial_spot -&gt; Tomato_Early_blight
+      8  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Tomato__Tomato_mosaic_virus
+      8  Tomato_healthy -&gt; Tomato_Spider_mites_Two_spotted_spider_mite
+      7  Bacterial Leaf Blight -&gt; Leaf scald
+      7  Bacterial Leaf Blight -&gt; Leaf Blast
+      7  Pepper__bell___healthy -&gt; Chilli__Leaf_Curl_Virus
+      7  Potato___Late_blight -&gt; Potato___healthy
+      6  Brown Spot -&gt; Healthy Rice Leaf
+      6  Leaf Blast -&gt; Bacterial Leaf Blight
+</pre></details>
+<details><summary>Full report, PlantDoc field photos (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/runs/disease_rw_20261221-1910/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 102
+
+Accuracy (top-1):  24.51%
+Top-3 accuracy:    41.18%
+Macro F1:          0.2944
+
+Per dataset:
+  test                      24.51%  (102 photos)
+
+Healthy vs diseased correct: 85.29%
+Diseased leaves called healthy: 9 of 86 (10.5%)
+Right crop:                  40.20%
+
+class                                         precision  recall     f1  photos
+Chilli__Anthracnos                                0.000   0.000  0.000       0
+Chilli__Leaf_Curl_Virus                           0.000   0.000  0.000       0
+Chilli__Leaf_Spot                                 0.000   0.000  0.000       0
+Chilli__Veinal_Mottle_Virus                       0.000   0.000  0.000       0
+Chilli___healthy                                  0.000   0.000  0.000       0
+Potato___healthy                                  0.000   0.000  0.000       0
+Tomato_Spider_mites_Two_spotted_spider_mite       0.000   0.000  0.000       0
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.000   0.000  0.000       6
+Tomato__Tomato_mosaic_virus                       0.000   0.000  0.000      10
+Tomato_healthy                                    0.000   0.000  0.000       8
+Tomato_Bacterial_spot                             1.000   0.111  0.200       9
+Tomato_Leaf_Mold                                  0.333   0.167  0.222       6
+Pepper__bell___Bacterial_spot                     0.400   0.222  0.286       9
+Tomato_Late_blight                                0.333   0.300  0.316      10
+Pepper__bell___healthy                            0.500   0.250  0.333       8
+Tomato_Early_blight                               0.500   0.444  0.471       9
+Potato___Early_blight                             1.000   0.375  0.545       8
+Potato___Late_blight                              0.667   0.500  0.571       8
+Tomato_Septoria_leaf_spot                         0.833   0.455  0.588      11
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+      5  Pepper__bell___Bacterial_spot -&gt; Chilli__Leaf_Spot
+      4  Tomato_Early_blight -&gt; Chilli__Leaf_Spot
+      4  Tomato_Septoria_leaf_spot -&gt; Chilli__Leaf_Spot
+      4  Tomato_healthy -&gt; Potato___healthy
+      3  Pepper__bell___healthy -&gt; Chilli__Leaf_Spot
+      3  Tomato_Bacterial_spot -&gt; Chilli__Leaf_Spot
+      3  Tomato__Tomato_mosaic_virus -&gt; Chilli__Leaf_Curl_Virus
+      2  Pepper__bell___healthy -&gt; Potato___healthy
+      2  Potato___Early_blight -&gt; Potato___healthy
+      2  Potato___Late_blight -&gt; Tomato_Late_blight
+      2  Tomato_Bacterial_spot -&gt; Chilli__Leaf_Curl_Virus
+      2  Tomato_Bacterial_spot -&gt; Pepper__bell___Bacterial_spot
+      2  Tomato_Late_blight -&gt; Chilli___healthy
+      2  Tomato_Leaf_Mold -&gt; Chilli__Leaf_Spot
+      2  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Chilli__Anthracnos
+</pre></details>
+</details>
+<details><summary>run2: Real-world fine-tune 2 (v4, the app model)</summary>
+<table><tr><th>test set</th><th>accuracy</th><th>top-3</th><th>macro P</th><th>macro R</th><th>macro F1</th><th>weighted P</th><th>weighted R</th><th>weighted F1</th></tr>
+<tr><td>Normal test set</td><td>98.22%</td><td>99.82%</td><td>0.981</td><td>0.982</td><td>0.982</td><td>0.983</td><td>0.982</td><td>0.982</td></tr>
+<tr><td>Phone-style test</td><td>74.72%</td><td>90.14%</td><td>0.755</td><td>0.751</td><td>0.747</td><td>0.759</td><td>0.747</td><td>0.748</td></tr>
+<tr><td>PlantDoc field photos</td><td>22.55%</td><td>38.24%</td><td>0.318</td><td>0.145</td><td>0.278</td><td>0.497</td><td>0.225</td><td>0.288</td></tr>
+</table>
+<p><b>Training curves</b></p><img src='charts/training_curves_run2.png'>
+<div class='grid'>
+<div><b>Confusion matrix, Normal test set</b><a href='run2/normal_test/disease_rw2__disease_classifier/test_confusion_matrix.png'><img src='run2/normal_test/disease_rw2__disease_classifier/test_confusion_matrix.png'></a></div>
+<div><b>Confusion matrix, Phone-style test</b><a href='run2/phone_style/disease_rw2__disease_classifier/test_confusion_matrix.png'><img src='run2/phone_style/disease_rw2__disease_classifier/test_confusion_matrix.png'></a></div>
+<div><b>Confusion matrix, PlantDoc field photos</b><a href='run2/plantdoc/disease_rw2__disease_classifier/test_confusion_matrix.png'><img src='run2/plantdoc/disease_rw2__disease_classifier/test_confusion_matrix.png'></a></div>
+</div>
+<details><summary>Full report, Normal test set (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/runs/disease_rw2/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 5633
+
+Accuracy (top-1):  98.22%
+Top-3 accuracy:    99.82%
+Macro F1:          0.9817
+
+Per dataset:
+  Chilli_Cleaned            98.61%  (1295 photos)
+  PlantVillage_Cleaned      97.95%  (3125 photos)
+  Rice_Cleaned_Complete     98.52%  (1213 photos)
+
+Healthy vs diseased correct: 99.64%
+Diseased leaves called healthy: 15 of 4625 (0.3%)
+Right crop:                  99.75%
+
+class                                         precision  recall     f1  photos
+Tomato__Target_Spot                               0.900   0.981  0.939     211
+Tomato_Early_blight                               1.000   0.913  0.955     150
+Tomato_Spider_mites_Two_spotted_spider_mite       0.992   0.948  0.969     251
+Tomato_Septoria_leaf_spot                         0.985   0.959  0.971     266
+Brown Spot                                        0.985   0.960  0.972     201
+Tomato__Tomato_mosaic_virus                       0.965   0.982  0.973      56
+Leaf Blast                                        0.965   0.985  0.974     194
+Tomato_Late_blight                                0.975   0.975  0.975     285
+Tomato_Bacterial_spot                             0.975   0.984  0.980     319
+Chilli__Leaf_Curl_Virus                           0.981   0.981  0.981     319
+Potato___Late_blight                              0.980   0.987  0.983     150
+Tomato_healthy                                    0.967   1.000  0.983     238
+Bacterial Leaf Blight                             0.990   0.979  0.984     193
+Chilli__Anthracnos                                0.980   0.990  0.985      97
+Chilli__Leaf_Spot                                 0.988   0.982  0.985     335
+Tomato_Leaf_Mold                                  0.986   0.986  0.986     143
+Pepper__bell___Bacterial_spot                     0.980   0.993  0.987     150
+Chilli___healthy                                  0.996   0.983  0.989     287
+Leaf scald                                        0.985   0.995  0.990     194
+Healthy Rice Leaf                                 0.986   0.995  0.990     208
+Potato___healthy                                  0.981   1.000  0.991      53
+Pepper__bell___healthy                            0.987   1.000  0.993     222
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.998   0.990  0.994     481
+Sheath Blight                                     0.996   0.996  0.996     223
+Potato___Early_blight                             0.993   1.000  0.997     150
+Chilli__Veinal_Mottle_Virus                       1.000   1.000  1.000     257
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+      9  Tomato_Septoria_leaf_spot -&gt; Tomato__Target_Spot
+      8  Tomato_Spider_mites_Two_spotted_spider_mite -&gt; Tomato__Target_Spot
+      4  Chilli__Leaf_Spot -&gt; Chilli__Leaf_Curl_Virus
+      4  Brown Spot -&gt; Leaf Blast
+      4  Tomato_Early_blight -&gt; Tomato__Target_Spot
+      3  Chilli__Leaf_Curl_Virus -&gt; Chilli__Leaf_Spot
+      3  Brown Spot -&gt; Healthy Rice Leaf
+      3  Tomato_Early_blight -&gt; Tomato_Late_blight
+      3  Tomato_Spider_mites_Two_spotted_spider_mite -&gt; Tomato_healthy
+      3  Tomato__Target_Spot -&gt; Tomato_healthy
+      3  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Tomato_Bacterial_spot
+      2  Chilli___healthy -&gt; Chilli__Anthracnos
+      2  Chilli___healthy -&gt; Chilli__Leaf_Curl_Virus
+      2  Leaf Blast -&gt; Leaf scald
+      2  Potato___Late_blight -&gt; Tomato_Late_blight
+</pre></details>
+<details><summary>Full report, Phone-style test (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/runs/disease_rw2/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 2029
+
+Accuracy (top-1):  74.72%
+Top-3 accuracy:    90.14%
+Macro F1:          0.7469
+
+Per dataset:
+  test                      74.72%  (2029 photos)
+
+Healthy vs diseased correct: 93.00%
+Diseased leaves called healthy: 77 of 1656 (4.6%)
+Right crop:                  91.72%
+
+class                                         precision  recall     f1  photos
+Tomato_Bacterial_spot                             0.667   0.475  0.555      80
+Tomato_Late_blight                                0.586   0.637  0.611      80
+Tomato_Early_blight                               0.605   0.650  0.627      80
+Tomato__Tomato_mosaic_virus                       0.490   0.911  0.637      56
+Bacterial Leaf Blight                             0.701   0.588  0.639      80
+Leaf Blast                                        0.676   0.625  0.649      80
+Tomato_Septoria_leaf_spot                         0.632   0.688  0.659      80
+Brown Spot                                        0.667   0.675  0.671      80
+Tomato_Spider_mites_Two_spotted_spider_mite       0.707   0.662  0.684      80
+Tomato_healthy                                    0.714   0.688  0.701      80
+Chilli__Leaf_Spot                                 0.785   0.637  0.703      80
+Tomato__Target_Spot                               0.731   0.713  0.722      80
+Chilli__Leaf_Curl_Virus                           0.718   0.762  0.739      80
+Chilli__Anthracnos                                0.688   0.800  0.740      80
+Tomato_Leaf_Mold                                  0.795   0.725  0.758      80
+Leaf scald                                        0.756   0.812  0.783      80
+Potato___healthy                                  0.701   0.887  0.783      53
+Pepper__bell___healthy                            0.919   0.713  0.803      80
+Healthy Rice Leaf                                 0.779   0.838  0.807      80
+Pepper__bell___Bacterial_spot                     0.863   0.787  0.824      80
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.938   0.750  0.833      80
+Chilli___healthy                                  0.785   0.912  0.844      80
+Potato___Late_blight                              0.859   0.838  0.848      80
+Potato___Early_blight                             0.971   0.838  0.899      80
+Sheath Blight                                     0.917   0.963  0.939      80
+Chilli__Veinal_Mottle_Virus                       0.974   0.950  0.962      80
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+     16  Leaf Blast -&gt; Brown Spot
+     12  Tomato_Bacterial_spot -&gt; Tomato_Septoria_leaf_spot
+      9  Bacterial Leaf Blight -&gt; Healthy Rice Leaf
+      9  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Tomato__Tomato_mosaic_virus
+      8  Bacterial Leaf Blight -&gt; Leaf scald
+      8  Brown Spot -&gt; Leaf Blast
+      8  Chilli__Leaf_Spot -&gt; Chilli__Anthracnos
+      8  Tomato_Bacterial_spot -&gt; Tomato_Early_blight
+      8  Tomato_Septoria_leaf_spot -&gt; Tomato_Bacterial_spot
+      7  Tomato_Leaf_Mold -&gt; Tomato__Tomato_mosaic_virus
+      7  Tomato_Spider_mites_Two_spotted_spider_mite -&gt; Tomato__Tomato_mosaic_virus
+      7  Tomato__Target_Spot -&gt; Tomato_healthy
+      6  Bacterial Leaf Blight -&gt; Leaf Blast
+      6  Brown Spot -&gt; Bacterial Leaf Blight
+      6  Healthy Rice Leaf -&gt; Bacterial Leaf Blight
+</pre></details>
+<details><summary>Full report, PlantDoc field photos (precision / recall / F1 per class, mix-ups)</summary><pre>Model: models/runs/disease_rw2/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 102
+
+Accuracy (top-1):  22.55%
+Top-3 accuracy:    38.24%
+Macro F1:          0.2777
+
+Per dataset:
+  test                      22.55%  (102 photos)
+
+Healthy vs diseased correct: 85.29%
+Diseased leaves called healthy: 8 of 86 (9.3%)
+Right crop:                  39.22%
+
+class                                         precision  recall     f1  photos
+Chilli__Anthracnos                                0.000   0.000  0.000       0
+Chilli__Leaf_Curl_Virus                           0.000   0.000  0.000       0
+Chilli__Leaf_Spot                                 0.000   0.000  0.000       0
+Chilli__Veinal_Mottle_Virus                       0.000   0.000  0.000       0
+Chilli___healthy                                  0.000   0.000  0.000       0
+Potato___healthy                                  0.000   0.000  0.000       0
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.000   0.000  0.000       6
+Tomato__Tomato_mosaic_virus                       0.000   0.000  0.000      10
+Tomato_healthy                                    0.000   0.000  0.000       8
+Tomato_Bacterial_spot                             1.000   0.111  0.200       9
+Tomato_Leaf_Mold                                  0.250   0.167  0.200       6
+Tomato_Late_blight                                0.300   0.300  0.300      10
+Pepper__bell___Bacterial_spot                     0.500   0.222  0.308       9
+Pepper__bell___healthy                            0.667   0.250  0.364       8
+Tomato_Early_blight                               0.400   0.444  0.421       9
+Potato___Late_blight                              0.600   0.375  0.462       8
+Tomato_Septoria_leaf_spot                         1.000   0.364  0.533      11
+Potato___Early_blight                             1.000   0.375  0.545       8
+(sorted worst first)
+
+Most common mix-ups (true -&gt; predicted):
+      5  Pepper__bell___Bacterial_spot -&gt; Chilli__Leaf_Spot
+      5  Tomato_Septoria_leaf_spot -&gt; Chilli__Leaf_Spot
+      4  Pepper__bell___healthy -&gt; Chilli__Leaf_Spot
+      4  Tomato_Early_blight -&gt; Chilli__Leaf_Spot
+      4  Tomato__Tomato_mosaic_virus -&gt; Chilli__Leaf_Curl_Virus
+      4  Tomato_healthy -&gt; Potato___healthy
+      3  Potato___Late_blight -&gt; Tomato_Late_blight
+      3  Tomato_Bacterial_spot -&gt; Chilli__Leaf_Spot
+      3  Tomato_Leaf_Mold -&gt; Chilli__Leaf_Spot
+      2  Potato___Early_blight -&gt; Potato___healthy
+      2  Potato___Early_blight -&gt; Tomato_Early_blight
+      2  Potato___Late_blight -&gt; Chilli__Leaf_Spot
+      2  Tomato_Bacterial_spot -&gt; Chilli__Leaf_Curl_Virus
+      2  Tomato_Bacterial_spot -&gt; Pepper__bell___Bacterial_spot
+      2  Tomato__Tomato_YellowLeaf__Curl_Virus -&gt; Chilli__Anthracnos
+</pre></details>
+</details>
+<h2 id='gate'>Leaf gate ("is this a supported leaf?")</h2><p><b>Result: the app keeps the original gate (gate_20261214-0855, cut-off 0.6).</b> Two fine-tunes for phone photos were tried. Both turned away fewer phone-style crop leaves, but both let more non-leaves and other plants through than the do-no-harm limit (+0.5 pt) allows, so neither was installed. The three routes (crop leaf -> disease model, other plant -> Pl@ntNet, not a leaf -> "not a leaf") are unchanged.</p>
+<details open><summary>Gate attempt 2 (not installed): background-only photos added as not-a-leaf, cut-off picked on validation photos</summary><pre>Gate fine-tuned for phone photos: ../models/runs/gate_rw
+Threshold on P(not a supported leaf): old gate 0.6, new gate 0.37 (picked on validation photos)
+
+                                            old gate    new gate
+clean_test_false_reject                        1.68%       1.44%
+test_false_accept                              0.34%       0.89%
+test_false_accept_not_leaf                     0.26%       0.44%
+test_false_accept_other_plant                  0.62%       2.49%
+phone_style_test_false_reject                 41.55%      31.15%
+other_leaves_heldout_false_accept             28.11%      25.78%
+
+Do-no-harm rule (clean false reject, false accept and held-out other plants let through at most +0.5%, phone-style false reject lower): FAILS
+</pre></details>
+<details><summary>Old gate's own test report</summary><pre>Gate model: /Users/sujaydyksrra/Desktop/Workshop-2-AI-Models/models/runs/gate_20261214-0855/gate_classifier.tflite
+Test photos: 832 supported_leaf, 1145 not_leaf, 321 other_plant_leaf (91 non-leaf categories)
+
+Threshold on P(not a supported leaf), picked on validation (&lt;= 1% of supported leaves rejected): 0.60
+  test accuracy (supported or not): 99.17%
+  false accept rate:  0.34%  (unsupported photos let through as a supported leaf)
+    of which not_leaf: 0.26%
+    of which other_plant_leaf: 0.62%
+  false reject rate:  1.68%  (supported leaves turned away)
+
+At the plain 0.5 threshold: accuracy 99.17%, false accept 0.27%, false reject 1.80%
+
+Per class (top-1 label):
+  supported_leaf     98.20% of its test photos labelled correctly
+  not_leaf           99.65% of its test photos labelled correctly
+  other_plant_leaf   99.38% of its test photos labelled correctly
+</pre></details>
+<details><summary>Gate attempt 1 (not kept): fixed threshold 0.6, no background-only negatives</summary><p>Cut phone-style false rejects to about 17-25% but let about 2% of non-leaves through (limit 0.7%), so no epoch was kept and it stayed identical to the old gate.</p><pre>Gate fine-tuned for phone photos: ../models/runs/gate_rw
+Threshold on P(not a supported leaf): old gate 0.6, new gate 0.6 (picked on validation photos)
+
+                                            old gate    new gate
+clean_test_false_reject                        1.68%       1.68%
+test_false_accept                              0.34%       0.34%
+test_false_accept_not_leaf                     0.26%       0.26%
+test_false_accept_other_plant                  0.62%       0.62%
+phone_style_test_false_reject                 41.55%      41.55%
+other_leaves_heldout_false_accept             28.11%      28.11%
+
+Do-no-harm rule (clean false reject, false accept and held-out other plants let through at most +0.5%, phone-style false reject lower): FAILS
+</pre></details>
+<h3>Where photos end up in the app (backend's own code, run 2 disease model)</h3><table><tr><th>photos</th><th>gate</th><th>disease answer, right</th><th>disease answer, wrong</th><th>disease answer</th><th>Pl@ntNet (gate)</th><th>Pl@ntNet (open-set)</th><th>"not a leaf"</th><th>retake</th></tr>
+<tr><td>Crop leaves, normal test (5634)</td><td>old (cut-off 0.6)</td><td>77.64%</td><td>0.16%</td><td></td><td>1.03%</td><td>1.08%</td><td>0.09%</td><td>20.00%</td></tr>
+<tr><td>Crop leaves, phone-style test (2029)</td><td>old (cut-off 0.6)</td><td>23.71%</td><td>0.49%</td><td></td><td>3.10%</td><td>7.84%</td><td>38.44%</td><td>26.42%</td></tr>
+<tr><td>Other plants (never trained on) (1221)</td><td>old (cut-off 0.6)</td><td></td><td></td><td>2.95%</td><td>79.12%</td><td>4.83%</td><td></td><td>13.10%</td></tr>
+<tr><td>Objects (gate test split) (1145)</td><td>old (cut-off 0.6)</td><td></td><td></td><td></td><td>0.17%</td><td>0.09%</td><td>99.56%</td><td>0.17%</td></tr>
+</table>
+<h2 id='app'>App check (whole backend: gate, open-set, answer policy)</h2>
+<details open><summary>app_check_rw2.txt</summary><pre>Leaf photos: 5634
+  answered:      4383 (77.80%); accuracy of those 99.79%
+  correct overall (turned-away photos count as wrong): 77.64%
+  turned away:   1251 (22.20%)
+     1127  We&#x27;re not sure about this photo. Please retake it in good light, close to one leaf.
+      119  This leaf isn&#x27;t one of the plants we support (chilli, pepper, potato, rice, tomato).
+        5  This doesn&#x27;t look like a plant leaf. Please photograph a single leaf.
+
+/Users/sujaydyksrra/UrbanAgriCare_local/other_leaves_heldout: 900 photos, 864 turned away (96.00%)
+      705  This leaf isn&#x27;t one of the plants we support (chilli, pepper, potato, rice, tomato).
+      159  We&#x27;re not sure about this photo. Please retake it in good light, close to one leaf.
+       16  answered: Tomato___healthy
+       12  answered: Pepper,_bell___healthy
+        5  answered: Tomato___Early_blight
+        2  answered: Tomato___Septoria_leaf_spot
+
+/Users/sujaydyksrra/UrbanAgriCare_local/negatives/101_ObjectCategories: 9144 photos, 9139 turned away (99.95%)
+     8943  This doesn&#x27;t look like a plant leaf. Please photograph a single leaf.
+       99  We&#x27;re not sure about this photo. Please retake it in good light, close to one leaf.
+       97  This leaf isn&#x27;t one of the plants we support (chilli, pepper, potato, rice, tomato).
+        5  answered: Chilli___healthy</pre></details>
+<h2 id='pre'>Preprocessing test: does editing the photo first help?</h2><p>Tested per crop on v3 and run 1: leaf crop, background removal, lighting fix and multi-view (TTA). Finding: retraining helped far more than any edit. Background removal and lighting fix hurt; leaf crop gives +1 to +2.5 pt for tomato/potato/pepper only; TTA barely changes run 1. The app keeps a retake request with tips instead of editing photos.</p>
+<pre>
+v3 on clean   (accuracy %, photos in brackets)
+option             Tomato         Potato         Pepper         Chilli           Rice            ALL
+none         97.5 ( 400)  100.0 ( 120)  100.0 (  80)   99.0 ( 200)   98.8 ( 240)   98.6 (1040)
+leaf_crop    97.2 ( 400)  100.0 ( 120)  100.0 (  80)   97.0 ( 200)   98.8 ( 240)   98.1 (1040)
+bg_remove    65.0 ( 400)   92.5 ( 120)   86.2 (  80)   82.0 ( 200)   83.3 ( 240)   77.3 (1040)
+light_fix    95.5 ( 400)  100.0 ( 120)  100.0 (  80)   98.5 ( 200)   99.2 ( 240)   97.8 (1040)
+tta          98.2 ( 400)  100.0 ( 120)  100.0 (  80)   99.0 ( 200)   99.6 ( 240)   99.0 (1040)
+
+v3 on phone_style   (accuracy %, photos in brackets)
+option             Tomato         Potato         Pepper         Chilli           Rice            ALL
+none         27.8 ( 400)   52.5 ( 120)   47.5 (  80)   63.0 ( 200)   52.9 ( 240)   44.7 (1040)
+leaf_crop    30.2 ( 400)   56.7 ( 120)   51.2 (  80)   63.5 ( 200)   54.2 ( 240)   46.8 (1040)
+bg_remove    18.0 ( 400)   40.8 ( 120)   27.5 (  80)   63.5 ( 200)   50.4 ( 240)   37.6 (1040)
+light_fix    26.0 ( 400)   55.8 ( 120)   47.5 (  80)   63.0 ( 200)   52.1 ( 240)   44.2 (1040)
+tta          28.2 ( 400)   55.0 ( 120)   51.2 (  80)   63.5 ( 200)   54.6 ( 240)   46.0 (1040)
+
+v3 on plantdoc   (accuracy %, photos in brackets)
+option             Tomato         Potato         Pepper         Chilli           Rice            ALL
+none         15.9 (  69)   12.5 (  16)   11.8 (  17)              -              -   14.7 ( 102)
+leaf_crop    15.9 (  69)   12.5 (  16)   11.8 (  17)              -              -   14.7 ( 102)
+bg_remove    10.1 (  69)   18.8 (  16)   11.8 (  17)              -              -   11.8 ( 102)
+light_fix    14.5 (  69)   12.5 (  16)   11.8 (  17)              -              -   13.7 ( 102)
+tta          14.5 (  69)   12.5 (  16)   11.8 (  17)              -              -   13.7 ( 102)
+
+run1 on clean   (accuracy %, photos in brackets)
+option             Tomato         Potato         Pepper         Chilli           Rice            ALL
+none         97.0 ( 400)  100.0 ( 120)  100.0 (  80)   99.0 ( 200)   99.2 ( 240)   98.5 (1040)
+leaf_crop    96.8 ( 400)  100.0 ( 120)  100.0 (  80)   96.5 ( 200)   98.8 ( 240)   97.8 (1040)
+bg_remove    85.2 ( 400)   96.7 ( 120)   92.5 (  80)   92.0 ( 200)   91.2 ( 240)   89.8 (1040)
+light_fix    96.0 ( 400)  100.0 ( 120)  100.0 (  80)   98.0 ( 200)   98.3 ( 240)   97.7 (1040)
+tta          97.8 ( 400)  100.0 ( 120)  100.0 (  80)   98.0 ( 200)   98.3 ( 240)   98.4 (1040)
+
+run1 on phone_style   (accuracy %, photos in brackets)
+option             Tomato         Potato         Pepper         Chilli           Rice            ALL
+none         68.8 ( 400)   88.3 ( 120)   73.8 (  80)   82.5 ( 200)   76.7 ( 240)   75.9 (1040)
+leaf_crop    70.8 ( 400)   90.0 ( 120)   78.8 (  80)   81.5 ( 200)   76.7 ( 240)   77.0 (1040)
+bg_remove    58.2 ( 400)   73.3 ( 120)   63.8 (  80)   76.0 ( 200)   72.9 ( 240)   67.2 (1040)
+light_fix    67.2 ( 400)   85.8 ( 120)   66.2 (  80)   79.5 ( 200)   74.6 ( 240)   73.4 (1040)
+tta          68.8 ( 400)   85.8 ( 120)   77.5 (  80)   84.5 ( 200)   76.7 ( 240)   76.2 (1040)
+
+run1 on plantdoc   (accuracy %, photos in brackets)
+option             Tomato         Potato         Pepper         Chilli           Rice            ALL
+none         20.3 (  69)   43.8 (  16)   23.5 (  17)              -              -   24.5 ( 102)
+leaf_crop    20.3 (  69)   43.8 (  16)   23.5 (  17)              -              -   24.5 ( 102)
+bg_remove    20.3 (  69)   37.5 (  16)   23.5 (  17)              -              -   23.5 ( 102)
+light_fix    15.9 (  69)   31.2 (  16)   23.5 (  17)              -              -   19.6 ( 102)
+tta          14.5 (  69)   43.8 (  16)   23.5 (  17)              -              -   20.6 ( 102)
+
+Verdict (helps = better on the real-world sets on average, and at most 0.5 pt lower on clean):
+v3     leaf_crop  Tomato: HELPS (real +1.2, clean -0.2); Potato: HELPS (real +2.1, clean +0.0); Pepper: HELPS (real +1.9, clean +0.0); Chilli: no (real +0.5, clean -2.0); Rice: HELPS (real +1.2, clean +0.0)
+v3     bg_remove  Tomato: no (real -7.8, clean -32.5); Potato: no (real -2.7, clean -7.5); Pepper: no (real -10.0, clean -13.7); Chilli: no (real +0.5, clean -17.0); Rice: no (real -2.5, clean -15.4)
+v3     light_fix  Tomato: no (real -1.6, clean -2.0); Potato: HELPS (real +1.7, clean +0.0); Pepper: no (real +0.0, clean +0.0); Chilli: no (real +0.0, clean -0.5); Rice: no (real -0.8, clean +0.4)
+v3     tta        Tomato: no (real -0.5, clean +0.8); Potato: HELPS (real +1.3, clean +0.0); Pepper: HELPS (real +1.9, clean +0.0); Chilli: HELPS (real +0.5, clean +0.0); Rice: HELPS (real +1.7, clean +0.8)
+run1   leaf_crop  Tomato: HELPS (real +1.0, clean -0.2); Potato: HELPS (real +0.8, clean +0.0); Pepper: HELPS (real +2.5, clean +0.0); Chilli: no (real -1.0, clean -2.5); Rice: no (real +0.0, clean -0.4)
+run1   bg_remove  Tomato: no (real -5.2, clean -11.7); Potato: no (real -10.6, clean -3.3); Pepper: no (real -5.0, clean -7.5); Chilli: no (real -6.5, clean -7.0); Rice: no (real -3.8, clean -7.9)
+run1   light_fix  Tomato: no (real -2.9, clean -1.0); Potato: no (real -7.5, clean +0.0); Pepper: no (real -3.8, clean +0.0); Chilli: no (real -3.0, clean -1.0); Rice: no (real -2.1, clean -0.8)
+run1   tta        Tomato: no (real -2.9, clean +0.8); Potato: no (real -1.3, clean +0.0); Pepper: HELPS (real +1.9, clean +0.0); Chilli: no (real +2.0, clean -1.0); Rice: no (real +0.0, clean -0.8)
+</pre>
+<h2 id='gallery'>Photo galleries</h2><ul><li><a href='run2/gallery/gallery_run2.html'>Run 2 on every normal test photo</a> (true label, prediction, top-3; tick the box to see only the wrong ones)</li>
+<li><a href='run2/gallery/gallery_run2_chilli.png'>gallery_run2_chilli.png</a></li>
+<li><a href='run2/gallery/gallery_run2_pepper.png'>gallery_run2_pepper.png</a></li>
+<li><a href='run2/gallery/gallery_run2_potato.png'>gallery_run2_potato.png</a></li>
+<li><a href='run2/gallery/gallery_run2_rice.png'>gallery_run2_rice.png</a></li>
+<li><a href='run2/gallery/gallery_run2_tomato.png'>gallery_run2_tomato.png</a></li>
+<li><a href='run2/gallery/wrong_predictions_run2_1.png'>wrong_predictions_run2_1.png</a></li>
+<li><a href='run2/gallery/wrong_predictions_run2_2.png'>wrong_predictions_run2_2.png</a></li>
+</ul>
+<h2 id='logs'>Logs</h2>
+<p>All training and test logs, by stage (paths relative to this page):</p>
+<details><summary>01_dataset (7 files)</summary><ul><li><a href='../../logs/01_dataset/build_v3.log'>build_v3.log</a></li><li><a href='../../logs/01_dataset/check_dataset.log'>check_dataset.log</a></li><li><a href='../../logs/01_dataset/check_dataset_v3.log'>check_dataset_v3.log</a></li><li><a href='../../logs/01_dataset/prepare.log'>prepare.log</a></li><li><a href='../../logs/01_dataset/smoke.log'>smoke.log</a></li><li><a href='../../logs/01_dataset/smoke2.log'>smoke2.log</a></li><li><a href='../../logs/01_dataset/smoke3.log'>smoke3.log</a></li></ul></details>
+<details><summary>02_v2_v3_training (16 files)</summary><ul><li><a href='../../logs/02_v2_v3_training/compare_v3.log'>compare_v3.log</a></li><li><a href='../../logs/02_v2_v3_training/evaluate_crop.log'>evaluate_crop.log</a></li><li><a href='../../logs/02_v2_v3_training/evaluate_disease.log'>evaluate_disease.log</a></li><li><a href='../../logs/02_v2_v3_training/gallery.log'>gallery.log</a></li><li><a href='../../logs/02_v2_v3_training/gallery_v3.log'>gallery_v3.log</a></li><li><a href='../../logs/02_v2_v3_training/morning_report.log'>morning_report.log</a></li><li><a href='../../logs/02_v2_v3_training/openset.log'>openset.log</a></li><li><a href='../../logs/02_v2_v3_training/openset_v3.log'>openset_v3.log</a></li><li><a href='../../logs/02_v2_v3_training/overnight_status.txt'>overnight_status.txt</a></li><li><a href='../../logs/02_v2_v3_training/threshold.log'>threshold.log</a></li><li><a href='../../logs/02_v2_v3_training/threshold_v3.log'>threshold_v3.log</a></li><li><a href='../../logs/02_v2_v3_training/train_crop.log'>train_crop.log</a></li><li><a href='../../logs/02_v2_v3_training/train_disease.log'>train_disease.log</a></li><li><a href='../../logs/02_v2_v3_training/train_disease_v3.log'>train_disease_v3.log</a></li><li><a href='../../logs/02_v2_v3_training/train_gate.log'>train_gate.log</a></li><li><a href='../../logs/02_v2_v3_training/train_gate_v3.log'>train_gate_v3.log</a></li></ul></details>
+<details><summary>03_realworld_run1_run2 (20 files)</summary><ul><li><a href='../../logs/03_realworld_run1_run2/chain_run1.log'>chain_run1.log</a></li><li><a href='../../logs/03_realworld_run1_run2/chain_run2.log'>chain_run2.log</a></li><li><a href='../../logs/03_realworld_run1_run2/gate_rw_attempt1_train.log'>gate_rw_attempt1_train.log</a></li><li><a href='../../logs/03_realworld_run1_run2/gate_rw_attempt2_train.log'>gate_rw_attempt2_train.log</a></li><li><a href='../../logs/03_realworld_run1_run2/openset_rw1.log'>openset_rw1.log</a></li><li><a href='../../logs/03_realworld_run1_run2/openset_rw2.log'>openset_rw2.log</a></li><li><a href='../../logs/03_realworld_run1_run2/per_class_final.log'>per_class_final.log</a></li><li><a href='../../logs/03_realworld_run1_run2/per_class_run1.log'>per_class_run1.log</a></li><li><a href='../../logs/03_realworld_run1_run2/preprocess_test.log'>preprocess_test.log</a></li><li><a href='../../logs/03_realworld_run1_run2/realworld_compare.log'>realworld_compare.log</a></li><li><a href='../../logs/03_realworld_run1_run2/realworld_compare_run1.log'>realworld_compare_run1.log</a></li><li><a href='../../logs/03_realworld_run1_run2/realworld_compare_run2.log'>realworld_compare_run2.log</a></li><li><a href='../../logs/03_realworld_run1_run2/realworld_prepare.log'>realworld_prepare.log</a></li><li><a href='../../logs/03_realworld_run1_run2/realworld_run.log'>realworld_run.log</a></li><li><a href='../../logs/03_realworld_run1_run2/realworld_status.txt'>realworld_status.txt</a></li><li><a href='../../logs/03_realworld_run1_run2/realworld_train.log'>realworld_train.log</a></li><li><a href='../../logs/03_realworld_run1_run2/realworld_train_resume.log'>realworld_train_resume.log</a></li><li><a href='../../logs/03_realworld_run1_run2/realworld_train_run2.log'>realworld_train_run2.log</a></li><li><a href='../../logs/03_realworld_run1_run2/threshold_rw1.log'>threshold_rw1.log</a></li><li><a href='../../logs/03_realworld_run1_run2/threshold_rw2.log'>threshold_rw2.log</a></li></ul></details>
+<details><summary>04_app_bundles (4 files)</summary><ul><li><a href='../../logs/04_app_bundles/build_decision_rw1.log'>build_decision_rw1.log</a></li><li><a href='../../logs/04_app_bundles/build_decision_rw2.log'>build_decision_rw2.log</a></li><li><a href='../../logs/04_app_bundles/bundle_rw1.log'>bundle_rw1.log</a></li><li><a href='../../logs/04_app_bundles/bundle_rw2.log'>bundle_rw2.log</a></li></ul></details>
+</main></body></html>

@@ -1,0 +1,68 @@
+{
+  "results": {
+    "clean|full|old": {
+      "accuracy": 0.9840227232380614,
+      "right_crop": 0.9987573229185159,
+      "photos": 5633
+    },
+    "clean|full|new": {
+      "accuracy": 0.9763891354518018,
+      "right_crop": 0.9968045446476123,
+      "photos": 5633
+    },
+    "clean|crop|old": {
+      "accuracy": 0.9802946919936091,
+      "right_crop": 0.9976921711343867,
+      "photos": 5633
+    },
+    "clean|crop|new": {
+      "accuracy": 0.9703532753417362,
+      "right_crop": 0.9937866145925794,
+      "photos": 5633
+    },
+    "phone_style|full|old": {
+      "accuracy": 0.44307540660423855,
+      "right_crop": 0.6623952686052242,
+      "photos": 2029
+    },
+    "phone_style|full|new": {
+      "accuracy": 0.7451946771808773,
+      "right_crop": 0.9157220305569246,
+      "photos": 2029
+    },
+    "phone_style|crop|old": {
+      "accuracy": 0.46426811237062593,
+      "right_crop": 0.6914736323311976,
+      "photos": 2029
+    },
+    "phone_style|crop|new": {
+      "accuracy": 0.7585017249876786,
+      "right_crop": 0.9226219812715624,
+      "photos": 2029
+    },
+    "plantdoc|full|old": {
+      "accuracy": 0.14705882352941177,
+      "right_crop": 0.2647058823529412,
+      "photos": 102
+    },
+    "plantdoc|full|new": {
+      "accuracy": 0.24509803921568626,
+      "right_crop": 0.4019607843137255,
+      "photos": 102
+    },
+    "plantdoc|crop|old": {
+      "accuracy": 0.14705882352941177,
+      "right_crop": 0.24509803921568626,
+      "photos": 102
+    },
+    "plantdoc|crop|new": {
+      "accuracy": 0.24509803921568626,
+      "right_crop": 0.39215686274509803,
+      "photos": 102
+    }
+  },
+  "adopt": true,
+  "leaf_crop": false,
+  "old": "models/runs/disease_20261214-0358",
+  "new": "models/runs/disease_rw_20261221-1910"
+}

@@ -1,0 +1,54 @@
+Model: models/runs/disease_20261213-2155/disease_classifier.tflite
+Runs as: tflite (ai-edge-litert)
+Task: disease, split: test
+Photos: 102
+
+Accuracy (top-1):  12.75%
+Top-3 accuracy:    29.41%
+Macro F1:          0.1590
+
+Per dataset:
+  test                      12.75%  (102 photos)
+
+Healthy vs diseased correct: 82.35%
+Diseased leaves called healthy: 13 of 86 (15.1%)
+Right crop:                  25.49%
+
+class                                         precision  recall     f1  photos
+Chilli__Anthracnos                                0.000   0.000  0.000       0
+Chilli__Leaf_Curl_Virus                           0.000   0.000  0.000       0
+Chilli__Leaf_Spot                                 0.000   0.000  0.000       0
+Chilli__Veinal_Mottle_Virus                       0.000   0.000  0.000       0
+Chilli___healthy                                  0.000   0.000  0.000       0
+Potato___healthy                                  0.000   0.000  0.000       0
+Tomato_Leaf_Mold                                  0.000   0.000  0.000       6
+Tomato_Spider_mites_Two_spotted_spider_mite       0.000   0.000  0.000       0
+Tomato__Tomato_YellowLeaf__Curl_Virus             0.000   0.000  0.000       6
+Tomato__Tomato_mosaic_virus                       0.000   0.000  0.000      10
+Tomato_healthy                                    0.000   0.000  0.000       8
+Tomato_Early_blight                               0.167   0.111  0.133       9
+Tomato_Septoria_leaf_spot                         1.000   0.091  0.167      11
+Pepper__bell___Bacterial_spot                     0.500   0.111  0.182       9
+Tomato_Bacterial_spot                             0.500   0.111  0.182       9
+Pepper__bell___healthy                            1.000   0.125  0.222       8
+Potato___Late_blight                              1.000   0.125  0.222       8
+Potato___Early_blight                             1.000   0.250  0.400       8
+Tomato_Late_blight                                0.333   0.500  0.400      10
+(sorted worst first)
+
+Most common mix-ups (true -> predicted):
+      6  Pepper__bell___Bacterial_spot -> Chilli__Leaf_Spot
+      6  Tomato_Septoria_leaf_spot -> Chilli__Leaf_Spot
+      5  Tomato_Early_blight -> Chilli__Leaf_Spot
+      5  Tomato_healthy -> Potato___healthy
+      3  Potato___Early_blight -> Chilli__Leaf_Spot
+      3  Potato___Late_blight -> Tomato_Late_blight
+      3  Potato___Late_blight -> Chilli__Leaf_Spot
+      3  Tomato_Bacterial_spot -> Chilli__Leaf_Spot
+      3  Tomato__Tomato_YellowLeaf__Curl_Virus -> Chilli__Leaf_Curl_Virus
+      3  Tomato__Tomato_mosaic_virus -> Tomato_Late_blight
+      3  Tomato__Tomato_mosaic_virus -> Chilli___healthy
+      2  Pepper__bell___healthy -> Chilli__Veinal_Mottle_Virus
+      2  Pepper__bell___healthy -> Potato___healthy
+      2  Tomato_Bacterial_spot -> Chilli__Leaf_Curl_Virus
+      2  Tomato_Early_blight -> Chilli___healthy

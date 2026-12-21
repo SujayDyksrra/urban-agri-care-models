@@ -1,0 +1,62 @@
+{
+  "task": "disease",
+  "created": "2026-12-21T21:21:59",
+  "training_minutes": 90.3,
+  "started_from": "models/runs/disease_20261214-0358",
+  "classes": [
+    "Bacterial Leaf Blight",
+    "Brown Spot",
+    "Chilli__Anthracnos",
+    "Chilli__Leaf_Curl_Virus",
+    "Chilli__Leaf_Spot",
+    "Chilli__Veinal_Mottle_Virus",
+    "Chilli___healthy",
+    "Healthy Rice Leaf",
+    "Leaf Blast",
+    "Leaf scald",
+    "Pepper__bell___Bacterial_spot",
+    "Pepper__bell___healthy",
+    "Potato___Early_blight",
+    "Potato___Late_blight",
+    "Potato___healthy",
+    "Sheath Blight",
+    "Tomato_Bacterial_spot",
+    "Tomato_Early_blight",
+    "Tomato_Late_blight",
+    "Tomato_Leaf_Mold",
+    "Tomato_Septoria_leaf_spot",
+    "Tomato_Spider_mites_Two_spotted_spider_mite",
+    "Tomato__Target_Spot",
+    "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "Tomato__Tomato_mosaic_virus",
+    "Tomato_healthy"
+  ],
+  "best_val_accuracy_clean_plus_phone": 0.8409726023674011,
+  "input": "float32 [1,224,224,3], RGB, bilinear resize, x/127.5-1 (backend PREPROCESSING=mobilenet_v2)",
+  "backend_files": [
+    "disease_classifier.tflite",
+    "disease_class_names.json"
+  ],
+  "args": {
+    "base_run": "models/runs/disease_20261214-0358",
+    "data": "/Users/sujaydyksrra/UrbanAgriCare_local/Datasets_v3",
+    "rw": "/Users/sujaydyksrra/UrbanAgriCare_local/realworld",
+    "out": null,
+    "resume": "models/runs/disease_rw_20261221-1910",
+    "epochs": 100,
+    "steps": 250,
+    "lr": 4e-05,
+    "unfreeze": 60,
+    "batch": 32,
+    "composite": 0.6,
+    "valid_per_class": 60,
+    "patience": 10,
+    "stop_at": null,
+    "quick": false,
+    "seed": 7
+  },
+  "versions": {
+    "python": "3.12.10",
+    "tensorflow": "2.22.0"
+  }
+}

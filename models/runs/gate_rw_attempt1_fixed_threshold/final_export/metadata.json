@@ -1,0 +1,108 @@
+{
+  "task": "gate",
+  "classes": [
+    "supported_leaf",
+    "not_leaf",
+    "other_plant_leaf"
+  ],
+  "threshold_not_supported": 0.6,
+  "per_class_recall": {
+    "supported_leaf": 0.9819711538461539,
+    "not_leaf": 0.9965065502183406,
+    "other_plant_leaf": 0.9937694704049844
+  },
+  "training_minutes": 37.8,
+  "best_val_accuracy": 0.9947780966758728,
+  "test": {
+    "accuracy": null,
+    "false_accept": 0.0034106412005457027,
+    "false_reject": 0.016826923076923076
+  },
+  "photos": {
+    "train": {
+      "supported_leaf": 3900,
+      "not_leaf": 5338,
+      "other_plant_leaf": 1508
+    },
+    "valid": {
+      "supported_leaf": 832,
+      "not_leaf": 1145,
+      "other_plant_leaf": 321
+    },
+    "test": {
+      "supported_leaf": 832,
+      "not_leaf": 1145,
+      "other_plant_leaf": 321
+    }
+  },
+  "negatives": "/Users/sujaydyksrra/UrbanAgriCare_local/negatives",
+  "left_out_categories": [
+    "background_google",
+    "bonsai",
+    "butterfly",
+    "dragonfly",
+    "faces_easy",
+    "joshua_tree",
+    "lotus",
+    "mayfly",
+    "strawberry",
+    "sunflower",
+    "water_lilly"
+  ],
+  "input": "float32 [1,224,224,3], RGB, bilinear resize, x/127.5-1",
+  "args": {
+    "data": "/Users/sujaydyksrra/UrbanAgriCare_local/Datasets_v3",
+    "negatives": "/Users/sujaydyksrra/UrbanAgriCare_local/negatives",
+    "other_leaves": "/Users/sujaydyksrra/UrbanAgriCare_local/other_leaves",
+    "other_per_plant": 400,
+    "exclude": [],
+    "leaf_per_class": 150,
+    "out": null,
+    "head_epochs": 6,
+    "fine_epochs": 6,
+    "unfreeze": 30,
+    "batch": 32,
+    "patience": 3,
+    "seed": 42,
+    "quick": false
+  },
+  "threshold_old_gate": 0.6,
+  "started_from": "../models/runs/gate_20261214-0855",
+  "created": "2026-12-22T01:30:18",
+  "realworld": {
+    "old": {
+      "clean_test_false_reject": 0.016826923076923076,
+      "test_false_accept": 0.0034106412005457027,
+      "test_false_accept_not_leaf": 0.0026200873362445414,
+      "test_false_accept_other_plant": 0.006230529595015576,
+      "phone_style_test_false_reject": 0.41547560374568754,
+      "other_leaves_heldout_false_accept": 0.2811111111111111
+    },
+    "new": {
+      "clean_test_false_reject": 0.016826923076923076,
+      "test_false_accept": 0.0034106412005457027,
+      "test_false_accept_not_leaf": 0.0026200873362445414,
+      "test_false_accept_other_plant": 0.006230529595015576,
+      "phone_style_test_false_reject": 0.41547560374568754,
+      "other_leaves_heldout_false_accept": 0.2811111111111111
+    }
+  },
+  "passes_do_no_harm": false,
+  "args_realworld": {
+    "base_run": "../models/runs/gate_20261214-0855",
+    "data": "/Users/sujaydyksrra/UrbanAgriCare_local/Datasets_v3",
+    "rw": "/Users/sujaydyksrra/UrbanAgriCare_local/realworld",
+    "out": "../models/runs/gate_rw",
+    "resume": true,
+    "epochs": 40,
+    "steps": 150,
+    "lr": 1e-05,
+    "unfreeze": 30,
+    "batch": 32,
+    "composite": 0.6,
+    "clean_share": 0.3,
+    "max_extra": 0.005,
+    "patience": 8,
+    "quick": false
+  }
+}
