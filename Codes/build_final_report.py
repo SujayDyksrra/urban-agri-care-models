@@ -27,18 +27,18 @@ CH = F / "charts"
 CH.mkdir(parents=True, exist_ok=True)
 SETS = [("normal_test", "Normal test set"), ("phone_style", "Phone-style test"), ("plantdoc", "PlantDoc field photos")]
 VERSIONS = [
-    ("v1", "Teammate's first model", "models/urban_agri_care_finetuned.keras",
+    ("v1", "Teammate's first model (older, not used)", "models/urban_agri_care_finetuned.keras",
      "29 classes (incl. 3 chilli classes later dropped for lack of public data). Original Kaggle/PlantVillage data, before cleaning.",
      "Dec 2026 (before 10 Dec)", None),
-    ("v2", "Rebuilt pipeline, 26 classes", "models/runs/disease_20261213-2155",
+    ("v2", "Rebuilt pipeline, 26 classes (older, not used)", "models/runs/disease_20261213-2155",
      "Cleaned Datasets v2 (31,119 photos): PlantVillage, Kaggle chilli, Mendeley chilli/potato, Kaggle Rice_Leaf_AUG. "
      "Missing the 7,219 Mendeley rice photos.", "13 Dec 2026", "models/runs/disease_20261213-2155/history.png"),
-    ("v3", "Full dataset (was live until 21 Dec)", "models/runs/disease_20261214-0358",
+    ("v3", "Full dataset (older; was the app model until 21 Dec)", "models/runs/disease_20261214-0358",
      "Datasets_v3 (38,338 photos) = v2 + Mendeley rice zfwkkdj6dk.", "14 Dec 2026", "models/runs/disease_20261214-0358/history.png"),
-    ("run1", "Real-world fine-tune 1", "models/runs/disease_rw_20261221-1910",
+    ("run1", "Real-world fine-tune 1 (older, not used)", "models/runs/disease_rw_20261221-1910",
      "Starts from v3; same training photos with phone-camera augmentation (busy backgrounds, light, blur, noise, JPEG). "
      "Picks the epoch with the best clean + phone-style validation accuracy.", "21 Dec 2026", None),
-    ("run2", "Real-world fine-tune 2 (v4, the app model)", "models/runs/disease_rw2",
+    ("run2", "Real-world fine-tune 2 = v4, THE APP MODEL (since 22 Dec)", "models/runs/disease_rw2",
      "Starts from run 1's best; gentler augmentation; keeps only epochs whose clean validation accuracy is within "
      "0.7 pt of v3, then picks the best phone-style accuracy.", "21 Dec 2026", None),
 ]
@@ -184,15 +184,39 @@ img{max-width:100%;background:#fff;border:1px solid #dde;margin:6px 0}pre{backgr
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}details{margin:8px 0}summary{cursor:pointer;font-weight:600}
 .note{color:#555;font-size:13px}nav a{margin-right:12px}"""
 h = [f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>Urban Agri-Care: final model reports</title><style>{css}</style></head><body><main>",
-     "<h1>Urban Agri-Care: final model reports</h1><p class='note'>All five disease-model versions scored the same way "
+     "<h1>Urban Agri-Care: final model reports</h1><p class='note'>The five main disease-model versions (v1 to run 2) scored the same way "
      "(Codes/evaluate.py, the backend's own image code) on the same photos.</p>",
-     "<nav><a href='#where'>Where everything is</a><a href='#versions'>Versions</a><a href='#summary'>Results</a>"
+     "<nav><a href='#current'>Current app</a><a href='#where'>Where everything is</a><a href='#versions'>Versions</a><a href='#summary'>Results</a>"
      "<a href='#classes'>26 classes</a><a href='#details'>Per version</a><a href='#gate'>Leaf gate</a><a href='#app'>App check</a>"
      "<a href='#pre'>Preprocessing test</a><a href='#gallery'>Galleries</a><a href='#logs'>Logs</a></nav>"]
 
+CUR = Path("evaluation_results/v4_accuracy_check/features/app_now_eval.json")
+if CUR.exists():
+    S = json.loads(CUR.read_text())["sets"]
+
+    def _row(label, r):
+        dz = r["kind|diseased"]
+        return (f"<tr><td>{label}</td><td>{r['all']['n']}</td><td>{r['all']['alone_pct']:.1f}%</td><td><b>{r['all']['app_pct']:.1f}%</b></td>"
+                f"<td>{r['kind|healthy']['alone_pct']:.1f}%</td><td><b>{r['kind|healthy']['app_pct']:.1f}%</b></td>"
+                f"<td>{100 * dz['alone_called_healthy'] / dz['n']:.1f}%</td><td><b>{100 * dz['app_called_healthy'] / dz['n']:.1f}%</b></td></tr>")
+    h.append("<h2 id='current'>Current app (Dec 23): v4 + plant-first + field add-on</h2>"
+             "<p>The app runs <b>v4</b> (run 2; bundle models/backend_bundle_rw2 with the original leaf gate, crop model and decision.json) "
+             "plus <b>field_head.npz</b>: small extra layers on v4's features (a disease layer for tomato, potato and bell pepper, one "
+             "healthy-or-not layer, one is-this-a-field-photo layer). With the plant known, only that plant's classes compete. "
+             "Numbers recomputed here from the saved model outputs with copies of the app's current field_head.py and field_head.npz "
+             "(Codes/app_now_eval.py); first answer right, plant known.</p>"
+             "<table><tr><th>photos</th><th>n</th><th>model alone</th><th>app (with add-on)</th><th>healthy right, alone</th>"
+             "<th>healthy right, app</th><th>diseased called healthy, alone</th><th>diseased called healthy, app</th></tr>"
+             + _row("Clean test", S["clean_test"]) + _row("Phone-style test", S["phone_style_test"])
+             + _row("Real photos, all 4,364 (add-on trained on 11 of these 17 sources)", S["field_test"])
+             + _row("Real photos the add-on never saw (1,955 from 6 sources)", S["field_test_addon_unseen"]) + "</table>"
+             "<p class='note'>The fair real-photo figure is the last row, or the app's own leave-one-source-out figure (51.5% right, healthy right 83.5%, "
+             "diseased called healthy 13%; backend/README.md). The add-on's mixing settings were chosen on these real photos, so new photos may score "
+             "a little lower. Full tables: <a href='../v4_accuracy_check/real_world.html'>real_world.html</a>.</p>")
+
 h.append("<h2 id='where'>Where everything is</h2><ul>"
          "<li><b>Live app model</b>: run 2 (v4-realworld) in ~/Desktop/urban-agri-care-frontend/backend/models "
-         "(bundle: models/backend_bundle_rw2, with the original leaf gate)</li>"
+         "(bundle: models/backend_bundle_rw2, with the original leaf gate) plus the field add-on field_head.npz (current app section above)</li>"
          "<li><b>This page</b>: evaluation_results/FINAL_REPORTS/index.html (charts as PNGs in charts/, README.txt lists every file)</li>"
          "<li><b>Photo gallery of run 2 on every test photo</b>: <a href='run2/gallery/gallery_run2.html'>run2/gallery/gallery_run2.html</a></li>"
          "<li><b>Final accuracy check, test data (v4 vs run 3)</b>: <a href='../v4_accuracy_check/test_data.html'>v4_accuracy_check/test_data.html</a></li>"
@@ -212,6 +236,10 @@ h.append("<h2 id='versions'>Version history</h2><table><tr><th>version</th><th>w
 for v, name, path, data, date, _ in VERSIONS:
     h.append(f"<tr><td><b>{v}</b></td><td style='text-align:left'>{html.escape(name)}</td><td style='text-align:left'>{path}</td>"
              f"<td style='text-align:left'>{html.escape(data)}</td><td>{date}</td></tr>")
+h.append("<tr><td><b>run3</b></td><td style='text-align:left'>Real-photo fine-tune 3 blended with v4 (NOT USED, NOT CLEARED: licence)</td>"
+         "<td style='text-align:left'>models/runs/disease_rw3_20261223-1749</td><td style='text-align:left'>v4 + 3,980 real field photos, "
+         "2,028 of them PlantWild (CC BY-NC-ND, evaluation only). Clean test 98.21% to 98.05%; little gain on sources it never saw. "
+         "Results: v4_accuracy_check pages.</td><td>23 Dec 2026</td></tr>")
 h.append("</table>")
 
 h.append("<h2 id='summary'>Results: all versions, all test sets</h2>"

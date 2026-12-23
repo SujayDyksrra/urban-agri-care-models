@@ -1,6 +1,9 @@
 FINAL_REPORTS: what each file is
 
-index.html                 the page with everything (open it in a browser)
+index.html                 the page with everything (open it in a browser); it starts with "Current app (Dec 23)":
+                           v4 + plant-first + field add-on, recomputed by Codes/app_now_eval.py
+../v4_accuracy_check/      final accuracy check: test_data.html, real_world.html (current app, v4 vs run 3;
+                           run 3 not used, not cleared: licence), per-class tables
 charts/                    every chart as a PNG, for the written report:
   accuracy_by_test_set.png
   macro_f1_by_test_set.png

@@ -4,9 +4,12 @@
 
 | What | Where |
 |---|---|
-| **All results on one page** (v1, v2, v3, run 1, run 2: accuracy, F1, confusion matrices, training curves, galleries, leaf gate, logs) | `evaluation_results/FINAL_REPORTS/index.html` (file list in its `README.txt`) |
-| Model in the app (v4-realworld = run 2, 26 classes) | `models/runs/disease_rw2`, app bundle `models/backend_bundle_rw2` |
-| Earlier models | v1 `models/urban_agri_care_finetuned.keras`, v2 `models/runs/disease_20261213-2155`, v3 `models/runs/disease_20261214-0358`, run 1 `models/runs/disease_rw_20261221-1910` |
+| **All results on one page** (current app first, then history: v1, v2, v3, run 1, run 2, run 3; accuracy, F1, confusion matrices, training curves, galleries, leaf gate, logs) | `evaluation_results/FINAL_REPORTS/index.html` (file list in its `README.txt`) |
+| Model in the app (v4 = run 2, 26 classes), since 22 Dec | `models/runs/disease_rw2`, app bundle `models/backend_bundle_rw2` |
+| App's field add-on (plant known: disease layers for tomato, potato, pepper; healthy layer; field-photo layer) | in the app repo: `backend/field_head.py`, `backend/models/field_head.npz`; recomputed results: `Codes/app_now_eval.py` |
+| Final accuracy check (current app, v4 vs run 3, 4,364 real field photos) | `evaluation_results/v4_accuracy_check/test_data.html` and `real_world.html` |
+| Run 3 (23 Dec): **not used, not cleared** (half its field training photos are PlantWild, CC BY-NC-ND) | `models/runs/disease_rw3_20261223-1749` (see `LICENCE_WARNING.txt`), bundles `models/backend_bundle_rw3`, `_rw3_strict` |
+| Earlier models (history, not used) | v1 `models/urban_agri_care_finetuned.keras`, v2 `models/runs/disease_20261213-2155`, v3 `models/runs/disease_20261214-0358`, run 1 `models/runs/disease_rw_20261221-1910` |
 | Leaf gate in the app | `models/runs/gate_20261214-0855` (fine-tune attempts not installed: `models/runs/gate_rw_attempt*`) |
 | Logs, by stage | `logs/` (see `logs/README.txt`) |
 | Dataset sources and download links | `raw_data/DATASET_SOURCES.md` |

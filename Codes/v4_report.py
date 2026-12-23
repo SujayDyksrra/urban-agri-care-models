@@ -173,7 +173,7 @@ def class_table(cols):
 
 
 METHODS = [("alone", "model alone (26 classes)"), ("plant", "plant given (3 views)"),
-           ("plant_head", "plant given + field head (tomato, pepper): the app")]
+           ("plant_head", "plant given + earlier field head (tomato, pepper; 22 Dec, superseded)")]
 F = D / "features"
 
 
@@ -235,6 +235,41 @@ def class_method_table(setname, tags, only_crops=None):
     return "\n".join(h)
 
 
+def current_app_section(sets=("clean_test", "phone_style_test", "field_test", "field_test_addon_unseen")):
+    """Model alone vs the app with its field add-on, plant known (features/app_now_eval.json from Codes/app_now_eval.py)."""
+    f = F / "app_now_eval.json"
+    if not f.exists():
+        return ""
+    S = json.loads(f.read_text())["sets"]
+    names = {"clean_test": "Clean test", "phone_style_test": "Phone-style test",
+             "field_test": "Real photos, all 4,364 (add-on trained on 11 of these 17 sources)",
+             "field_test_addon_unseen": "Real photos the add-on never saw (1,955; PlantWild, Bangladesh tomato, 4 small sources)"}
+    h = ["<h2>Current app (Dec 23): v4 + plant-first + field add-on</h2><p class='note'>What the app does now with the plant known: "
+         "v4 (3 views averaged, only that plant's classes) plus field_head.npz, the app's extra layers on v4's features (disease layer "
+         "for tomato, potato and bell pepper; healthy-or-not layer; field-photo layer). Recomputed here with copies of the app's current "
+         "field_head.py and field_head.npz (Codes/app_now_eval.py). The 'field head' columns further down are an earlier version of the "
+         "add-on (tomato and pepper only) and are kept as history.</p><table><tr><th>photos</th><th>n</th><th>model alone</th><th>app</th>"
+         "<th>balanced, alone</th><th>balanced, app</th><th>healthy right, alone</th><th>healthy right, app</th>"
+         "<th>diseased called healthy, alone</th><th>diseased called healthy, app</th></tr>"]
+    for s in sets:
+        r = S[s]
+        dz = r["kind|diseased"]
+        h.append(f"<tr><td>{names[s]}</td><td>{r['all']['n']}</td><td>{r['all']['alone_pct']:.1f}%</td><td><b>{r['all']['app_pct']:.1f}%</b></td>"
+                 f"<td>{r['balanced']['alone_pct']:.1f}%</td><td><b>{r['balanced']['app_pct']:.1f}%</b></td>"
+                 f"<td>{r['kind|healthy']['alone_pct']:.1f}%</td><td><b>{r['kind|healthy']['app_pct']:.1f}%</b></td>"
+                 f"<td>{100 * dz['alone_called_healthy'] / dz['n']:.1f}%</td><td><b>{100 * dz['app_called_healthy'] / dz['n']:.1f}%</b></td></tr>")
+    h.append("</table><table><tr><th>crop (plant known)</th>" + "".join(f"<th>{names[s].split(' (')[0]}<br>alone → app</th>" for s in sets) + "</tr>")
+    for c in ("Chilli", "Pepper,_bell", "Potato", "Rice", "Tomato"):
+        h.append(f"<tr><td>{c.replace(',_', ' ')}</td>" + "".join(
+            (f"<td>{S[s][f'crop|{c}']['alone_pct']:.1f}% → <b>{S[s][f'crop|{c}']['app_pct']:.1f}%</b> (n={S[s][f'crop|{c}']['n']})</td>"
+             if f"crop|{c}" in S[s] else "<td>–</td>") for s in sets) + "</tr>")
+    h.append("</table><p class='note'>Caveat: the add-on was trained on 11 of the 17 real-photo sources, so the 'all 4,364' row flatters it; the "
+             "'never saw' row is the independent one (its chilli has only 27 photos). The app task's leave-one-source-out figure on all 4,364 is "
+             "51.5% right, healthy right 83.5%, diseased called healthy 13% (backend/README.md). The add-on's mixing settings were chosen on "
+             "these real photos.</p>")
+    return "\n".join(h)
+
+
 def healthy_table(tags, prefix="healthy_field_test"):
     rows = [(t, l, json.loads((F / f"{prefix}_{t}.json").read_text())) for t, l in tags if (F / f"{prefix}_{t}.json").exists()]
     if not rows:
@@ -283,7 +318,7 @@ def main():
     confusion_png(clean, "cm_clean_test.png", f"{a.model_label}: normal test set ({len(clean)} photos), % of each row")
     confusion_png(phone, "cm_phone_style.png", f"{a.model_label}: phone-style test ({len(phone)} photos), % of each row")
     h = [f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>v4 accuracy: test data</title><style>{CSS}</style></head><body><main>",
-         f"<h1>Accuracy on the test data: {a.model_label}</h1>", (Path(a.note_file).read_text() if a.note_file else ""),
+         f"<h1>Accuracy on the test data: {a.model_label}</h1>", (Path(a.note_file).read_text() if a.note_file else ""), current_app_section(("clean_test", "phone_style_test")),
          "<p class='note'>Photos the model never trained on, from the same datasets it trained on (Datasets_v3 test split), plus the "
          "same test photos re-shot by software the way a phone camera would (busy backgrounds, light, blur, JPEG). <b>Model alone</b> = "
          "the 26-class model's own answer. <b>App</b> = what the app does with the photo (leaf gate, open-set check, confidence rule): "
@@ -297,7 +332,7 @@ def main():
          "The second row leaves them out and is the fairer number.</p>",
          "<h2>Model comparison, scored the way the app answers</h2><p class='note'>Plant given = the user picks the plant "
          "(the app asks), so only that plant's classes compete; the app averages 3 views of the photo (as-is, mirrored, centre crop). "
-         "+ head = the app's field layer for tomato and bell pepper. Balanced = mean of the per-class accuracies.</p>",
+         "+ head = an earlier version of the app's field layer (tomato and bell pepper only, 22 Dec); the current add-on is in the section above. Balanced = mean of the per-class accuracies.</p>",
          method_table("clean_test", tags, "normal test set"), method_table("phone_style_test", tags, "phone-style test"),
          "<h2>All 26 classes</h2>", class_table([("normal", M["clean"]), ("phone-style", M["phone"])]),
          "<h3>Per class, app-style (normal test)</h3>", class_method_table("clean_test", tags),
@@ -319,7 +354,7 @@ def main():
     cover = {c: M["field"]["per"][c]["n"] if M["field"] else 0 for c in NAMES}
     notes = json.loads((D / "coverage_notes.json").read_text()) if (D / "coverage_notes.json").exists() else {}
     h = [f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>v4 accuracy: real world</title><style>{CSS}</style></head><body><main>",
-         f"<h1>Accuracy on real-world photos: {a.model_label}</h1>", (Path(a.note_file).read_text() if a.note_file else ""),
+         f"<h1>Accuracy on real-world photos: {a.model_label}</h1>", (Path(a.note_file).read_text() if a.note_file else ""), current_app_section(),
          "<p class='note'>Real photos taken in fields, gardens and greenhouses by other people, from published datasets with an open "
          "licence (sources below, each photo's source in <code>field_manifest.csv</code>). None of these photos was used for training; "
          "any photo that is the same as, or a near copy of, a training or validation photo was removed (leakage section). "
@@ -330,7 +365,7 @@ def main():
          "exactly the same photos.</p>",
          method_table("balanced50v2", tags, "balanced 50/class"),
          "<h3>By crop (balanced set)</h3>", crop_table("balanced50v2", tags),
-         "<h3>Rice and chilli on real field photos (balanced set)</h3><p class='note'>No field layer for these crops: app = plant given.</p>",
+         "<h3>Rice and chilli on real field photos (balanced set)</h3><p class='note'>No disease layer for these crops; the current app adds only its healthy and field-photo layers (see Current app section).</p>",
          class_method_table("balanced50v2", tags, only_crops=("Rice", "Chilli")),
          "<h3>All 26 classes (balanced set)</h3>", class_method_table("balanced50v2", tags),
          "<h2>Healthy leaves called diseased (and the reverse), all real photos</h2>", healthy_table(tags),

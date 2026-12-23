@@ -1,3 +1,5 @@
+History (21-22 Dec 2026): 'old' = v3, 'new' = run 2. Run 2 is v4, the app's model since 22 Dec (now with the field add-on: see FINAL_REPORTS, Current app).
+
 clean        full photo old  accuracy  98.40%  right crop  99.88%  (5633 photos)
 clean        full photo new  accuracy  98.22%  right crop  99.75%  (5633 photos)
 clean        leaf-crop  old  accuracy  98.03%  right crop  99.77%  (5633 photos)

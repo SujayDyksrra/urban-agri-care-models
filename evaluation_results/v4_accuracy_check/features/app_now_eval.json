@@ -1,0 +1,1234 @@
+{
+ "app_field_head_md5": "238a6800070cb238fe7bc1cf217f217a",
+ "field_head_npz_md5": "ab27270db4e99fd2f435948e2e8ab8f8",
+ "addon_training_sources": [
+  "hf_chilli_chilcv",
+  "hf_chilli_cold",
+  "hf_potato_peru",
+  "hf_rice_bd",
+  "hf_tomato_abudhabi",
+  "hf_tomato_spidermite",
+  "hf_tomato_westjava",
+  "zen_chilli_cercospora",
+  "zen_chilli_hawassa",
+  "zen_paddy",
+  "zen_potato_tz"
+ ],
+ "sets": {
+  "clean_test": {
+   "all": {
+    "n": 5634,
+    "alone": 5539,
+    "app": 5537,
+    "alone_pct": 98.31,
+    "app_pct": 98.28
+   },
+   "crop|Chilli": {
+    "n": 1296,
+    "alone": 1274,
+    "app": 1276,
+    "alone_pct": 98.3,
+    "app_pct": 98.46
+   },
+   "class|Chilli__Anthracnos": {
+    "n": 97,
+    "alone": 95,
+    "app": 94,
+    "alone_pct": 97.94,
+    "app_pct": 96.91
+   },
+   "kind|diseased": {
+    "n": 4625,
+    "alone": 4541,
+    "app": 4536,
+    "alone_called_healthy": 17,
+    "app_called_healthy": 21,
+    "alone_pct": 98.18,
+    "app_pct": 98.08
+   },
+   "crop_kind|Chilli|diseased": {
+    "n": 1008,
+    "alone": 996,
+    "app": 995,
+    "alone_pct": 98.81,
+    "app_pct": 98.71
+   },
+   "class|Chilli__Leaf_Curl_Virus": {
+    "n": 319,
+    "alone": 314,
+    "app": 314,
+    "alone_pct": 98.43,
+    "app_pct": 98.43
+   },
+   "class|Chilli__Leaf_Spot": {
+    "n": 335,
+    "alone": 330,
+    "app": 330,
+    "alone_pct": 98.51,
+    "app_pct": 98.51
+   },
+   "class|Chilli__Veinal_Mottle_Virus": {
+    "n": 257,
+    "alone": 257,
+    "app": 257,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "class|Chilli___healthy": {
+    "n": 288,
+    "alone": 278,
+    "app": 281,
+    "alone_pct": 96.53,
+    "app_pct": 97.57
+   },
+   "kind|healthy": {
+    "n": 1009,
+    "alone": 998,
+    "app": 1001,
+    "alone_pct": 98.91,
+    "app_pct": 99.21
+   },
+   "crop_kind|Chilli|healthy": {
+    "n": 288,
+    "alone": 278,
+    "app": 281,
+    "alone_pct": 96.53,
+    "app_pct": 97.57
+   },
+   "crop|Pepper,_bell": {
+    "n": 372,
+    "alone": 372,
+    "app": 372,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "class|Pepper__bell___Bacterial_spot": {
+    "n": 150,
+    "alone": 150,
+    "app": 150,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "crop_kind|Pepper,_bell|diseased": {
+    "n": 150,
+    "alone": 150,
+    "app": 150,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "class|Pepper__bell___healthy": {
+    "n": 222,
+    "alone": 222,
+    "app": 222,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "crop_kind|Pepper,_bell|healthy": {
+    "n": 222,
+    "alone": 222,
+    "app": 222,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "crop|Potato": {
+    "n": 353,
+    "alone": 353,
+    "app": 353,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "class|Potato___Early_blight": {
+    "n": 150,
+    "alone": 150,
+    "app": 150,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "crop_kind|Potato|diseased": {
+    "n": 300,
+    "alone": 300,
+    "app": 300,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "class|Potato___Late_blight": {
+    "n": 150,
+    "alone": 150,
+    "app": 150,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "class|Potato___healthy": {
+    "n": 53,
+    "alone": 53,
+    "app": 53,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "crop_kind|Potato|healthy": {
+    "n": 53,
+    "alone": 53,
+    "app": 53,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "crop|Tomato": {
+    "n": 2400,
+    "alone": 2344,
+    "app": 2340,
+    "alone_pct": 97.67,
+    "app_pct": 97.5
+   },
+   "class|Tomato_Bacterial_spot": {
+    "n": 319,
+    "alone": 315,
+    "app": 315,
+    "alone_pct": 98.75,
+    "app_pct": 98.75
+   },
+   "crop_kind|Tomato|diseased": {
+    "n": 2162,
+    "alone": 2106,
+    "app": 2102,
+    "alone_pct": 97.41,
+    "app_pct": 97.22
+   },
+   "class|Tomato_Early_blight": {
+    "n": 150,
+    "alone": 142,
+    "app": 141,
+    "alone_pct": 94.67,
+    "app_pct": 94.0
+   },
+   "class|Tomato_Late_blight": {
+    "n": 285,
+    "alone": 280,
+    "app": 278,
+    "alone_pct": 98.25,
+    "app_pct": 97.54
+   },
+   "class|Tomato_Leaf_Mold": {
+    "n": 143,
+    "alone": 143,
+    "app": 143,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "class|Tomato_Septoria_leaf_spot": {
+    "n": 266,
+    "alone": 257,
+    "app": 257,
+    "alone_pct": 96.62,
+    "app_pct": 96.62
+   },
+   "class|Tomato_Spider_mites_Two_spotted_spider_mite": {
+    "n": 251,
+    "alone": 232,
+    "app": 232,
+    "alone_pct": 92.43,
+    "app_pct": 92.43
+   },
+   "class|Tomato__Target_Spot": {
+    "n": 211,
+    "alone": 208,
+    "app": 208,
+    "alone_pct": 98.58,
+    "app_pct": 98.58
+   },
+   "class|Tomato__Tomato_YellowLeaf__Curl_Virus": {
+    "n": 481,
+    "alone": 473,
+    "app": 473,
+    "alone_pct": 98.34,
+    "app_pct": 98.34
+   },
+   "class|Tomato__Tomato_mosaic_virus": {
+    "n": 56,
+    "alone": 56,
+    "app": 55,
+    "alone_pct": 100.0,
+    "app_pct": 98.21
+   },
+   "class|Tomato_healthy": {
+    "n": 238,
+    "alone": 238,
+    "app": 238,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "crop_kind|Tomato|healthy": {
+    "n": 238,
+    "alone": 238,
+    "app": 238,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "crop|Rice": {
+    "n": 1213,
+    "alone": 1196,
+    "app": 1196,
+    "alone_pct": 98.6,
+    "app_pct": 98.6
+   },
+   "class|Bacterial Leaf Blight": {
+    "n": 193,
+    "alone": 189,
+    "app": 189,
+    "alone_pct": 97.93,
+    "app_pct": 97.93
+   },
+   "crop_kind|Rice|diseased": {
+    "n": 1005,
+    "alone": 989,
+    "app": 989,
+    "alone_pct": 98.41,
+    "app_pct": 98.41
+   },
+   "class|Brown Spot": {
+    "n": 201,
+    "alone": 196,
+    "app": 196,
+    "alone_pct": 97.51,
+    "app_pct": 97.51
+   },
+   "class|Healthy Rice Leaf": {
+    "n": 208,
+    "alone": 207,
+    "app": 207,
+    "alone_pct": 99.52,
+    "app_pct": 99.52
+   },
+   "crop_kind|Rice|healthy": {
+    "n": 208,
+    "alone": 207,
+    "app": 207,
+    "alone_pct": 99.52,
+    "app_pct": 99.52
+   },
+   "class|Leaf Blast": {
+    "n": 194,
+    "alone": 188,
+    "app": 188,
+    "alone_pct": 96.91,
+    "app_pct": 96.91
+   },
+   "class|Leaf scald": {
+    "n": 194,
+    "alone": 194,
+    "app": 194,
+    "alone_pct": 100.0,
+    "app_pct": 100.0
+   },
+   "class|Sheath Blight": {
+    "n": 223,
+    "alone": 222,
+    "app": 222,
+    "alone_pct": 99.55,
+    "app_pct": 99.55
+   },
+   "balanced": {
+    "alone_pct": 98.48,
+    "app_pct": 98.36
+   }
+  },
+  "phone_style_test": {
+   "all": {
+    "n": 2029,
+    "alone": 1661,
+    "app": 1652,
+    "alone_pct": 81.86,
+    "app_pct": 81.42
+   },
+   "crop|Rice": {
+    "n": 480,
+    "alone": 372,
+    "app": 373,
+    "alone_pct": 77.5,
+    "app_pct": 77.71
+   },
+   "class|Bacterial Leaf Blight": {
+    "n": 80,
+    "alone": 51,
+    "app": 51,
+    "alone_pct": 63.75,
+    "app_pct": 63.75
+   },
+   "kind|diseased": {
+    "n": 1656,
+    "alone": 1332,
+    "app": 1314,
+    "alone_called_healthy": 63,
+    "app_called_healthy": 81,
+    "alone_pct": 80.43,
+    "app_pct": 79.35
+   },
+   "crop_kind|Rice|diseased": {
+    "n": 400,
+    "alone": 303,
+    "app": 303,
+    "alone_pct": 75.75,
+    "app_pct": 75.75
+   },
+   "class|Brown Spot": {
+    "n": 80,
+    "alone": 58,
+    "app": 58,
+    "alone_pct": 72.5,
+    "app_pct": 72.5
+   },
+   "crop|Chilli": {
+    "n": 400,
+    "alone": 344,
+    "app": 342,
+    "alone_pct": 86.0,
+    "app_pct": 85.5
+   },
+   "class|Chilli__Anthracnos": {
+    "n": 80,
+    "alone": 67,
+    "app": 67,
+    "alone_pct": 83.75,
+    "app_pct": 83.75
+   },
+   "crop_kind|Chilli|diseased": {
+    "n": 320,
+    "alone": 272,
+    "app": 268,
+    "alone_pct": 85.0,
+    "app_pct": 83.75
+   },
+   "class|Chilli__Leaf_Curl_Virus": {
+    "n": 80,
+    "alone": 73,
+    "app": 69,
+    "alone_pct": 91.25,
+    "app_pct": 86.25
+   },
+   "class|Chilli__Leaf_Spot": {
+    "n": 80,
+    "alone": 56,
+    "app": 56,
+    "alone_pct": 70.0,
+    "app_pct": 70.0
+   },
+   "class|Chilli__Veinal_Mottle_Virus": {
+    "n": 80,
+    "alone": 76,
+    "app": 76,
+    "alone_pct": 95.0,
+    "app_pct": 95.0
+   },
+   "class|Chilli___healthy": {
+    "n": 80,
+    "alone": 72,
+    "app": 74,
+    "alone_pct": 90.0,
+    "app_pct": 92.5
+   },
+   "kind|healthy": {
+    "n": 373,
+    "alone": 329,
+    "app": 338,
+    "alone_pct": 88.2,
+    "app_pct": 90.62
+   },
+   "crop_kind|Chilli|healthy": {
+    "n": 80,
+    "alone": 72,
+    "app": 74,
+    "alone_pct": 90.0,
+    "app_pct": 92.5
+   },
+   "class|Healthy Rice Leaf": {
+    "n": 80,
+    "alone": 69,
+    "app": 70,
+    "alone_pct": 86.25,
+    "app_pct": 87.5
+   },
+   "crop_kind|Rice|healthy": {
+    "n": 80,
+    "alone": 69,
+    "app": 70,
+    "alone_pct": 86.25,
+    "app_pct": 87.5
+   },
+   "class|Leaf Blast": {
+    "n": 80,
+    "alone": 51,
+    "app": 51,
+    "alone_pct": 63.75,
+    "app_pct": 63.75
+   },
+   "class|Leaf scald": {
+    "n": 80,
+    "alone": 66,
+    "app": 66,
+    "alone_pct": 82.5,
+    "app_pct": 82.5
+   },
+   "crop|Pepper,_bell": {
+    "n": 160,
+    "alone": 153,
+    "app": 153,
+    "alone_pct": 95.62,
+    "app_pct": 95.62
+   },
+   "class|Pepper__bell___Bacterial_spot": {
+    "n": 80,
+    "alone": 78,
+    "app": 75,
+    "alone_pct": 97.5,
+    "app_pct": 93.75
+   },
+   "crop_kind|Pepper,_bell|diseased": {
+    "n": 80,
+    "alone": 78,
+    "app": 75,
+    "alone_pct": 97.5,
+    "app_pct": 93.75
+   },
+   "class|Pepper__bell___healthy": {
+    "n": 80,
+    "alone": 75,
+    "app": 78,
+    "alone_pct": 93.75,
+    "app_pct": 97.5
+   },
+   "crop_kind|Pepper,_bell|healthy": {
+    "n": 80,
+    "alone": 75,
+    "app": 78,
+    "alone_pct": 93.75,
+    "app_pct": 97.5
+   },
+   "crop|Potato": {
+    "n": 213,
+    "alone": 199,
+    "app": 201,
+    "alone_pct": 93.43,
+    "app_pct": 94.37
+   },
+   "class|Potato___Early_blight": {
+    "n": 80,
+    "alone": 75,
+    "app": 77,
+    "alone_pct": 93.75,
+    "app_pct": 96.25
+   },
+   "crop_kind|Potato|diseased": {
+    "n": 160,
+    "alone": 151,
+    "app": 151,
+    "alone_pct": 94.38,
+    "app_pct": 94.38
+   },
+   "class|Potato___Late_blight": {
+    "n": 80,
+    "alone": 76,
+    "app": 74,
+    "alone_pct": 95.0,
+    "app_pct": 92.5
+   },
+   "class|Potato___healthy": {
+    "n": 53,
+    "alone": 48,
+    "app": 50,
+    "alone_pct": 90.57,
+    "app_pct": 94.34
+   },
+   "crop_kind|Potato|healthy": {
+    "n": 53,
+    "alone": 48,
+    "app": 50,
+    "alone_pct": 90.57,
+    "app_pct": 94.34
+   },
+   "class|Sheath Blight": {
+    "n": 80,
+    "alone": 77,
+    "app": 77,
+    "alone_pct": 96.25,
+    "app_pct": 96.25
+   },
+   "crop|Tomato": {
+    "n": 776,
+    "alone": 593,
+    "app": 583,
+    "alone_pct": 76.42,
+    "app_pct": 75.13
+   },
+   "class|Tomato_Bacterial_spot": {
+    "n": 80,
+    "alone": 46,
+    "app": 43,
+    "alone_pct": 57.5,
+    "app_pct": 53.75
+   },
+   "crop_kind|Tomato|diseased": {
+    "n": 696,
+    "alone": 528,
+    "app": 517,
+    "alone_pct": 75.86,
+    "app_pct": 74.28
+   },
+   "class|Tomato_Early_blight": {
+    "n": 80,
+    "alone": 60,
+    "app": 59,
+    "alone_pct": 75.0,
+    "app_pct": 73.75
+   },
+   "class|Tomato_Late_blight": {
+    "n": 80,
+    "alone": 60,
+    "app": 59,
+    "alone_pct": 75.0,
+    "app_pct": 73.75
+   },
+   "class|Tomato_Leaf_Mold": {
+    "n": 80,
+    "alone": 64,
+    "app": 61,
+    "alone_pct": 80.0,
+    "app_pct": 76.25
+   },
+   "class|Tomato_Septoria_leaf_spot": {
+    "n": 80,
+    "alone": 60,
+    "app": 57,
+    "alone_pct": 75.0,
+    "app_pct": 71.25
+   },
+   "class|Tomato_Spider_mites_Two_spotted_spider_mite": {
+    "n": 80,
+    "alone": 58,
+    "app": 59,
+    "alone_pct": 72.5,
+    "app_pct": 73.75
+   },
+   "class|Tomato__Target_Spot": {
+    "n": 80,
+    "alone": 62,
+    "app": 62,
+    "alone_pct": 77.5,
+    "app_pct": 77.5
+   },
+   "class|Tomato__Tomato_YellowLeaf__Curl_Virus": {
+    "n": 80,
+    "alone": 66,
+    "app": 66,
+    "alone_pct": 82.5,
+    "app_pct": 82.5
+   },
+   "class|Tomato__Tomato_mosaic_virus": {
+    "n": 56,
+    "alone": 52,
+    "app": 51,
+    "alone_pct": 92.86,
+    "app_pct": 91.07
+   },
+   "class|Tomato_healthy": {
+    "n": 80,
+    "alone": 65,
+    "app": 66,
+    "alone_pct": 81.25,
+    "app_pct": 82.5
+   },
+   "crop_kind|Tomato|healthy": {
+    "n": 80,
+    "alone": 65,
+    "app": 66,
+    "alone_pct": 81.25,
+    "app_pct": 82.5
+   },
+   "balanced": {
+    "alone_pct": 82.1,
+    "app_pct": 81.7
+   }
+  },
+  "field_test": {
+   "all": {
+    "n": 4364,
+    "alone": 1777,
+    "app": 2383,
+    "alone_pct": 40.72,
+    "app_pct": 54.61
+   },
+   "crop|Tomato": {
+    "n": 2189,
+    "alone": 580,
+    "app": 949,
+    "alone_pct": 26.5,
+    "app_pct": 43.35
+   },
+   "class|Tomato__Target_Spot": {
+    "n": 9,
+    "alone": 0,
+    "app": 0,
+    "alone_pct": 0.0,
+    "app_pct": 0.0
+   },
+   "kind|diseased": {
+    "n": 3170,
+    "alone": 1116,
+    "app": 1314,
+    "alone_called_healthy": 250,
+    "app_called_healthy": 353,
+    "alone_pct": 35.21,
+    "app_pct": 41.45
+   },
+   "crop_kind|Tomato|diseased": {
+    "n": 1852,
+    "alone": 526,
+    "app": 634,
+    "alone_pct": 28.4,
+    "app_pct": 34.23
+   },
+   "crop|Chilli": {
+    "n": 484,
+    "alone": 261,
+    "app": 338,
+    "alone_pct": 53.93,
+    "app_pct": 69.83
+   },
+   "class|Chilli__Veinal_Mottle_Virus": {
+    "n": 3,
+    "alone": 0,
+    "app": 0,
+    "alone_pct": 0.0,
+    "app_pct": 0.0
+   },
+   "crop_kind|Chilli|diseased": {
+    "n": 283,
+    "alone": 175,
+    "app": 167,
+    "alone_pct": 61.84,
+    "app_pct": 59.01
+   },
+   "class|Chilli___healthy": {
+    "n": 201,
+    "alone": 86,
+    "app": 171,
+    "alone_pct": 42.79,
+    "app_pct": 85.07
+   },
+   "kind|healthy": {
+    "n": 1194,
+    "alone": 661,
+    "app": 1069,
+    "alone_pct": 55.36,
+    "app_pct": 89.53
+   },
+   "crop_kind|Chilli|healthy": {
+    "n": 201,
+    "alone": 86,
+    "app": 171,
+    "alone_pct": 42.79,
+    "app_pct": 85.07
+   },
+   "class|Chilli__Leaf_Curl_Virus": {
+    "n": 95,
+    "alone": 32,
+    "app": 28,
+    "alone_pct": 33.68,
+    "app_pct": 29.47
+   },
+   "class|Chilli__Leaf_Spot": {
+    "n": 161,
+    "alone": 137,
+    "app": 134,
+    "alone_pct": 85.09,
+    "app_pct": 83.23
+   },
+   "class|Chilli__Anthracnos": {
+    "n": 24,
+    "alone": 6,
+    "app": 5,
+    "alone_pct": 25.0,
+    "app_pct": 20.83
+   },
+   "crop|Potato": {
+    "n": 510,
+    "alone": 311,
+    "app": 416,
+    "alone_pct": 60.98,
+    "app_pct": 81.57
+   },
+   "class|Potato___Late_blight": {
+    "n": 174,
+    "alone": 28,
+    "app": 117,
+    "alone_pct": 16.09,
+    "app_pct": 67.24
+   },
+   "crop_kind|Potato|diseased": {
+    "n": 241,
+    "alone": 58,
+    "app": 156,
+    "alone_pct": 24.07,
+    "app_pct": 64.73
+   },
+   "class|Potato___healthy": {
+    "n": 269,
+    "alone": 253,
+    "app": 260,
+    "alone_pct": 94.05,
+    "app_pct": 96.65
+   },
+   "crop_kind|Potato|healthy": {
+    "n": 269,
+    "alone": 253,
+    "app": 260,
+    "alone_pct": 94.05,
+    "app_pct": 96.65
+   },
+   "crop|Rice": {
+    "n": 1030,
+    "alone": 498,
+    "app": 540,
+    "alone_pct": 48.35,
+    "app_pct": 52.43
+   },
+   "class|Bacterial Leaf Blight": {
+    "n": 89,
+    "alone": 27,
+    "app": 26,
+    "alone_pct": 30.34,
+    "app_pct": 29.21
+   },
+   "crop_kind|Rice|diseased": {
+    "n": 742,
+    "alone": 312,
+    "app": 308,
+    "alone_pct": 42.05,
+    "app_pct": 41.51
+   },
+   "class|Brown Spot": {
+    "n": 93,
+    "alone": 79,
+    "app": 78,
+    "alone_pct": 84.95,
+    "app_pct": 83.87
+   },
+   "class|Leaf scald": {
+    "n": 94,
+    "alone": 40,
+    "app": 40,
+    "alone_pct": 42.55,
+    "app_pct": 42.55
+   },
+   "class|Healthy Rice Leaf": {
+    "n": 288,
+    "alone": 186,
+    "app": 232,
+    "alone_pct": 64.58,
+    "app_pct": 80.56
+   },
+   "crop_kind|Rice|healthy": {
+    "n": 288,
+    "alone": 186,
+    "app": 232,
+    "alone_pct": 64.58,
+    "app_pct": 80.56
+   },
+   "class|Leaf Blast": {
+    "n": 278,
+    "alone": 106,
+    "app": 106,
+    "alone_pct": 38.13,
+    "app_pct": 38.13
+   },
+   "class|Tomato_Bacterial_spot": {
+    "n": 428,
+    "alone": 103,
+    "app": 139,
+    "alone_pct": 24.07,
+    "app_pct": 32.48
+   },
+   "class|Tomato__Tomato_mosaic_virus": {
+    "n": 284,
+    "alone": 83,
+    "app": 145,
+    "alone_pct": 29.23,
+    "app_pct": 51.06
+   },
+   "class|Tomato_healthy": {
+    "n": 337,
+    "alone": 54,
+    "app": 315,
+    "alone_pct": 16.02,
+    "app_pct": 93.47
+   },
+   "crop_kind|Tomato|healthy": {
+    "n": 337,
+    "alone": 54,
+    "app": 315,
+    "alone_pct": 16.02,
+    "app_pct": 93.47
+   },
+   "class|Tomato_Early_blight": {
+    "n": 273,
+    "alone": 78,
+    "app": 61,
+    "alone_pct": 28.57,
+    "app_pct": 22.34
+   },
+   "class|Tomato_Spider_mites_Two_spotted_spider_mite": {
+    "n": 132,
+    "alone": 30,
+    "app": 11,
+    "alone_pct": 22.73,
+    "app_pct": 8.33
+   },
+   "class|Tomato_Late_blight": {
+    "n": 233,
+    "alone": 85,
+    "app": 45,
+    "alone_pct": 36.48,
+    "app_pct": 19.31
+   },
+   "class|Tomato_Septoria_leaf_spot": {
+    "n": 164,
+    "alone": 49,
+    "app": 69,
+    "alone_pct": 29.88,
+    "app_pct": 42.07
+   },
+   "class|Tomato_Leaf_Mold": {
+    "n": 126,
+    "alone": 54,
+    "app": 83,
+    "alone_pct": 42.86,
+    "app_pct": 65.87
+   },
+   "class|Tomato__Tomato_YellowLeaf__Curl_Virus": {
+    "n": 203,
+    "alone": 44,
+    "app": 81,
+    "alone_pct": 21.67,
+    "app_pct": 39.9
+   },
+   "crop|Pepper,_bell": {
+    "n": 151,
+    "alone": 127,
+    "app": 140,
+    "alone_pct": 84.11,
+    "app_pct": 92.72
+   },
+   "class|Pepper__bell___Bacterial_spot": {
+    "n": 52,
+    "alone": 45,
+    "app": 49,
+    "alone_pct": 86.54,
+    "app_pct": 94.23
+   },
+   "crop_kind|Pepper,_bell|diseased": {
+    "n": 52,
+    "alone": 45,
+    "app": 49,
+    "alone_pct": 86.54,
+    "app_pct": 94.23
+   },
+   "class|Pepper__bell___healthy": {
+    "n": 99,
+    "alone": 82,
+    "app": 91,
+    "alone_pct": 82.83,
+    "app_pct": 91.92
+   },
+   "crop_kind|Pepper,_bell|healthy": {
+    "n": 99,
+    "alone": 82,
+    "app": 91,
+    "alone_pct": 82.83,
+    "app_pct": 91.92
+   },
+   "class|Potato___Early_blight": {
+    "n": 67,
+    "alone": 30,
+    "app": 39,
+    "alone_pct": 44.78,
+    "app_pct": 58.21
+   },
+   "class|Sheath Blight": {
+    "n": 188,
+    "alone": 60,
+    "app": 58,
+    "alone_pct": 31.91,
+    "app_pct": 30.85
+   },
+   "balanced": {
+    "alone_pct": 40.57,
+    "app_pct": 50.26
+   }
+  },
+  "field_test_addon_unseen": {
+   "all": {
+    "n": 1955,
+    "alone": 736,
+    "app": 989,
+    "alone_pct": 37.65,
+    "app_pct": 50.59
+   },
+   "crop|Tomato": {
+    "n": 1265,
+    "alone": 331,
+    "app": 531,
+    "alone_pct": 26.17,
+    "app_pct": 41.98
+   },
+   "class|Tomato__Target_Spot": {
+    "n": 9,
+    "alone": 0,
+    "app": 0,
+    "alone_pct": 0.0,
+    "app_pct": 0.0
+   },
+   "kind|diseased": {
+    "n": 1505,
+    "alone": 487,
+    "app": 597,
+    "alone_called_healthy": 111,
+    "app_called_healthy": 146,
+    "alone_pct": 32.36,
+    "app_pct": 39.67
+   },
+   "crop_kind|Tomato|diseased": {
+    "n": 1114,
+    "alone": 310,
+    "app": 394,
+    "alone_pct": 27.83,
+    "app_pct": 35.37
+   },
+   "crop|Chilli": {
+    "n": 27,
+    "alone": 6,
+    "app": 5,
+    "alone_pct": 22.22,
+    "app_pct": 18.52
+   },
+   "class|Chilli__Veinal_Mottle_Virus": {
+    "n": 3,
+    "alone": 0,
+    "app": 0,
+    "alone_pct": 0.0,
+    "app_pct": 0.0
+   },
+   "crop_kind|Chilli|diseased": {
+    "n": 27,
+    "alone": 6,
+    "app": 5,
+    "alone_pct": 22.22,
+    "app_pct": 18.52
+   },
+   "class|Chilli__Anthracnos": {
+    "n": 24,
+    "alone": 6,
+    "app": 5,
+    "alone_pct": 25.0,
+    "app_pct": 20.83
+   },
+   "class|Tomato_Bacterial_spot": {
+    "n": 233,
+    "alone": 63,
+    "app": 77,
+    "alone_pct": 27.04,
+    "app_pct": 33.05
+   },
+   "class|Tomato_Early_blight": {
+    "n": 163,
+    "alone": 42,
+    "app": 42,
+    "alone_pct": 25.77,
+    "app_pct": 25.77
+   },
+   "class|Tomato_healthy": {
+    "n": 151,
+    "alone": 21,
+    "app": 137,
+    "alone_pct": 13.91,
+    "app_pct": 90.73
+   },
+   "kind|healthy": {
+    "n": 450,
+    "alone": 249,
+    "app": 392,
+    "alone_pct": 55.33,
+    "app_pct": 87.11
+   },
+   "crop_kind|Tomato|healthy": {
+    "n": 151,
+    "alone": 21,
+    "app": 137,
+    "alone_pct": 13.91,
+    "app_pct": 90.73
+   },
+   "class|Tomato_Late_blight": {
+    "n": 134,
+    "alone": 46,
+    "app": 36,
+    "alone_pct": 34.33,
+    "app_pct": 26.87
+   },
+   "class|Tomato_Leaf_Mold": {
+    "n": 126,
+    "alone": 54,
+    "app": 83,
+    "alone_pct": 42.86,
+    "app_pct": 65.87
+   },
+   "class|Tomato_Spider_mites_Two_spotted_spider_mite": {
+    "n": 98,
+    "alone": 20,
+    "app": 11,
+    "alone_pct": 20.41,
+    "app_pct": 11.22
+   },
+   "class|Tomato__Tomato_YellowLeaf__Curl_Virus": {
+    "n": 203,
+    "alone": 44,
+    "app": 81,
+    "alone_pct": 21.67,
+    "app_pct": 39.9
+   },
+   "crop|Rice": {
+    "n": 271,
+    "alone": 135,
+    "app": 145,
+    "alone_pct": 49.82,
+    "app_pct": 53.51
+   },
+   "class|Healthy Rice Leaf": {
+    "n": 100,
+    "alone": 61,
+    "app": 73,
+    "alone_pct": 61.0,
+    "app_pct": 73.0
+   },
+   "crop_kind|Rice|healthy": {
+    "n": 100,
+    "alone": 61,
+    "app": 73,
+    "alone_pct": 61.0,
+    "app_pct": 73.0
+   },
+   "class|Leaf Blast": {
+    "n": 80,
+    "alone": 14,
+    "app": 14,
+    "alone_pct": 17.5,
+    "app_pct": 17.5
+   },
+   "crop_kind|Rice|diseased": {
+    "n": 171,
+    "alone": 74,
+    "app": 72,
+    "alone_pct": 43.27,
+    "app_pct": 42.11
+   },
+   "crop|Pepper,_bell": {
+    "n": 151,
+    "alone": 127,
+    "app": 140,
+    "alone_pct": 84.11,
+    "app_pct": 92.72
+   },
+   "class|Pepper__bell___Bacterial_spot": {
+    "n": 52,
+    "alone": 45,
+    "app": 49,
+    "alone_pct": 86.54,
+    "app_pct": 94.23
+   },
+   "crop_kind|Pepper,_bell|diseased": {
+    "n": 52,
+    "alone": 45,
+    "app": 49,
+    "alone_pct": 86.54,
+    "app_pct": 94.23
+   },
+   "class|Pepper__bell___healthy": {
+    "n": 99,
+    "alone": 82,
+    "app": 91,
+    "alone_pct": 82.83,
+    "app_pct": 91.92
+   },
+   "crop_kind|Pepper,_bell|healthy": {
+    "n": 99,
+    "alone": 82,
+    "app": 91,
+    "alone_pct": 82.83,
+    "app_pct": 91.92
+   },
+   "crop|Potato": {
+    "n": 241,
+    "alone": 137,
+    "app": 168,
+    "alone_pct": 56.85,
+    "app_pct": 69.71
+   },
+   "class|Potato___Early_blight": {
+    "n": 67,
+    "alone": 30,
+    "app": 39,
+    "alone_pct": 44.78,
+    "app_pct": 58.21
+   },
+   "crop_kind|Potato|diseased": {
+    "n": 141,
+    "alone": 52,
+    "app": 77,
+    "alone_pct": 36.88,
+    "app_pct": 54.61
+   },
+   "class|Potato___Late_blight": {
+    "n": 74,
+    "alone": 22,
+    "app": 38,
+    "alone_pct": 29.73,
+    "app_pct": 51.35
+   },
+   "class|Potato___healthy": {
+    "n": 100,
+    "alone": 85,
+    "app": 91,
+    "alone_pct": 85.0,
+    "app_pct": 91.0
+   },
+   "crop_kind|Potato|healthy": {
+    "n": 100,
+    "alone": 85,
+    "app": 91,
+    "alone_pct": 85.0,
+    "app_pct": 91.0
+   },
+   "class|Sheath Blight": {
+    "n": 91,
+    "alone": 60,
+    "app": 58,
+    "alone_pct": 65.93,
+    "app_pct": 63.74
+   },
+   "class|Tomato_Septoria_leaf_spot": {
+    "n": 64,
+    "alone": 32,
+    "app": 36,
+    "alone_pct": 50.0,
+    "app_pct": 56.25
+   },
+   "class|Tomato__Tomato_mosaic_virus": {
+    "n": 84,
+    "alone": 9,
+    "app": 28,
+    "alone_pct": 10.71,
+    "app_pct": 33.33
+   },
+   "balanced": {
+    "alone_pct": 37.25,
+    "app_pct": 47.24
+   }
+  }
+ }
+}
