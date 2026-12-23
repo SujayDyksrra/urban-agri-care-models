@@ -1,0 +1,146 @@
+{
+ "Chilli": {
+  "healthy_photos": 109,
+  "diseased_photos": 188,
+  "alone": {
+   "healthy_called_diseased": 0.3669724770642202,
+   "diseased_called_healthy": 0.07446808510638298
+  },
+  "plant_margin_0.0": {
+   "healthy_called_diseased": 0.5504587155963303,
+   "diseased_called_healthy": 0.010638297872340425
+  },
+  "plant_margin_0.25": {
+   "healthy_called_diseased": 0.5321100917431193,
+   "diseased_called_healthy": 0.015957446808510637
+  },
+  "plant_margin_0.5": {
+   "healthy_called_diseased": 0.5045871559633027,
+   "diseased_called_healthy": 0.02127659574468085
+  },
+  "plant_margin_1.0": {
+   "healthy_called_diseased": 0.5045871559633027,
+   "diseased_called_healthy": 0.047872340425531915
+  },
+  "plant_margin_2.0": {
+   "healthy_called_diseased": 0.47706422018348627,
+   "diseased_called_healthy": 0.0797872340425532
+  },
+  "plant_margin_4.0": {
+   "healthy_called_diseased": 0.42201834862385323,
+   "diseased_called_healthy": 0.14893617021276595
+  },
+  "plant": {
+   "healthy_called_diseased": 0.5504587155963303,
+   "diseased_called_healthy": 0.010638297872340425
+  }
+ },
+ "Potato": {
+  "healthy_photos": 100,
+  "diseased_photos": 0,
+  "alone": {
+   "healthy_called_diseased": 0.04,
+   "diseased_called_healthy": null
+  },
+  "plant_margin_0.0": {
+   "healthy_called_diseased": 0.01,
+   "diseased_called_healthy": null
+  },
+  "plant_margin_0.25": {
+   "healthy_called_diseased": 0.01,
+   "diseased_called_healthy": null
+  },
+  "plant_margin_0.5": {
+   "healthy_called_diseased": 0.01,
+   "diseased_called_healthy": null
+  },
+  "plant_margin_1.0": {
+   "healthy_called_diseased": 0.0,
+   "diseased_called_healthy": null
+  },
+  "plant_margin_2.0": {
+   "healthy_called_diseased": 0.0,
+   "diseased_called_healthy": null
+  },
+  "plant_margin_4.0": {
+   "healthy_called_diseased": 0.0,
+   "diseased_called_healthy": null
+  },
+  "plant": {
+   "healthy_called_diseased": 0.01,
+   "diseased_called_healthy": null
+  }
+ },
+ "Rice": {
+  "healthy_photos": 97,
+  "diseased_photos": 195,
+  "alone": {
+   "healthy_called_diseased": 0.6804123711340206,
+   "diseased_called_healthy": 0.010256410256410256
+  },
+  "plant_margin_0.0": {
+   "healthy_called_diseased": 0.6597938144329897,
+   "diseased_called_healthy": 0.005128205128205128
+  },
+  "plant_margin_0.25": {
+   "healthy_called_diseased": 0.6391752577319587,
+   "diseased_called_healthy": 0.010256410256410256
+  },
+  "plant_margin_0.5": {
+   "healthy_called_diseased": 0.6391752577319587,
+   "diseased_called_healthy": 0.010256410256410256
+  },
+  "plant_margin_1.0": {
+   "healthy_called_diseased": 0.5979381443298969,
+   "diseased_called_healthy": 0.015384615384615385
+  },
+  "plant_margin_2.0": {
+   "healthy_called_diseased": 0.5670103092783505,
+   "diseased_called_healthy": 0.015384615384615385
+  },
+  "plant_margin_4.0": {
+   "healthy_called_diseased": 0.5360824742268041,
+   "diseased_called_healthy": 0.035897435897435895
+  },
+  "plant": {
+   "healthy_called_diseased": 0.6597938144329897,
+   "diseased_called_healthy": 0.005128205128205128
+  }
+ },
+ "Tomato": {
+  "healthy_photos": 100,
+  "diseased_photos": 250,
+  "alone": {
+   "healthy_called_diseased": 0.4,
+   "diseased_called_healthy": 0.384
+  },
+  "plant_margin_0.0": {
+   "healthy_called_diseased": 0.8,
+   "diseased_called_healthy": 0.072
+  },
+  "plant_margin_0.25": {
+   "healthy_called_diseased": 0.79,
+   "diseased_called_healthy": 0.096
+  },
+  "plant_margin_0.5": {
+   "healthy_called_diseased": 0.74,
+   "diseased_called_healthy": 0.132
+  },
+  "plant_margin_1.0": {
+   "healthy_called_diseased": 0.64,
+   "diseased_called_healthy": 0.196
+  },
+  "plant_margin_2.0": {
+   "healthy_called_diseased": 0.55,
+   "diseased_called_healthy": 0.284
+  },
+  "plant_margin_4.0": {
+   "healthy_called_diseased": 0.41,
+   "diseased_called_healthy": 0.404
+  },
+  "plant": {
+   "healthy_called_diseased": 0.8,
+   "diseased_called_healthy": 0.072
+  }
+ }
+}

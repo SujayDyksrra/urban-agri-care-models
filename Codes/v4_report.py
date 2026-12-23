@@ -235,8 +235,8 @@ def class_method_table(setname, tags, only_crops=None):
     return "\n".join(h)
 
 
-def healthy_table(tags):
-    rows = [(t, l, json.loads((F / f"healthy_field_test_{t}.json").read_text())) for t, l in tags if (F / f"healthy_field_test_{t}.json").exists()]
+def healthy_table(tags, prefix="healthy_field_test"):
+    rows = [(t, l, json.loads((F / f"{prefix}_{t}.json").read_text())) for t, l in tags if (F / f"{prefix}_{t}.json").exists()]
     if not rows:
         return ""
     crops = sorted(rows[0][2])
@@ -334,6 +334,15 @@ def main():
          class_method_table("balanced50v2", tags, only_crops=("Rice", "Chilli")),
          "<h3>All 26 classes (balanced set)</h3>", class_method_table("balanced50v2", tags),
          "<h2>Healthy leaves called diseased (and the reverse), all real photos</h2>", healthy_table(tags),
+         ("<h2>Held-out sources only (sources run 3 never trained on)</h2><p class='note'>Run 3 was fine-tuned on photos from "
+          "plantwild, hf_tomato_westjava, mendeley_bd_tomato, hf_chilli_chilcv, hf_potato_peru and hf_rice_bd (different photos and "
+          "shooting sessions from the test photos, but the same sources). This section keeps only the " +
+          str(sum(1 for _ in open(D / "heldout_sources.csv")) - 1) + " test photos from the other sources (list: heldout_sources.csv), "
+          "which is the fairer check of whether run 3 learnt real-photo appearance in general or only those sources' look. "
+          "No field head here: model alone and plant given only. Pepper has no held-out photos.</p>"
+          + method_table("heldout", tags, "held-out sources") + "<h3>By crop (held-out sources)</h3>" + crop_table("heldout", tags)
+          + "<h3>Healthy leaves called diseased (held-out sources)</h3>" + healthy_table(tags, "healthy_heldout")
+          + "<h3>All classes (held-out sources)</h3>" + class_method_table("heldout", tags)) if (F / "heldout_v4_eval.json").exists() else "",
          "<h2>Full real-world set (all " + str(len(field)) + " photos)</h2>",
          method_table("field_test", tags, "all field photos"), crop_table("field_test", tags),
          "<h3>All 26 classes (full set)</h3>", class_method_table("field_test", tags),

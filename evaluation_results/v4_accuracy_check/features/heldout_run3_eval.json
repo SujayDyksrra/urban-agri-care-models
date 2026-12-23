@@ -1,0 +1,275 @@
+{
+ "n": 1039,
+ "methods": {
+  "alone": {
+   "top1": 0.3474494706448508,
+   "top3": 0.5726660250240616,
+   "macro_top1": 0.2587799560922298
+  },
+  "alone_tta": {
+   "top1": 0.33782483156881615,
+   "top3": 0.5678537054860443,
+   "macro_top1": 0.25142611629603506
+  },
+  "plant": {
+   "top1": 0.4735322425409047,
+   "top3": 0.7083734359961501,
+   "macro_top1": 0.3349864755214963
+  },
+  "plant_head": {
+   "top1": 0.4735322425409047,
+   "top3": 0.7083734359961501,
+   "macro_top1": 0.3349864755214963
+  }
+ },
+ "per_class": {
+  "Chilli__Anthracnos": {
+   "n": 24,
+   "alone": 0.2916666666666667,
+   "alone_top3": 0.4583333333333333,
+   "alone_tta": 0.25,
+   "alone_tta_top3": 0.4583333333333333,
+   "plant": 0.25,
+   "plant_top3": 0.7083333333333334,
+   "plant_head": 0.25,
+   "plant_head_top3": 0.7083333333333334
+  },
+  "Chilli__Leaf_Spot": {
+   "n": 161,
+   "alone": 0.5031055900621118,
+   "alone_top3": 0.8633540372670807,
+   "alone_tta": 0.4658385093167702,
+   "alone_tta_top3": 0.8819875776397516,
+   "plant": 0.8074534161490683,
+   "plant_top3": 0.968944099378882,
+   "plant_head": 0.8074534161490683,
+   "plant_head_top3": 0.968944099378882
+  },
+  "Chilli__Veinal_Mottle_Virus": {
+   "n": 3,
+   "alone": 0.0,
+   "alone_top3": 0.0,
+   "alone_tta": 0.0,
+   "alone_tta_top3": 0.0,
+   "plant": 0.0,
+   "plant_top3": 0.3333333333333333,
+   "plant_head": 0.0,
+   "plant_head_top3": 0.3333333333333333
+  },
+  "Chilli___healthy": {
+   "n": 109,
+   "alone": 0.11926605504587157,
+   "alone_top3": 0.5412844036697247,
+   "alone_tta": 0.07339449541284404,
+   "alone_tta_top3": 0.48623853211009177,
+   "plant": 0.44954128440366975,
+   "plant_top3": 0.8440366972477065,
+   "plant_head": 0.44954128440366975,
+   "plant_head_top3": 0.8440366972477065
+  },
+  "Healthy Rice Leaf": {
+   "n": 97,
+   "alone": 0.31958762886597936,
+   "alone_top3": 0.7319587628865979,
+   "alone_tta": 0.3402061855670103,
+   "alone_tta_top3": 0.7835051546391752,
+   "plant": 0.3402061855670103,
+   "plant_top3": 0.8556701030927835,
+   "plant_head": 0.3402061855670103,
+   "plant_head_top3": 0.8556701030927835
+  },
+  "Leaf Blast": {
+   "n": 98,
+   "alone": 0.8775510204081632,
+   "alone_top3": 0.9897959183673469,
+   "alone_tta": 0.9183673469387755,
+   "alone_tta_top3": 1.0,
+   "plant": 0.9183673469387755,
+   "plant_top3": 1.0,
+   "plant_head": 0.9183673469387755,
+   "plant_head_top3": 1.0
+  },
+  "Potato___healthy": {
+   "n": 100,
+   "alone": 0.95,
+   "alone_top3": 1.0,
+   "alone_tta": 0.95,
+   "alone_tta_top3": 1.0,
+   "plant": 0.99,
+   "plant_top3": 1.0,
+   "plant_head": 0.99,
+   "plant_head_top3": 1.0
+  },
+  "Sheath Blight": {
+   "n": 97,
+   "alone": 0.0,
+   "alone_top3": 0.030927835051546393,
+   "alone_tta": 0.0,
+   "alone_tta_top3": 0.030927835051546393,
+   "plant": 0.0,
+   "plant_top3": 0.05154639175257732,
+   "plant_head": 0.0,
+   "plant_head_top3": 0.05154639175257732
+  },
+  "Tomato_Bacterial_spot": {
+   "n": 96,
+   "alone": 0.020833333333333332,
+   "alone_top3": 0.13541666666666666,
+   "alone_tta": 0.03125,
+   "alone_tta_top3": 0.125,
+   "plant": 0.08333333333333333,
+   "plant_top3": 0.16666666666666666,
+   "plant_head": 0.08333333333333333,
+   "plant_head_top3": 0.16666666666666666
+  },
+  "Tomato_Early_blight": {
+   "n": 11,
+   "alone": 0.09090909090909091,
+   "alone_top3": 0.45454545454545453,
+   "alone_tta": 0.09090909090909091,
+   "alone_tta_top3": 0.2727272727272727,
+   "plant": 0.09090909090909091,
+   "plant_top3": 0.9090909090909091,
+   "plant_head": 0.09090909090909091,
+   "plant_head_top3": 0.9090909090909091
+  },
+  "Tomato_Spider_mites_Two_spotted_spider_mite": {
+   "n": 34,
+   "alone": 0.0,
+   "alone_top3": 0.029411764705882353,
+   "alone_tta": 0.0,
+   "alone_tta_top3": 0.0,
+   "plant": 0.0,
+   "plant_top3": 0.35294117647058826,
+   "plant_head": 0.0,
+   "plant_head_top3": 0.35294117647058826
+  },
+  "Tomato__Target_Spot": {
+   "n": 9,
+   "alone": 0.0,
+   "alone_top3": 0.0,
+   "alone_tta": 0.0,
+   "alone_tta_top3": 0.0,
+   "plant": 0.0,
+   "plant_top3": 0.1111111111111111,
+   "plant_head": 0.0,
+   "plant_head_top3": 0.1111111111111111
+  },
+  "Tomato__Tomato_mosaic_virus": {
+   "n": 100,
+   "alone": 0.42,
+   "alone_top3": 0.69,
+   "alone_tta": 0.37,
+   "alone_tta_top3": 0.66,
+   "plant": 0.56,
+   "plant_top3": 0.83,
+   "plant_head": 0.56,
+   "plant_head_top3": 0.83
+  },
+  "Tomato_healthy": {
+   "n": 100,
+   "alone": 0.03,
+   "alone_top3": 0.27,
+   "alone_tta": 0.03,
+   "alone_tta_top3": 0.26,
+   "plant": 0.2,
+   "plant_top3": 0.62,
+   "plant_head": 0.2,
+   "plant_head_top3": 0.62
+  }
+ },
+ "by_source": {
+  "commons": {
+   "n": 2,
+   "alone": 0.0,
+   "plant": 0.0,
+   "plant_head": 0.0
+  },
+  "pacific_pests": {
+   "n": 4,
+   "alone": 0.0,
+   "plant": 0.0,
+   "plant_head": 0.0
+  },
+  "ews_plantdoctor": {
+   "n": 6,
+   "alone": 0.0,
+   "plant": 0.0,
+   "plant_head": 0.0
+  },
+  "hf_chilli_cold": {
+   "n": 220,
+   "alone": 0.34545454545454546,
+   "plant": 0.5863636363636363,
+   "plant_head": 0.5863636363636363
+  },
+  "hf_chilli_srilanka": {
+   "n": 24,
+   "alone": 0.2916666666666667,
+   "plant": 0.25,
+   "plant_head": 0.25
+  },
+  "hf_tomato_abudhabi": {
+   "n": 307,
+   "alone": 0.1563517915309446,
+   "plant": 0.2768729641693811,
+   "plant_head": 0.2768729641693811
+  },
+  "hf_tomato_spidermite": {
+   "n": 34,
+   "alone": 0.0,
+   "plant": 0.0,
+   "plant_head": 0.0
+  },
+  "zen_chilli_cercospora": {
+   "n": 10,
+   "alone": 1.0,
+   "plant": 1.0,
+   "plant_head": 1.0
+  },
+  "zen_chilli_hawassa": {
+   "n": 40,
+   "alone": 0.2,
+   "plant": 1.0,
+   "plant_head": 1.0
+  },
+  "zen_paddy": {
+   "n": 292,
+   "alone": 0.4006849315068493,
+   "plant": 0.4212328767123288,
+   "plant_head": 0.4212328767123288
+  },
+  "zen_potato_tz": {
+   "n": 100,
+   "alone": 0.95,
+   "plant": 0.99,
+   "plant_head": 0.99
+  }
+ },
+ "by_crop": {
+  "Tomato": {
+   "n": 350,
+   "alone": 0.13714285714285715,
+   "plant": 0.24285714285714285,
+   "plant_head": 0.24285714285714285
+  },
+  "Chilli": {
+   "n": 297,
+   "alone": 0.3400673400673401,
+   "plant": 0.622895622895623,
+   "plant_head": 0.622895622895623
+  },
+  "Rice": {
+   "n": 292,
+   "alone": 0.4006849315068493,
+   "plant": 0.4212328767123288,
+   "plant_head": 0.4212328767123288
+  },
+  "Potato": {
+   "n": 100,
+   "alone": 0.95,
+   "plant": 0.99,
+   "plant_head": 0.99
+  }
+ }
+}

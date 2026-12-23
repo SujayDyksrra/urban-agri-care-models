@@ -1,0 +1,4 @@
+
+LICENCE WARNING (23 Dec 2026): NOT cleared for use as it stands. 2,028 of run 3's 3,980 field training photos
+(and 359 of 728 validation photos) are from PlantWild, licensed CC BY-NC-ND 4.0 (evaluation only in the manifest).
+Retrain without PlantWild before any use. v4 (backend_bundle_rw2) stays the app model.
