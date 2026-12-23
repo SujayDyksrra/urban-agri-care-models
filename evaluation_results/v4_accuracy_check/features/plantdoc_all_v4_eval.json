@@ -1,0 +1,204 @@
+{
+ "n": 1049,
+ "methods": {
+  "alone": {
+   "top1": 0.1325071496663489,
+   "top3": 0.323164918970448,
+   "macro_top1": 0.11148035086981826
+  },
+  "alone_tta": {
+   "top1": 0.14108674928503337,
+   "top3": 0.3393708293612965,
+   "macro_top1": 0.11744043258332668
+  },
+  "plant": {
+   "top1": 0.3775023832221163,
+   "top3": 0.7149666348903718,
+   "macro_top1": 0.3400603472268284
+  },
+  "plant_head": {
+   "top1": 0.8293612964728313,
+   "top3": 1.0,
+   "macro_top1": 0.8663774119742443
+  }
+ },
+ "per_class": {
+  "Pepper__bell___Bacterial_spot": {
+   "n": 71,
+   "alone": 0.09859154929577464,
+   "alone_top3": 0.4507042253521127,
+   "alone_tta": 0.08450704225352113,
+   "alone_tta_top3": 0.4647887323943662,
+   "plant": 0.6901408450704225,
+   "plant_top3": 1.0,
+   "plant_head": 0.9577464788732394,
+   "plant_head_top3": 1.0
+  },
+  "Pepper__bell___healthy": {
+   "n": 61,
+   "alone": 0.11475409836065574,
+   "alone_top3": 0.29508196721311475,
+   "alone_tta": 0.11475409836065574,
+   "alone_tta_top3": 0.29508196721311475,
+   "plant": 0.7377049180327869,
+   "plant_top3": 1.0,
+   "plant_head": 1.0,
+   "plant_head_top3": 1.0
+  },
+  "Potato___Early_blight": {
+   "n": 108,
+   "alone": 0.12962962962962962,
+   "alone_top3": 0.32407407407407407,
+   "alone_tta": 0.12962962962962962,
+   "alone_tta_top3": 0.32407407407407407,
+   "plant": 0.37037037037037035,
+   "plant_top3": 1.0,
+   "plant_head": 0.37037037037037035,
+   "plant_head_top3": 1.0
+  },
+  "Potato___Late_blight": {
+   "n": 105,
+   "alone": 0.24761904761904763,
+   "alone_top3": 0.41904761904761906,
+   "alone_tta": 0.26666666666666666,
+   "alone_tta_top3": 0.4666666666666667,
+   "plant": 0.44761904761904764,
+   "plant_top3": 1.0,
+   "plant_head": 0.44761904761904764,
+   "plant_head_top3": 1.0
+  },
+  "Tomato_Bacterial_spot": {
+   "n": 109,
+   "alone": 0.009174311926605505,
+   "alone_top3": 0.14678899082568808,
+   "alone_tta": 0.01834862385321101,
+   "alone_tta_top3": 0.11926605504587157,
+   "plant": 0.10091743119266056,
+   "plant_top3": 0.41284403669724773,
+   "plant_head": 0.8440366972477065,
+   "plant_head_top3": 1.0
+  },
+  "Tomato_Early_blight": {
+   "n": 88,
+   "alone": 0.17045454545454544,
+   "alone_top3": 0.42045454545454547,
+   "alone_tta": 0.1590909090909091,
+   "alone_tta_top3": 0.42045454545454547,
+   "plant": 0.3977272727272727,
+   "plant_top3": 0.7386363636363636,
+   "plant_head": 0.9090909090909091,
+   "plant_head_top3": 1.0
+  },
+  "Tomato_Late_blight": {
+   "n": 110,
+   "alone": 0.39090909090909093,
+   "alone_top3": 0.6454545454545455,
+   "alone_tta": 0.4636363636363636,
+   "alone_tta_top3": 0.7636363636363637,
+   "plant": 0.7818181818181819,
+   "plant_top3": 0.9181818181818182,
+   "plant_head": 0.9545454545454546,
+   "plant_head_top3": 1.0
+  },
+  "Tomato_Leaf_Mold": {
+   "n": 91,
+   "alone": 0.08791208791208792,
+   "alone_top3": 0.2087912087912088,
+   "alone_tta": 0.0989010989010989,
+   "alone_tta_top3": 0.21978021978021978,
+   "plant": 0.17582417582417584,
+   "plant_top3": 0.37362637362637363,
+   "plant_head": 0.8901098901098901,
+   "plant_head_top3": 1.0
+  },
+  "Tomato_Septoria_leaf_spot": {
+   "n": 111,
+   "alone": 0.12612612612612611,
+   "alone_top3": 0.45045045045045046,
+   "alone_tta": 0.11711711711711711,
+   "alone_tta_top3": 0.45045045045045046,
+   "plant": 0.44144144144144143,
+   "plant_top3": 0.8378378378378378,
+   "plant_head": 0.9369369369369369,
+   "plant_head_top3": 1.0
+  },
+  "Tomato_Spider_mites_Two_spotted_spider_mite": {
+   "n": 2,
+   "alone": 0.0,
+   "alone_top3": 0.0,
+   "alone_tta": 0.0,
+   "alone_tta_top3": 0.0,
+   "plant": 0.0,
+   "plant_top3": 1.0,
+   "plant_head": 1.0,
+   "plant_head_top3": 1.0
+  },
+  "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+   "n": 76,
+   "alone": 0.0,
+   "alone_top3": 0.06578947368421052,
+   "alone_tta": 0.0,
+   "alone_tta_top3": 0.05263157894736842,
+   "plant": 0.10526315789473684,
+   "plant_top3": 0.3026315789473684,
+   "plant_head": 0.9868421052631579,
+   "plant_head_top3": 1.0
+  },
+  "Tomato__Tomato_mosaic_virus": {
+   "n": 54,
+   "alone": 0.07407407407407407,
+   "alone_top3": 0.1111111111111111,
+   "alone_tta": 0.07407407407407407,
+   "alone_tta_top3": 0.14814814814814814,
+   "plant": 0.09259259259259259,
+   "plant_top3": 0.2777777777777778,
+   "plant_head": 0.9814814814814815,
+   "plant_head_top3": 1.0
+  },
+  "Tomato_healthy": {
+   "n": 63,
+   "alone": 0.0,
+   "alone_top3": 0.09523809523809523,
+   "alone_tta": 0.0,
+   "alone_tta_top3": 0.07936507936507936,
+   "plant": 0.07936507936507936,
+   "plant_top3": 0.42857142857142855,
+   "plant_head": 0.9841269841269841,
+   "plant_head_top3": 1.0
+  }
+ },
+ "by_source": {
+  "plantdoc_test": {
+   "n": 102,
+   "alone": 0.22549019607843138,
+   "plant": 0.5196078431372549,
+   "plant_head": 0.9313725490196079
+  },
+  "plantdoc_train": {
+   "n": 947,
+   "alone": 0.12249208025343189,
+   "plant": 0.36219640971488914,
+   "plant_head": 0.8183738120380147
+  }
+ },
+ "by_crop": {
+  "Pepper,_bell": {
+   "n": 132,
+   "alone": 0.10606060606060606,
+   "plant": 0.7121212121212122,
+   "plant_head": 0.9772727272727273
+  },
+  "Potato": {
+   "n": 213,
+   "alone": 0.18779342723004694,
+   "plant": 0.4084507042253521,
+   "plant_head": 0.4084507042253521
+  },
+  "Tomato": {
+   "n": 704,
+   "alone": 0.12073863636363637,
+   "plant": 0.3053977272727273,
+   "plant_head": 0.9289772727272727
+  }
+ }
+}

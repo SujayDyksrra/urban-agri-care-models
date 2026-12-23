@@ -1,0 +1,6 @@
+{
+ "Chilli__Veinal_Mottle_Virus": "3 photos (final), East-West Seed Plant Doctor. No open image dataset of chilli veinal mottle exists outside the Kaggle set v4 trained on; Zenodo/figshare ChiVMV records are sequences, tables or tobacco plants.",
+ "Tomato__Target_Spot": "9 photos (final). Sources: Wikimedia Commons (UF/IFAS, CC BY-SA), Pacific Pests fact sheet 163, East-West Seed Plant Doctor. Searched HF, Zenodo, figshare, Mendeley, iNaturalist, PlantWild/PlantSeg, Bugwood, AgML. Larger sets are PlantVillage copies (e.g. Zenodo 20004230) or have no usable labels (Mendeley bpfd9cns5g: YOLO ids without class names).",
+ "Chilli__Anthracnos": "24 photos (final), Sri Lanka HF set. The Bangladesh smartphone set (Mendeley wzc6r6w5w5) was checked and left out: it is already in v4's training data (Datasets_v3 mdl_wzc6r6w5w5_* files).",
+ "Tomato_Spider_mites_Two_spotted_spider_mite": "132 photos: 34 Belgian greenhouse (4TU, CC0) + 98 Bangladesh field (Mendeley 93h9p62kg4, CC BY)."
+}

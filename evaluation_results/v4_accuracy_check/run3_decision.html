@@ -1,0 +1,7 @@
+<div style="border:2px solid #b45309;padding:10px 14px;margin:10px 0;border-radius:6px;background:#fffbeb">
+<b>Run 3 (23 Dec 2026), the decision in one box.</b> Run 3 = v4 fine-tuned 12 epochs on 4,708 independent real field photos (every class capped at 150 a round, healthy ×1.5, no test or PlantDoc photos), then blended with v4's weights (WiSE-FT). 41 blends were picked on validation photos only; the test sets below were scored once afterwards.
+<ul>
+<li><b>run 3 strict</b> (80% v4 + 20% mean of epochs 11–12): on validation no class lower than v4. On the separate tests: real photos 40.6% → 45.7% balanced (plant given), top-3 71.4% → 77.5%; healthy called diseased (plant given) falls in all 5 crops (tomato 84% → 73%); phone-style 74.72% = 74.72%; clean test 98.21% → 98.05% (9 of 5,634 photos, 6 classes −1 to −3 photos).</li>
+<li><b>run 3 SWA 40%</b> (60% v4 + 40% mean of epochs 5,7,9,11,12): real 50.0% balanced, top-3 81.8%, tomato healthy-called-diseased 58%; clean test 98.03%, phone-style 74.37%.</li>
+<li>Under the rule "test data must not drop", neither beats v4 on the clean test, so <b>v4 stays the app model</b> unless a 0.16-point clean drop is accepted for the real-photo gain. Both bundles are ready: models/backend_bundle_rw3_strict and models/backend_bundle_rw3.</li>
+</ul></div>

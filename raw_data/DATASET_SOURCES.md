@@ -21,3 +21,16 @@ The other source in Datasets_v3 was not part of these zips:
 - PlantVillage (Hughes and Salathé 2015, arXiv:1511.08060): 20,624 photos. https://github.com/spMohanty/PlantVillage-Dataset (raw copy in `raw_data/DATASET/archive/`).
 
 Sources: `Codes/dataset_sources.json`, `raw_data/README.md`, `raw_data/DATASET/extra/STATUS.txt`.
+
+## Real-world test and run 3 field photos (23 Dec 2026)
+
+These are not in Datasets_v3. They live in `~/UrbanAgriCare_local/realworld/` (test: `field_test/`, run 3 training pool: `field_train/`).
+Every photo's source, licence and label evidence is in `evaluation_results/v4_accuracy_check/field_manifest.csv` (test) and
+`run3_trainpool.csv` (training). Collection scripts: `Codes/rw_collect.py`, `rw_bdtomato_zip.py`, `rw_bdchilli_zip.py`, `rw_assemble.py`, `rw_trainpool.py`.
+
+| Zip file (in ~/Downloads) | Size | What it is | Where to get it again | Used for |
+|---|---|---|---|---|
+| `Tomato leaf diseases.zip` (deleted 23 Dec 2026 after extraction) | 0.37 GB | Mendeley Data **93h9p62kg4 v1**, Tomato leaf diseases (CC BY 4.0), field photos from Khagan/Charabag, Bangladesh, iPhone 11; 2,627 files, matching the Mendeley file list | https://data.mendeley.com/datasets/93h9p62kg4/1 | Spider mites, YLCV, bacterial spot, early/late blight, leaf mold, healthy: split by shooting session into test (597 kept after dedupe) and run 3 training (583) |
+| `Anthracnose.zip`, `Cercospora Leaf Spot.zip` (deleted 23 Dec 2026) | 0.45 + 0.88 GB | Mendeley Data **wzc6r6w5w5 v3** (sha256 checked) | https://data.mendeley.com/datasets/wzc6r6w5w5/3 | Not used: this dataset is already in Datasets_v3 (files `mdl_wzc6r6w5w5_*`), so it cannot test the model fairly. Extracted copies kept aside in `realworld/_not_independent/` |
+
+The other real-world sources were downloaded straight from Hugging Face, Zenodo, figshare and the web (no zip kept): see the `credit` column of `field_manifest.csv`.

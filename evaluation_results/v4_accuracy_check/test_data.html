@@ -1,0 +1,229 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>v4 accuracy: test data</title><style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}main{max-width:1200px;margin:auto;padding:24px}
+h2{margin-top:34px;border-bottom:2px solid #dde;padding-bottom:4px}table{border-collapse:collapse;background:#fff;margin:8px 0 16px;font-size:12.5px}
+td,th{border:1px solid #dde;padding:3px 7px;text-align:right}th{background:#eef1f5}td:first-child,th:first-child{text-align:left}
+.low{background:#fdecea}.ok{background:#e3f5e9}.note{color:#555;font-size:13px}img{max-width:100%}
+.gal{display:flex;flex-wrap:wrap;gap:8px}.gal figure{margin:0;width:150px;font-size:10.5px;background:#fff;border:1px solid #dde;padding:3px}
+.gal img{width:150px;height:150px;object-fit:cover}.big{font-size:15px}</style></head><body><main>
+<h1>Accuracy on the test data: v4 (run 2, the app's model)</h1>
+<div style="border:2px solid #b45309;padding:10px 14px;margin:10px 0;border-radius:6px;background:#fffbeb">
+<b>Run 3 (23 Dec 2026), the decision in one box.</b> Run 3 = v4 fine-tuned 12 epochs on 4,708 independent real field photos (every class capped at 150 a round, healthy ×1.5, no test or PlantDoc photos), then blended with v4's weights (WiSE-FT). 41 blends were picked on validation photos only; the test sets below were scored once afterwards.
+<ul>
+<li><b>run 3 strict</b> (80% v4 + 20% mean of epochs 11–12): on validation no class lower than v4. On the separate tests: real photos 40.6% → 45.7% balanced (plant given), top-3 71.4% → 77.5%; healthy called diseased (plant given) falls in all 5 crops (tomato 84% → 73%); phone-style 74.72% = 74.72%; clean test 98.21% → 98.05% (9 of 5,634 photos, 6 classes −1 to −3 photos).</li>
+<li><b>run 3 SWA 40%</b> (60% v4 + 40% mean of epochs 5,7,9,11,12): real 50.0% balanced, top-3 81.8%, tomato healthy-called-diseased 58%; clean test 98.03%, phone-style 74.37%.</li>
+<li>Under the rule "test data must not drop", neither beats v4 on the clean test, so <b>v4 stays the app model</b> unless a 0.16-point clean drop is accepted for the real-photo gain. Both bundles are ready: models/backend_bundle_rw3_strict and models/backend_bundle_rw3.</li>
+</ul></div>
+
+<p class='note'>Photos the model never trained on, from the same datasets it trained on (Datasets_v3 test split), plus the same test photos re-shot by software the way a phone camera would (busy backgrounds, light, blur, JPEG). <b>Model alone</b> = the 26-class model's own answer. <b>App</b> = what the app does with the photo (leaf gate, open-set check, confidence rule): answer it, ask for a retake, send it to Pl@ntNet, or say "not a leaf". Real-world photos are on the other page: <a href='real_world.html'>real_world.html</a>.</p>
+<table><tr><th>photo set</th><th>photos</th><th>classes</th><th>model alone: top-1</th><th>top-3</th><th>macro F1</th><th>app: answered</th><th>right of answered</th><th>answered wrong (of all)</th><th>retake</th><th>Pl@ntNet</th><th>"not a leaf"</th></tr>
+<tr><td>Normal test set (all)</td><td>5634</td><td>26</td><td><b>98.2%</b></td><td>99.8%</td><td>0.982</td><td>77.8%</td><td>99.8%</td><td>0.2%</td><td>20.0%</td><td>2.1%</td><td>0.1%</td></tr>
+<tr><td>Normal test set without the 345 near-copies of training photos</td><td>5289</td><td>26</td><td><b>98.2%</b></td><td>99.8%</td><td>0.982</td><td>77.8%</td><td>99.8%</td><td>0.2%</td><td>19.9%</td><td>2.2%</td><td>0.1%</td></tr>
+<tr><td>Phone-style test</td><td>2029</td><td>26</td><td><b>74.7%</b></td><td>90.1%</td><td>0.747</td><td>24.2%</td><td>98.0%</td><td>0.5%</td><td>26.4%</td><td>10.9%</td><td>38.4%</td></tr>
+</table>
+<p class='note'>Near-copies: a leakage check found test photos that are the same picture as a training photo (resized or recoloured; pHash within 4 bits, checked by eye). They come mostly from the chilli source datasets, which contain duplicates. The second row leaves them out and is the fairer number.</p>
+<h2>Model comparison, scored the way the app answers</h2><p class='note'>Plant given = the user picks the plant (the app asks), so only that plant's classes compete; the app averages 3 views of the photo (as-is, mirrored, centre crop). + head = the app's field layer for tomato and bell pepper. Balanced = mean of the per-class accuracies.</p>
+<table><tr><th>normal test set</th><th>v4 (app model)<br>top-1</th><th>v4 (app model)<br>balanced</th><th>v4 (app model)<br>top-3</th><th>run 3 strict (80% v4 + 20%)<br>top-1</th><th>run 3 strict (80% v4 + 20%)<br>balanced</th><th>run 3 strict (80% v4 + 20%)<br>top-3</th><th>run 3 SWA 40% (60% v4 + 40%)<br>top-1</th><th>run 3 SWA 40% (60% v4 + 40%)<br>balanced</th><th>run 3 SWA 40% (60% v4 + 40%)<br>top-3</th></tr>
+<tr><td>model alone (26 classes)</td><td><b>98.2%</b></td><td>98.2%</td><td>99.8%</td><td><b>98.0%</b></td><td>98.1%</td><td>99.8%</td><td><b>98.0%</b></td><td>98.1%</td><td>99.8%</td></tr>
+<tr><td>plant given (3 views)</td><td><b>98.3%</b></td><td>98.5%</td><td>99.9%</td><td><b>98.3%</b></td><td>98.4%</td><td>99.9%</td><td><b>98.4%</b></td><td>98.4%</td><td>99.8%</td></tr>
+<tr><td>plant given + field head (tomato, pepper): the app</td><td><b>97.7%</b></td><td>97.9%</td><td>99.8%</td><td><b>98.3%</b></td><td>98.4%</td><td>99.9%</td><td><b>98.4%</b></td><td>98.4%</td><td>99.8%</td></tr>
+<tr><td>photos</td><td colspan=3>5634</td><td colspan=3>5634</td><td colspan=3>5634</td></tr></table>
+<table><tr><th>phone-style test</th><th>v4 (app model)<br>top-1</th><th>v4 (app model)<br>balanced</th><th>v4 (app model)<br>top-3</th><th>run 3 strict (80% v4 + 20%)<br>top-1</th><th>run 3 strict (80% v4 + 20%)<br>balanced</th><th>run 3 strict (80% v4 + 20%)<br>top-3</th><th>run 3 SWA 40% (60% v4 + 40%)<br>top-1</th><th>run 3 SWA 40% (60% v4 + 40%)<br>balanced</th><th>run 3 SWA 40% (60% v4 + 40%)<br>top-3</th></tr>
+<tr><td>model alone (26 classes)</td><td><b>74.7%</b></td><td>75.1%</td><td>90.1%</td><td><b>74.7%</b></td><td>75.1%</td><td>90.3%</td><td><b>74.4%</b></td><td>74.7%</td><td>90.1%</td></tr>
+<tr><td>plant given (3 views)</td><td><b>81.9%</b></td><td>82.1%</td><td>95.4%</td><td><b>81.9%</b></td><td>82.2%</td><td>95.6%</td><td><b>81.6%</b></td><td>81.9%</td><td>95.4%</td></tr>
+<tr><td>plant given + field head (tomato, pepper): the app</td><td><b>78.4%</b></td><td>78.7%</td><td>94.6%</td><td><b>81.9%</b></td><td>82.2%</td><td>95.6%</td><td><b>81.6%</b></td><td>81.9%</td><td>95.4%</td></tr>
+<tr><td>photos</td><td colspan=3>2029</td><td colspan=3>2029</td><td colspan=3>2029</td></tr></table>
+<h2>All 26 classes</h2>
+<table><tr><th>class</th><th>crop</th><th>normal<br>n</th><th>normal<br>model acc</th><th>normal<br>F1</th><th>normal<br>app right</th><th>normal<br>app wrong</th><th>phone-style<br>n</th><th>phone-style<br>model acc</th><th>phone-style<br>F1</th><th>phone-style<br>app right</th><th>phone-style<br>app wrong</th></tr>
+<tr><td>Bacterial Leaf Blight</td><td>Rice</td><td>193</td><td class='ok'>97.9%</td><td>0.98</td><td>71.5%</td><td>1.0%</td><td>80</td><td class=''>58.8%</td><td>0.64</td><td>1.2%</td><td>5.0%</td></tr>
+<tr><td>Brown Spot</td><td>Rice</td><td>201</td><td class='ok'>96.0%</td><td>0.97</td><td>30.3%</td><td>0.5%</td><td>80</td><td class=''>67.5%</td><td>0.67</td><td>8.8%</td><td>0.0%</td></tr>
+<tr><td>Chilli Anthracnos</td><td>Chilli</td><td>97</td><td class='ok'>99.0%</td><td>0.98</td><td>77.3%</td><td>0.0%</td><td>80</td><td class='ok'>80.0%</td><td>0.74</td><td>36.2%</td><td>1.2%</td></tr>
+<tr><td>Chilli Leaf Curl Virus</td><td>Chilli</td><td>319</td><td class='ok'>98.1%</td><td>0.98</td><td>82.4%</td><td>0.0%</td><td>80</td><td class=''>76.2%</td><td>0.74</td><td>15.0%</td><td>0.0%</td></tr>
+<tr><td>Chilli Leaf Spot</td><td>Chilli</td><td>335</td><td class='ok'>98.2%</td><td>0.99</td><td>89.0%</td><td>0.0%</td><td>80</td><td class=''>63.7%</td><td>0.70</td><td>6.2%</td><td>0.0%</td></tr>
+<tr><td>Chilli Veinal Mottle Virus</td><td>Chilli</td><td>257</td><td class='ok'>100.0%</td><td>1.00</td><td>89.5%</td><td>0.0%</td><td>80</td><td class='ok'>95.0%</td><td>0.96</td><td>75.0%</td><td>0.0%</td></tr>
+<tr><td>Chilli healthy</td><td>Chilli</td><td>288</td><td class='ok'>97.9%</td><td>0.99</td><td>83.3%</td><td>0.7%</td><td>80</td><td class='ok'>91.2%</td><td>0.84</td><td>50.0%</td><td>0.0%</td></tr>
+<tr><td>Healthy Rice Leaf</td><td>Rice</td><td>208</td><td class='ok'>99.5%</td><td>0.99</td><td>72.1%</td><td>0.0%</td><td>80</td><td class='ok'>83.8%</td><td>0.81</td><td>35.0%</td><td>0.0%</td></tr>
+<tr><td>Leaf Blast</td><td>Rice</td><td>194</td><td class='ok'>98.5%</td><td>0.97</td><td>42.3%</td><td>0.0%</td><td>80</td><td class=''>62.5%</td><td>0.65</td><td>20.0%</td><td>0.0%</td></tr>
+<tr><td>Leaf scald</td><td>Rice</td><td>194</td><td class='ok'>99.5%</td><td>0.99</td><td>41.8%</td><td>0.0%</td><td>80</td><td class='ok'>81.2%</td><td>0.78</td><td>20.0%</td><td>0.0%</td></tr>
+<tr><td>Pepper Bacterial spot</td><td>Pepper</td><td>150</td><td class='ok'>99.3%</td><td>0.99</td><td>82.7%</td><td>0.0%</td><td>80</td><td class=''>78.8%</td><td>0.82</td><td>23.8%</td><td>1.2%</td></tr>
+<tr><td>Pepper healthy</td><td>Pepper</td><td>222</td><td class='ok'>100.0%</td><td>0.99</td><td>93.2%</td><td>0.0%</td><td>80</td><td class=''>71.2%</td><td>0.80</td><td>22.5%</td><td>1.2%</td></tr>
+<tr><td>Potato Early blight</td><td>Potato</td><td>150</td><td class='ok'>100.0%</td><td>1.00</td><td>89.3%</td><td>0.0%</td><td>80</td><td class='ok'>83.8%</td><td>0.90</td><td>35.0%</td><td>0.0%</td></tr>
+<tr><td>Potato Late blight</td><td>Potato</td><td>150</td><td class='ok'>98.7%</td><td>0.98</td><td>73.3%</td><td>0.0%</td><td>80</td><td class='ok'>83.8%</td><td>0.85</td><td>13.8%</td><td>0.0%</td></tr>
+<tr><td>Potato healthy</td><td>Potato</td><td>53</td><td class='ok'>100.0%</td><td>0.99</td><td>77.4%</td><td>0.0%</td><td>53</td><td class='ok'>88.7%</td><td>0.78</td><td>32.1%</td><td>0.0%</td></tr>
+<tr><td>Sheath Blight</td><td>Rice</td><td>223</td><td class='ok'>99.6%</td><td>1.00</td><td>91.0%</td><td>0.0%</td><td>80</td><td class='ok'>96.2%</td><td>0.94</td><td>62.5%</td><td>0.0%</td></tr>
+<tr><td>Tomato Bacterial spot</td><td>Tomato</td><td>319</td><td class='ok'>98.4%</td><td>0.98</td><td>79.9%</td><td>0.6%</td><td>80</td><td class='low'>47.5%</td><td>0.55</td><td>5.0%</td><td>0.0%</td></tr>
+<tr><td>Tomato Early blight</td><td>Tomato</td><td>150</td><td class='ok'>91.3%</td><td>0.95</td><td>62.0%</td><td>0.0%</td><td>80</td><td class=''>65.0%</td><td>0.63</td><td>20.0%</td><td>1.2%</td></tr>
+<tr><td>Tomato Late blight</td><td>Tomato</td><td>285</td><td class='ok'>97.5%</td><td>0.98</td><td>75.8%</td><td>0.0%</td><td>80</td><td class=''>63.7%</td><td>0.61</td><td>15.0%</td><td>1.2%</td></tr>
+<tr><td>Tomato Leaf Mold</td><td>Tomato</td><td>143</td><td class='ok'>98.6%</td><td>0.99</td><td>86.7%</td><td>0.0%</td><td>80</td><td class=''>72.5%</td><td>0.76</td><td>21.2%</td><td>0.0%</td></tr>
+<tr><td>Tomato Septoria leaf spot</td><td>Tomato</td><td>266</td><td class='ok'>95.9%</td><td>0.97</td><td>78.2%</td><td>0.8%</td><td>80</td><td class=''>68.8%</td><td>0.66</td><td>15.0%</td><td>0.0%</td></tr>
+<tr><td>Tomato Spider mites</td><td>Tomato</td><td>251</td><td class='ok'>94.8%</td><td>0.97</td><td>72.1%</td><td>0.0%</td><td>80</td><td class=''>66.2%</td><td>0.68</td><td>18.8%</td><td>0.0%</td></tr>
+<tr><td>Tomato Target Spot</td><td>Tomato</td><td>211</td><td class='ok'>98.1%</td><td>0.94</td><td>77.7%</td><td>0.0%</td><td>80</td><td class=''>71.2%</td><td>0.72</td><td>25.0%</td><td>1.2%</td></tr>
+<tr><td>Tomato YellowLeaf  Curl Virus</td><td>Tomato</td><td>481</td><td class='ok'>99.0%</td><td>0.99</td><td>86.7%</td><td>0.0%</td><td>80</td><td class=''>75.0%</td><td>0.83</td><td>15.0%</td><td>0.0%</td></tr>
+<tr><td>Tomato mosaic virus</td><td>Tomato</td><td>56</td><td class='ok'>98.2%</td><td>0.97</td><td>92.9%</td><td>0.0%</td><td>56</td><td class='ok'>91.1%</td><td>0.64</td><td>21.4%</td><td>0.0%</td></tr>
+<tr><td>Tomato healthy</td><td>Tomato</td><td>238</td><td class='ok'>100.0%</td><td>0.98</td><td>95.4%</td><td>0.0%</td><td>80</td><td class=''>68.8%</td><td>0.70</td><td>5.0%</td><td>0.0%</td></tr>
+</table>
+<h3>Per class, app-style (normal test)</h3>
+<table><tr><th>class</th><th>photos</th><th>v4 (app model)<br>alone</th><th>v4 (app model)<br>alone top-3</th><th>v4 (app model)<br>plant given</th><th>v4 (app model)<br>app (+head)</th><th>run 3 strict (80% v4 + 20%)<br>alone</th><th>run 3 strict (80% v4 + 20%)<br>alone top-3</th><th>run 3 strict (80% v4 + 20%)<br>plant given</th><th>run 3 strict (80% v4 + 20%)<br>app (+head)</th><th>run 3 SWA 40% (60% v4 + 40%)<br>alone</th><th>run 3 SWA 40% (60% v4 + 40%)<br>alone top-3</th><th>run 3 SWA 40% (60% v4 + 40%)<br>plant given</th><th>run 3 SWA 40% (60% v4 + 40%)<br>app (+head)</th></tr>
+<tr><td>Bacterial Leaf Blight</td><td class=''>193</td><td>97.9%</td><td>98.4%</td><td>97.9%</td><td class='ok'><b>97.9%</b></td><td>97.9%</td><td>98.4%</td><td>97.9%</td><td class='ok'><b>97.9%</b></td><td>97.9%</td><td>98.4%</td><td>97.9%</td><td class='ok'><b>97.9%</b></td></tr>
+<tr><td>Brown Spot</td><td class=''>201</td><td>96.0%</td><td>100.0%</td><td>97.5%</td><td class='ok'><b>97.5%</b></td><td>96.5%</td><td>100.0%</td><td>97.0%</td><td class='ok'><b>97.0%</b></td><td>96.0%</td><td>100.0%</td><td>96.5%</td><td class='ok'><b>96.5%</b></td></tr>
+<tr><td>Chilli Anthracnos</td><td class=''>97</td><td>99.0%</td><td>100.0%</td><td>97.9%</td><td class='ok'><b>97.9%</b></td><td>99.0%</td><td>100.0%</td><td>97.9%</td><td class='ok'><b>97.9%</b></td><td>99.0%</td><td>100.0%</td><td>97.9%</td><td class='ok'><b>97.9%</b></td></tr>
+<tr><td>Chilli Leaf Curl Virus</td><td class=''>319</td><td>98.1%</td><td>99.4%</td><td>98.4%</td><td class='ok'><b>98.4%</b></td><td>98.1%</td><td>99.7%</td><td>98.7%</td><td class='ok'><b>98.7%</b></td><td>98.4%</td><td>100.0%</td><td>99.4%</td><td class='ok'><b>99.4%</b></td></tr>
+<tr><td>Chilli Leaf Spot</td><td class=''>335</td><td>98.2%</td><td>99.7%</td><td>98.5%</td><td class='ok'><b>98.5%</b></td><td>97.6%</td><td>99.7%</td><td>98.5%</td><td class='ok'><b>98.5%</b></td><td>97.6%</td><td>99.7%</td><td>98.8%</td><td class='ok'><b>98.8%</b></td></tr>
+<tr><td>Chilli Veinal Mottle Virus</td><td class=''>257</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td></tr>
+<tr><td>Chilli healthy</td><td class=''>288</td><td>97.9%</td><td>99.7%</td><td>96.5%</td><td class='ok'><b>96.5%</b></td><td>97.2%</td><td>99.7%</td><td>96.2%</td><td class='ok'><b>96.2%</b></td><td>96.9%</td><td>99.7%</td><td>96.2%</td><td class='ok'><b>96.2%</b></td></tr>
+<tr><td>Healthy Rice Leaf</td><td class=''>208</td><td>99.5%</td><td>100.0%</td><td>99.5%</td><td class='ok'><b>99.5%</b></td><td>99.5%</td><td>100.0%</td><td>99.5%</td><td class='ok'><b>99.5%</b></td><td>99.5%</td><td>100.0%</td><td>99.5%</td><td class='ok'><b>99.5%</b></td></tr>
+<tr><td>Leaf Blast</td><td class=''>194</td><td>98.5%</td><td>100.0%</td><td>96.9%</td><td class='ok'><b>96.9%</b></td><td>98.5%</td><td>100.0%</td><td>96.9%</td><td class='ok'><b>96.9%</b></td><td>98.5%</td><td>100.0%</td><td>97.4%</td><td class='ok'><b>97.4%</b></td></tr>
+<tr><td>Leaf scald</td><td class=''>194</td><td>99.5%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>99.5%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>99.5%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td></tr>
+<tr><td>Pepper Bacterial spot</td><td class=''>150</td><td>99.3%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>99.3%</b></td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td></tr>
+<tr><td>Pepper healthy</td><td class=''>222</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>99.5%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>99.5%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td></tr>
+<tr><td>Potato Early blight</td><td class=''>150</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td></tr>
+<tr><td>Potato Late blight</td><td class=''>150</td><td>98.7%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>98.7%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>98.7%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td></tr>
+<tr><td>Potato healthy</td><td class=''>53</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td></tr>
+<tr><td>Sheath Blight</td><td class=''>223</td><td>99.6%</td><td>99.6%</td><td>99.6%</td><td class='ok'><b>99.6%</b></td><td>99.6%</td><td>99.6%</td><td>99.6%</td><td class='ok'><b>99.6%</b></td><td>99.6%</td><td>99.6%</td><td>99.6%</td><td class='ok'><b>99.6%</b></td></tr>
+<tr><td>Tomato Bacterial spot</td><td class=''>319</td><td>98.4%</td><td>100.0%</td><td>98.7%</td><td class='ok'><b>96.9%</b></td><td>98.4%</td><td>100.0%</td><td>98.7%</td><td class='ok'><b>98.7%</b></td><td>98.4%</td><td>100.0%</td><td>98.7%</td><td class='ok'><b>98.7%</b></td></tr>
+<tr><td>Tomato Early blight</td><td class=''>150</td><td>91.3%</td><td>98.7%</td><td>94.7%</td><td class='ok'><b>92.0%</b></td><td>91.3%</td><td>98.7%</td><td>94.7%</td><td class='ok'><b>94.7%</b></td><td>91.3%</td><td>98.7%</td><td>94.0%</td><td class='ok'><b>94.0%</b></td></tr>
+<tr><td>Tomato Late blight</td><td class=''>285</td><td>97.5%</td><td>100.0%</td><td>98.2%</td><td class='ok'><b>95.8%</b></td><td>97.2%</td><td>100.0%</td><td>97.9%</td><td class='ok'><b>97.9%</b></td><td>97.2%</td><td>100.0%</td><td>97.9%</td><td class='ok'><b>97.9%</b></td></tr>
+<tr><td>Tomato Leaf Mold</td><td class=''>143</td><td>98.6%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>97.2%</b></td><td>98.6%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>98.6%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td></tr>
+<tr><td>Tomato Septoria leaf spot</td><td class=''>266</td><td>95.9%</td><td>100.0%</td><td>96.6%</td><td class='ok'><b>92.1%</b></td><td>95.5%</td><td>100.0%</td><td>96.6%</td><td class='ok'><b>96.6%</b></td><td>95.1%</td><td>100.0%</td><td>97.0%</td><td class='ok'><b>97.0%</b></td></tr>
+<tr><td>Tomato Spider mites</td><td class=''>251</td><td>94.8%</td><td>100.0%</td><td>92.4%</td><td class='ok'><b>95.2%</b></td><td>93.6%</td><td>100.0%</td><td>93.2%</td><td class='ok'><b>93.2%</b></td><td>94.0%</td><td>100.0%</td><td>93.6%</td><td class='ok'><b>93.6%</b></td></tr>
+<tr><td>Tomato Target Spot</td><td class=''>211</td><td>98.1%</td><td>100.0%</td><td>98.6%</td><td class='ok'><b>98.1%</b></td><td>98.1%</td><td>100.0%</td><td>98.6%</td><td class='ok'><b>98.6%</b></td><td>97.6%</td><td>100.0%</td><td>98.1%</td><td class='ok'><b>98.1%</b></td></tr>
+<tr><td>Tomato YellowLeaf  Curl Virus</td><td class=''>481</td><td>99.0%</td><td>99.8%</td><td>98.3%</td><td class='ok'><b>96.7%</b></td><td>98.8%</td><td>99.8%</td><td>98.5%</td><td class='ok'><b>98.5%</b></td><td>99.0%</td><td>99.8%</td><td>98.5%</td><td class='ok'><b>98.5%</b></td></tr>
+<tr><td>Tomato mosaic virus</td><td class=''>56</td><td>98.2%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>98.2%</td><td>100.0%</td><td>98.2%</td><td class='ok'><b>98.2%</b></td><td>98.2%</td><td>100.0%</td><td>98.2%</td><td class='ok'><b>98.2%</b></td></tr>
+<tr><td>Tomato healthy</td><td class=''>238</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>99.6%</b></td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td class='ok'><b>100.0%</b></td></tr>
+</table>
+<h3>Per class, app-style (phone-style test)</h3>
+<table><tr><th>class</th><th>photos</th><th>v4 (app model)<br>alone</th><th>v4 (app model)<br>alone top-3</th><th>v4 (app model)<br>plant given</th><th>v4 (app model)<br>app (+head)</th><th>run 3 strict (80% v4 + 20%)<br>alone</th><th>run 3 strict (80% v4 + 20%)<br>alone top-3</th><th>run 3 strict (80% v4 + 20%)<br>plant given</th><th>run 3 strict (80% v4 + 20%)<br>app (+head)</th><th>run 3 SWA 40% (60% v4 + 40%)<br>alone</th><th>run 3 SWA 40% (60% v4 + 40%)<br>alone top-3</th><th>run 3 SWA 40% (60% v4 + 40%)<br>plant given</th><th>run 3 SWA 40% (60% v4 + 40%)<br>app (+head)</th></tr>
+<tr><td>Bacterial Leaf Blight</td><td class=''>80</td><td>58.8%</td><td>90.0%</td><td>63.7%</td><td class=''><b>63.7%</b></td><td>57.5%</td><td>91.2%</td><td>65.0%</td><td class=''><b>65.0%</b></td><td>58.8%</td><td>90.0%</td><td>65.0%</td><td class=''><b>65.0%</b></td></tr>
+<tr><td>Brown Spot</td><td class=''>80</td><td>67.5%</td><td>86.2%</td><td>72.5%</td><td class='ok'><b>72.5%</b></td><td>68.8%</td><td>85.0%</td><td>72.5%</td><td class='ok'><b>72.5%</b></td><td>67.5%</td><td>85.0%</td><td>71.2%</td><td class='ok'><b>71.2%</b></td></tr>
+<tr><td>Chilli Anthracnos</td><td class=''>80</td><td>80.0%</td><td>95.0%</td><td>83.8%</td><td class='ok'><b>83.8%</b></td><td>80.0%</td><td>92.5%</td><td>85.0%</td><td class='ok'><b>85.0%</b></td><td>82.5%</td><td>93.8%</td><td>85.0%</td><td class='ok'><b>85.0%</b></td></tr>
+<tr><td>Chilli Leaf Curl Virus</td><td class=''>80</td><td>76.2%</td><td>90.0%</td><td>91.2%</td><td class='ok'><b>91.2%</b></td><td>78.8%</td><td>91.2%</td><td>92.5%</td><td class='ok'><b>92.5%</b></td><td>80.0%</td><td>91.2%</td><td>92.5%</td><td class='ok'><b>92.5%</b></td></tr>
+<tr><td>Chilli Leaf Spot</td><td class=''>80</td><td>63.7%</td><td>77.5%</td><td>70.0%</td><td class='ok'><b>70.0%</b></td><td>60.0%</td><td>76.2%</td><td>70.0%</td><td class='ok'><b>70.0%</b></td><td>57.5%</td><td>75.0%</td><td>67.5%</td><td class=''><b>67.5%</b></td></tr>
+<tr><td>Chilli Veinal Mottle Virus</td><td class=''>80</td><td>95.0%</td><td>95.0%</td><td>95.0%</td><td class='ok'><b>95.0%</b></td><td>95.0%</td><td>95.0%</td><td>95.0%</td><td class='ok'><b>95.0%</b></td><td>95.0%</td><td>95.0%</td><td>95.0%</td><td class='ok'><b>95.0%</b></td></tr>
+<tr><td>Chilli healthy</td><td class=''>80</td><td>91.2%</td><td>97.5%</td><td>90.0%</td><td class='ok'><b>90.0%</b></td><td>90.0%</td><td>97.5%</td><td>91.2%</td><td class='ok'><b>91.2%</b></td><td>88.8%</td><td>97.5%</td><td>91.2%</td><td class='ok'><b>91.2%</b></td></tr>
+<tr><td>Healthy Rice Leaf</td><td class=''>80</td><td>83.8%</td><td>96.2%</td><td>86.2%</td><td class='ok'><b>86.2%</b></td><td>81.2%</td><td>95.0%</td><td>86.2%</td><td class='ok'><b>86.2%</b></td><td>81.2%</td><td>95.0%</td><td>87.5%</td><td class='ok'><b>87.5%</b></td></tr>
+<tr><td>Leaf Blast</td><td class=''>80</td><td>62.5%</td><td>92.5%</td><td>63.7%</td><td class=''><b>63.7%</b></td><td>62.5%</td><td>92.5%</td><td>63.7%</td><td class=''><b>63.7%</b></td><td>65.0%</td><td>91.2%</td><td>65.0%</td><td class=''><b>65.0%</b></td></tr>
+<tr><td>Leaf scald</td><td class=''>80</td><td>81.2%</td><td>95.0%</td><td>82.5%</td><td class='ok'><b>82.5%</b></td><td>82.5%</td><td>95.0%</td><td>82.5%</td><td class='ok'><b>82.5%</b></td><td>80.0%</td><td>95.0%</td><td>81.2%</td><td class='ok'><b>81.2%</b></td></tr>
+<tr><td>Pepper Bacterial spot</td><td class=''>80</td><td>78.8%</td><td>88.8%</td><td>97.5%</td><td class='ok'><b>91.2%</b></td><td>78.8%</td><td>88.8%</td><td>97.5%</td><td class='ok'><b>97.5%</b></td><td>78.8%</td><td>87.5%</td><td>96.2%</td><td class='ok'><b>96.2%</b></td></tr>
+<tr><td>Pepper healthy</td><td class=''>80</td><td>71.2%</td><td>80.0%</td><td>93.8%</td><td class='ok'><b>90.0%</b></td><td>72.5%</td><td>82.5%</td><td>95.0%</td><td class='ok'><b>95.0%</b></td><td>72.5%</td><td>83.8%</td><td>95.0%</td><td class='ok'><b>95.0%</b></td></tr>
+<tr><td>Potato Early blight</td><td class=''>80</td><td>83.8%</td><td>96.2%</td><td>93.8%</td><td class='ok'><b>93.8%</b></td><td>86.2%</td><td>96.2%</td><td>93.8%</td><td class='ok'><b>93.8%</b></td><td>87.5%</td><td>96.2%</td><td>93.8%</td><td class='ok'><b>93.8%</b></td></tr>
+<tr><td>Potato Late blight</td><td class=''>80</td><td>83.8%</td><td>92.5%</td><td>95.0%</td><td class='ok'><b>95.0%</b></td><td>85.0%</td><td>95.0%</td><td>93.8%</td><td class='ok'><b>93.8%</b></td><td>85.0%</td><td>95.0%</td><td>95.0%</td><td class='ok'><b>95.0%</b></td></tr>
+<tr><td>Potato healthy</td><td class=''>53</td><td>88.7%</td><td>90.6%</td><td>90.6%</td><td class='ok'><b>90.6%</b></td><td>88.7%</td><td>90.6%</td><td>92.5%</td><td class='ok'><b>92.5%</b></td><td>88.7%</td><td>92.5%</td><td>94.3%</td><td class='ok'><b>94.3%</b></td></tr>
+<tr><td>Sheath Blight</td><td class=''>80</td><td>96.2%</td><td>100.0%</td><td>96.2%</td><td class='ok'><b>96.2%</b></td><td>96.2%</td><td>100.0%</td><td>96.2%</td><td class='ok'><b>96.2%</b></td><td>96.2%</td><td>100.0%</td><td>96.2%</td><td class='ok'><b>96.2%</b></td></tr>
+<tr><td>Tomato Bacterial spot</td><td class=''>80</td><td>47.5%</td><td>76.2%</td><td>57.5%</td><td class=''><b>46.2%</b></td><td>47.5%</td><td>80.0%</td><td>57.5%</td><td class=''><b>57.5%</b></td><td>43.8%</td><td>77.5%</td><td>53.8%</td><td class=''><b>53.8%</b></td></tr>
+<tr><td>Tomato Early blight</td><td class=''>80</td><td>65.0%</td><td>88.8%</td><td>75.0%</td><td class=''><b>65.0%</b></td><td>67.5%</td><td>87.5%</td><td>72.5%</td><td class='ok'><b>72.5%</b></td><td>70.0%</td><td>88.8%</td><td>76.2%</td><td class='ok'><b>76.2%</b></td></tr>
+<tr><td>Tomato Late blight</td><td class=''>80</td><td>63.7%</td><td>78.8%</td><td>75.0%</td><td class='ok'><b>71.2%</b></td><td>63.7%</td><td>80.0%</td><td>75.0%</td><td class='ok'><b>75.0%</b></td><td>61.3%</td><td>80.0%</td><td>73.8%</td><td class='ok'><b>73.8%</b></td></tr>
+<tr><td>Tomato Leaf Mold</td><td class=''>80</td><td>72.5%</td><td>87.5%</td><td>80.0%</td><td class='ok'><b>70.0%</b></td><td>71.2%</td><td>88.8%</td><td>78.8%</td><td class='ok'><b>78.8%</b></td><td>71.2%</td><td>88.8%</td><td>77.5%</td><td class='ok'><b>77.5%</b></td></tr>
+<tr><td>Tomato Septoria leaf spot</td><td class=''>80</td><td>68.8%</td><td>91.2%</td><td>75.0%</td><td class=''><b>66.2%</b></td><td>70.0%</td><td>91.2%</td><td>75.0%</td><td class='ok'><b>75.0%</b></td><td>70.0%</td><td>92.5%</td><td>77.5%</td><td class='ok'><b>77.5%</b></td></tr>
+<tr><td>Tomato Spider mites</td><td class=''>80</td><td>66.2%</td><td>92.5%</td><td>72.5%</td><td class='ok'><b>73.8%</b></td><td>63.7%</td><td>91.2%</td><td>72.5%</td><td class='ok'><b>72.5%</b></td><td>61.3%</td><td>90.0%</td><td>70.0%</td><td class='ok'><b>70.0%</b></td></tr>
+<tr><td>Tomato Target Spot</td><td class=''>80</td><td>71.2%</td><td>93.8%</td><td>77.5%</td><td class=''><b>67.5%</b></td><td>65.0%</td><td>92.5%</td><td>75.0%</td><td class='ok'><b>75.0%</b></td><td>63.7%</td><td>90.0%</td><td>72.5%</td><td class='ok'><b>72.5%</b></td></tr>
+<tr><td>Tomato YellowLeaf  Curl Virus</td><td class=''>80</td><td>75.0%</td><td>88.8%</td><td>82.5%</td><td class='ok'><b>75.0%</b></td><td>78.8%</td><td>88.8%</td><td>83.8%</td><td class='ok'><b>83.8%</b></td><td>75.0%</td><td>88.8%</td><td>83.8%</td><td class='ok'><b>83.8%</b></td></tr>
+<tr><td>Tomato mosaic virus</td><td class=''>56</td><td>91.1%</td><td>92.9%</td><td>92.9%</td><td class='ok'><b>89.3%</b></td><td>89.3%</td><td>94.6%</td><td>94.6%</td><td class='ok'><b>94.6%</b></td><td>89.3%</td><td>96.4%</td><td>92.9%</td><td class='ok'><b>92.9%</b></td></tr>
+<tr><td>Tomato healthy</td><td class=''>80</td><td>68.8%</td><td>91.2%</td><td>81.2%</td><td class=''><b>66.2%</b></td><td>71.2%</td><td>90.0%</td><td>80.0%</td><td class='ok'><b>80.0%</b></td><td>72.5%</td><td>90.0%</td><td>78.8%</td><td class='ok'><b>78.8%</b></td></tr>
+</table>
+<h2>Confusion matrices</h2><p class='note'>Rows: true class. Numbers: % of that class's photos given each answer.</p>
+<img src='cm_clean_test.png'><img src='cm_phone_style.png'>
+<h2>Sample of right and wrong answers: normal test set</h2>
+<h4>Right (random 24 of 5533)</h4><div class='gal'>
+<figure><img src='thumbs/clean_Right_0.jpg'><figcaption><b>true</b> Potato healthy<br><b>model</b> Potato healthy 80%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Right_1.jpg'><figcaption><b>true</b> Healthy Rice Leaf<br><b>model</b> Healthy Rice Leaf 85%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_2.jpg'><figcaption><b>true</b> Bacterial Leaf Blight<br><b>model</b> Bacterial Leaf Blight 91%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_3.jpg'><figcaption><b>true</b> Chilli healthy<br><b>model</b> Chilli healthy 93%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_4.jpg'><figcaption><b>true</b> Tomato Septoria leaf spot<br><b>model</b> Tomato Septoria leaf spot 96%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_5.jpg'><figcaption><b>true</b> Leaf Blast<br><b>model</b> Leaf Blast 85%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_6.jpg'><figcaption><b>true</b> Tomato YellowLeaf  Curl Virus<br><b>model</b> Tomato YellowLeaf  Curl Virus 95%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_7.jpg'><figcaption><b>true</b> Leaf scald<br><b>model</b> Leaf scald 84%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_8.jpg'><figcaption><b>true</b> Healthy Rice Leaf<br><b>model</b> Healthy Rice Leaf 95%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_9.jpg'><figcaption><b>true</b> Chilli Leaf Spot<br><b>model</b> Chilli Leaf Spot 82%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_10.jpg'><figcaption><b>true</b> Leaf Blast<br><b>model</b> Leaf Blast 92%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_11.jpg'><figcaption><b>true</b> Chilli Leaf Curl Virus<br><b>model</b> Chilli Leaf Curl Virus 67%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Right_12.jpg'><figcaption><b>true</b> Tomato YellowLeaf  Curl Virus<br><b>model</b> Tomato YellowLeaf  Curl Virus 90%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_13.jpg'><figcaption><b>true</b> Tomato Bacterial spot<br><b>model</b> Tomato Bacterial spot 90%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_14.jpg'><figcaption><b>true</b> Bacterial Leaf Blight<br><b>model</b> Bacterial Leaf Blight 89%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_15.jpg'><figcaption><b>true</b> Potato Late blight<br><b>model</b> Potato Late blight 90%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_16.jpg'><figcaption><b>true</b> Pepper healthy<br><b>model</b> Pepper healthy 94%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_17.jpg'><figcaption><b>true</b> Tomato YellowLeaf  Curl Virus<br><b>model</b> Tomato YellowLeaf  Curl Virus 94%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_18.jpg'><figcaption><b>true</b> Bacterial Leaf Blight<br><b>model</b> Bacterial Leaf Blight 95%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_19.jpg'><figcaption><b>true</b> Bacterial Leaf Blight<br><b>model</b> Bacterial Leaf Blight 71%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Right_20.jpg'><figcaption><b>true</b> Tomato YellowLeaf  Curl Virus<br><b>model</b> Tomato YellowLeaf  Curl Virus 95%<br><b>app</b> Pl@ntNet (gate)</figcaption></figure>
+<figure><img src='thumbs/clean_Right_21.jpg'><figcaption><b>true</b> Tomato Spider mites<br><b>model</b> Tomato Spider mites 94%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_22.jpg'><figcaption><b>true</b> Leaf scald<br><b>model</b> Leaf scald 92%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/clean_Right_23.jpg'><figcaption><b>true</b> Chilli healthy<br><b>model</b> Chilli healthy 76%<br><b>app</b> answered, right</figcaption></figure>
+</div>
+<h4>Wrong (random 24 of 101)</h4><div class='gal'>
+<figure><img src='thumbs/clean_Wrong_0.jpg'><figcaption><b>true</b> Tomato Early blight<br><b>model</b> Tomato Bacterial spot 40%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_1.jpg'><figcaption><b>true</b> Tomato YellowLeaf  Curl Virus<br><b>model</b> Tomato Spider mites 72%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_2.jpg'><figcaption><b>true</b> Pepper Bacterial spot<br><b>model</b> Pepper healthy 39%<br><b>app</b> Pl@ntNet (gate)</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_3.jpg'><figcaption><b>true</b> Tomato Spider mites<br><b>model</b> Tomato Target Spot 31%<br><b>app</b> Pl@ntNet (gate)</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_4.jpg'><figcaption><b>true</b> Tomato Septoria leaf spot<br><b>model</b> Tomato Target Spot 46%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_5.jpg'><figcaption><b>true</b> Brown Spot<br><b>model</b> Healthy Rice Leaf 45%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_6.jpg'><figcaption><b>true</b> Chilli Leaf Curl Virus<br><b>model</b> Chilli healthy 57%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_7.jpg'><figcaption><b>true</b> Bacterial Leaf Blight<br><b>model</b> Leaf Blast 88%<br><b>app</b> answered, wrong</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_8.jpg'><figcaption><b>true</b> Chilli Leaf Spot<br><b>model</b> Chilli Leaf Curl Virus 40%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_9.jpg'><figcaption><b>true</b> Potato Late blight<br><b>model</b> Tomato Late blight 73%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_10.jpg'><figcaption><b>true</b> Tomato Target Spot<br><b>model</b> Tomato healthy 51%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_11.jpg'><figcaption><b>true</b> Chilli Leaf Curl Virus<br><b>model</b> Chilli Leaf Spot 54%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_12.jpg'><figcaption><b>true</b> Tomato Early blight<br><b>model</b> Tomato Bacterial spot 39%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_13.jpg'><figcaption><b>true</b> Chilli Leaf Curl Virus<br><b>model</b> Tomato Late blight 27%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_14.jpg'><figcaption><b>true</b> Tomato Early blight<br><b>model</b> Tomato Target Spot 50%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_15.jpg'><figcaption><b>true</b> Tomato Spider mites<br><b>model</b> Pepper healthy 47%<br><b>app</b> Pl@ntNet (open-set)</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_16.jpg'><figcaption><b>true</b> Tomato Target Spot<br><b>model</b> Tomato healthy 39%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_17.jpg'><figcaption><b>true</b> Leaf Blast<br><b>model</b> Leaf scald 65%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_18.jpg'><figcaption><b>true</b> Tomato Septoria leaf spot<br><b>model</b> Tomato Target Spot 77%<br><b>app</b> answered, wrong</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_19.jpg'><figcaption><b>true</b> Tomato Septoria leaf spot<br><b>model</b> Tomato Bacterial spot 60%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_20.jpg'><figcaption><b>true</b> Tomato Target Spot<br><b>model</b> Pepper healthy 36%<br><b>app</b> Pl@ntNet (open-set)</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_21.jpg'><figcaption><b>true</b> Tomato Septoria leaf spot<br><b>model</b> Tomato Target Spot 50%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_22.jpg'><figcaption><b>true</b> Chilli healthy<br><b>model</b> Chilli Leaf Curl Virus 82%<br><b>app</b> answered, wrong</figcaption></figure>
+<figure><img src='thumbs/clean_Wrong_23.jpg'><figcaption><b>true</b> Tomato Late blight<br><b>model</b> Tomato Bacterial spot 48%<br><b>app</b> retake</figcaption></figure>
+</div>
+<h2>Sample of right and wrong answers: phone-style test</h2>
+<h4>Right (random 24 of 1516)</h4><div class='gal'>
+<figure><img src='thumbs/phone_Right_0.jpg'><figcaption><b>true</b> Healthy Rice Leaf<br><b>model</b> Healthy Rice Leaf 92%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/phone_Right_1.jpg'><figcaption><b>true</b> Tomato Septoria leaf spot<br><b>model</b> Tomato Septoria leaf spot 82%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/phone_Right_2.jpg'><figcaption><b>true</b> Tomato Late blight<br><b>model</b> Tomato Late blight 46%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Right_3.jpg'><figcaption><b>true</b> Chilli Leaf Spot<br><b>model</b> Chilli Leaf Spot 71%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Right_4.jpg'><figcaption><b>true</b> Potato Early blight<br><b>model</b> Potato Early blight 49%<br><b>app</b> Pl@ntNet (open-set)</figcaption></figure>
+<figure><img src='thumbs/phone_Right_5.jpg'><figcaption><b>true</b> Tomato Septoria leaf spot<br><b>model</b> Tomato Septoria leaf spot 29%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Right_6.jpg'><figcaption><b>true</b> Sheath Blight<br><b>model</b> Sheath Blight 90%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/phone_Right_7.jpg'><figcaption><b>true</b> Tomato Spider mites<br><b>model</b> Tomato Spider mites 59%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Right_8.jpg'><figcaption><b>true</b> Tomato Septoria leaf spot<br><b>model</b> Tomato Septoria leaf spot 87%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/phone_Right_9.jpg'><figcaption><b>true</b> Chilli Anthracnos<br><b>model</b> Chilli Anthracnos 73%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Right_10.jpg'><figcaption><b>true</b> Tomato Spider mites<br><b>model</b> Tomato Spider mites 65%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/phone_Right_11.jpg'><figcaption><b>true</b> Bacterial Leaf Blight<br><b>model</b> Bacterial Leaf Blight 57%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Right_12.jpg'><figcaption><b>true</b> Sheath Blight<br><b>model</b> Sheath Blight 95%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/phone_Right_13.jpg'><figcaption><b>true</b> Leaf Blast<br><b>model</b> Leaf Blast 91%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/phone_Right_14.jpg'><figcaption><b>true</b> Tomato Leaf Mold<br><b>model</b> Tomato Leaf Mold 87%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/phone_Right_15.jpg'><figcaption><b>true</b> Healthy Rice Leaf<br><b>model</b> Healthy Rice Leaf 20%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Right_16.jpg'><figcaption><b>true</b> Chilli healthy<br><b>model</b> Chilli healthy 88%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/phone_Right_17.jpg'><figcaption><b>true</b> Tomato healthy<br><b>model</b> Tomato healthy 46%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Right_18.jpg'><figcaption><b>true</b> Sheath Blight<br><b>model</b> Sheath Blight 67%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/phone_Right_19.jpg'><figcaption><b>true</b> Tomato Late blight<br><b>model</b> Tomato Late blight 82%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/phone_Right_20.jpg'><figcaption><b>true</b> Tomato Late blight<br><b>model</b> Tomato Late blight 93%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/phone_Right_21.jpg'><figcaption><b>true</b> Sheath Blight<br><b>model</b> Sheath Blight 88%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/phone_Right_22.jpg'><figcaption><b>true</b> Potato Late blight<br><b>model</b> Potato Late blight 91%<br><b>app</b> answered, right</figcaption></figure>
+<figure><img src='thumbs/phone_Right_23.jpg'><figcaption><b>true</b> Tomato Target Spot<br><b>model</b> Tomato Target Spot 32%<br><b>app</b> "not a leaf"</figcaption></figure>
+</div>
+<h4>Wrong (random 24 of 513)</h4><div class='gal'>
+<figure><img src='thumbs/phone_Wrong_0.jpg'><figcaption><b>true</b> Leaf Blast<br><b>model</b> Brown Spot 90%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_1.jpg'><figcaption><b>true</b> Potato Early blight<br><b>model</b> Tomato Septoria leaf spot 91%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_2.jpg'><figcaption><b>true</b> Leaf Blast<br><b>model</b> Brown Spot 74%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_3.jpg'><figcaption><b>true</b> Tomato Septoria leaf spot<br><b>model</b> Tomato Bacterial spot 54%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_4.jpg'><figcaption><b>true</b> Bacterial Leaf Blight<br><b>model</b> Healthy Rice Leaf 38%<br><b>app</b> Pl@ntNet (open-set)</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_5.jpg'><figcaption><b>true</b> Chilli Anthracnos<br><b>model</b> Chilli Leaf Curl Virus 62%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_6.jpg'><figcaption><b>true</b> Leaf Blast<br><b>model</b> Leaf scald 46%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_7.jpg'><figcaption><b>true</b> Brown Spot<br><b>model</b> Leaf Blast 56%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_8.jpg'><figcaption><b>true</b> Tomato Bacterial spot<br><b>model</b> Tomato Early blight 84%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_9.jpg'><figcaption><b>true</b> Bacterial Leaf Blight<br><b>model</b> Chilli Anthracnos 56%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_10.jpg'><figcaption><b>true</b> Tomato Bacterial spot<br><b>model</b> Tomato Septoria leaf spot 57%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_11.jpg'><figcaption><b>true</b> Tomato mosaic virus<br><b>model</b> Tomato Early blight 58%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_12.jpg'><figcaption><b>true</b> Tomato Septoria leaf spot<br><b>model</b> Tomato Bacterial spot 30%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_13.jpg'><figcaption><b>true</b> Tomato Spider mites<br><b>model</b> Tomato healthy 66%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_14.jpg'><figcaption><b>true</b> Tomato Septoria leaf spot<br><b>model</b> Tomato Early blight 56%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_15.jpg'><figcaption><b>true</b> Tomato Target Spot<br><b>model</b> Sheath Blight 22%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_16.jpg'><figcaption><b>true</b> Healthy Rice Leaf<br><b>model</b> Bacterial Leaf Blight 37%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_17.jpg'><figcaption><b>true</b> Tomato Leaf Mold<br><b>model</b> Tomato healthy 16%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_18.jpg'><figcaption><b>true</b> Chilli Leaf Spot<br><b>model</b> Chilli Anthracnos 53%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_19.jpg'><figcaption><b>true</b> Brown Spot<br><b>model</b> Leaf scald 57%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_20.jpg'><figcaption><b>true</b> Healthy Rice Leaf<br><b>model</b> Bacterial Leaf Blight 40%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_21.jpg'><figcaption><b>true</b> Tomato healthy<br><b>model</b> Tomato Bacterial spot 88%<br><b>app</b> "not a leaf"</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_22.jpg'><figcaption><b>true</b> Pepper healthy<br><b>model</b> Potato healthy 41%<br><b>app</b> retake</figcaption></figure>
+<figure><img src='thumbs/phone_Wrong_23.jpg'><figcaption><b>true</b> Sheath Blight<br><b>model</b> Leaf Blast 50%<br><b>app</b> retake</figcaption></figure>
+</div>
+</main></body></html>

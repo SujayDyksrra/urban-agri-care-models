@@ -1,0 +1,353 @@
+{
+ "n": 2029,
+ "methods": {
+  "alone": {
+   "top1": 0.7437161163134549,
+   "top3": 0.9014292755051749,
+   "macro_top1": 0.7472942152187436
+  },
+  "alone_tta": {
+   "top1": 0.7747658945293248,
+   "top3": 0.9201577131591917,
+   "macro_top1": 0.7782396848434583
+  },
+  "plant": {
+   "top1": 0.8156727451946771,
+   "top3": 0.9541646131099064,
+   "macro_top1": 0.8186333713456354
+  },
+  "plant_head": {
+   "top1": 0.8156727451946771,
+   "top3": 0.9541646131099064,
+   "macro_top1": 0.8186333713456354
+  }
+ },
+ "per_class": {
+  "Bacterial Leaf Blight": {
+   "n": 80,
+   "alone": 0.5875,
+   "alone_top3": 0.9,
+   "alone_tta": 0.6125,
+   "alone_tta_top3": 0.8875,
+   "plant": 0.65,
+   "plant_top3": 0.9,
+   "plant_head": 0.65,
+   "plant_head_top3": 0.9
+  },
+  "Brown Spot": {
+   "n": 80,
+   "alone": 0.675,
+   "alone_top3": 0.85,
+   "alone_tta": 0.6875,
+   "alone_tta_top3": 0.925,
+   "plant": 0.7125,
+   "plant_top3": 0.95,
+   "plant_head": 0.7125,
+   "plant_head_top3": 0.95
+  },
+  "Chilli__Anthracnos": {
+   "n": 80,
+   "alone": 0.825,
+   "alone_top3": 0.9375,
+   "alone_tta": 0.8125,
+   "alone_tta_top3": 0.9375,
+   "plant": 0.85,
+   "plant_top3": 1.0,
+   "plant_head": 0.85,
+   "plant_head_top3": 1.0
+  },
+  "Chilli__Leaf_Curl_Virus": {
+   "n": 80,
+   "alone": 0.8,
+   "alone_top3": 0.9125,
+   "alone_tta": 0.85,
+   "alone_tta_top3": 0.9125,
+   "plant": 0.925,
+   "plant_top3": 0.9625,
+   "plant_head": 0.925,
+   "plant_head_top3": 0.9625
+  },
+  "Chilli__Leaf_Spot": {
+   "n": 80,
+   "alone": 0.575,
+   "alone_top3": 0.75,
+   "alone_tta": 0.6,
+   "alone_tta_top3": 0.75,
+   "plant": 0.675,
+   "plant_top3": 0.9,
+   "plant_head": 0.675,
+   "plant_head_top3": 0.9
+  },
+  "Chilli__Veinal_Mottle_Virus": {
+   "n": 80,
+   "alone": 0.95,
+   "alone_top3": 0.95,
+   "alone_tta": 0.95,
+   "alone_tta_top3": 0.975,
+   "plant": 0.95,
+   "plant_top3": 0.9875,
+   "plant_head": 0.95,
+   "plant_head_top3": 0.9875
+  },
+  "Chilli___healthy": {
+   "n": 80,
+   "alone": 0.8875,
+   "alone_top3": 0.975,
+   "alone_tta": 0.8875,
+   "alone_tta_top3": 0.975,
+   "plant": 0.9125,
+   "plant_top3": 1.0,
+   "plant_head": 0.9125,
+   "plant_head_top3": 1.0
+  },
+  "Healthy Rice Leaf": {
+   "n": 80,
+   "alone": 0.8125,
+   "alone_top3": 0.95,
+   "alone_tta": 0.875,
+   "alone_tta_top3": 0.9625,
+   "plant": 0.875,
+   "plant_top3": 0.9625,
+   "plant_head": 0.875,
+   "plant_head_top3": 0.9625
+  },
+  "Leaf Blast": {
+   "n": 80,
+   "alone": 0.65,
+   "alone_top3": 0.9125,
+   "alone_tta": 0.65,
+   "alone_tta_top3": 0.9375,
+   "plant": 0.65,
+   "plant_top3": 0.95,
+   "plant_head": 0.65,
+   "plant_head_top3": 0.95
+  },
+  "Leaf scald": {
+   "n": 80,
+   "alone": 0.8,
+   "alone_top3": 0.95,
+   "alone_tta": 0.8,
+   "alone_tta_top3": 0.975,
+   "plant": 0.8125,
+   "plant_top3": 0.9875,
+   "plant_head": 0.8125,
+   "plant_head_top3": 0.9875
+  },
+  "Pepper__bell___Bacterial_spot": {
+   "n": 80,
+   "alone": 0.7875,
+   "alone_top3": 0.875,
+   "alone_tta": 0.775,
+   "alone_tta_top3": 0.8875,
+   "plant": 0.9625,
+   "plant_top3": 1.0,
+   "plant_head": 0.9625,
+   "plant_head_top3": 1.0
+  },
+  "Pepper__bell___healthy": {
+   "n": 80,
+   "alone": 0.725,
+   "alone_top3": 0.8375,
+   "alone_tta": 0.7875,
+   "alone_tta_top3": 0.925,
+   "plant": 0.95,
+   "plant_top3": 1.0,
+   "plant_head": 0.95,
+   "plant_head_top3": 1.0
+  },
+  "Potato___Early_blight": {
+   "n": 80,
+   "alone": 0.875,
+   "alone_top3": 0.9625,
+   "alone_tta": 0.8625,
+   "alone_tta_top3": 0.9875,
+   "plant": 0.9375,
+   "plant_top3": 1.0,
+   "plant_head": 0.9375,
+   "plant_head_top3": 1.0
+  },
+  "Potato___Late_blight": {
+   "n": 80,
+   "alone": 0.85,
+   "alone_top3": 0.95,
+   "alone_tta": 0.875,
+   "alone_tta_top3": 0.95,
+   "plant": 0.95,
+   "plant_top3": 1.0,
+   "plant_head": 0.95,
+   "plant_head_top3": 1.0
+  },
+  "Potato___healthy": {
+   "n": 53,
+   "alone": 0.8867924528301887,
+   "alone_top3": 0.9245283018867925,
+   "alone_tta": 0.9056603773584906,
+   "alone_tta_top3": 0.9433962264150944,
+   "plant": 0.9433962264150944,
+   "plant_top3": 1.0,
+   "plant_head": 0.9433962264150944,
+   "plant_head_top3": 1.0
+  },
+  "Sheath Blight": {
+   "n": 80,
+   "alone": 0.9625,
+   "alone_top3": 1.0,
+   "alone_tta": 0.9625,
+   "alone_tta_top3": 1.0,
+   "plant": 0.9625,
+   "plant_top3": 1.0,
+   "plant_head": 0.9625,
+   "plant_head_top3": 1.0
+  },
+  "Tomato_Bacterial_spot": {
+   "n": 80,
+   "alone": 0.4375,
+   "alone_top3": 0.775,
+   "alone_tta": 0.5125,
+   "alone_tta_top3": 0.8625,
+   "plant": 0.5375,
+   "plant_top3": 0.875,
+   "plant_head": 0.5375,
+   "plant_head_top3": 0.875
+  },
+  "Tomato_Early_blight": {
+   "n": 80,
+   "alone": 0.7,
+   "alone_top3": 0.8875,
+   "alone_tta": 0.725,
+   "alone_tta_top3": 0.8625,
+   "plant": 0.7625,
+   "plant_top3": 0.9,
+   "plant_head": 0.7625,
+   "plant_head_top3": 0.9
+  },
+  "Tomato_Late_blight": {
+   "n": 80,
+   "alone": 0.6125,
+   "alone_top3": 0.8,
+   "alone_tta": 0.6625,
+   "alone_tta_top3": 0.7875,
+   "plant": 0.7375,
+   "plant_top3": 0.825,
+   "plant_head": 0.7375,
+   "plant_head_top3": 0.825
+  },
+  "Tomato_Leaf_Mold": {
+   "n": 80,
+   "alone": 0.7125,
+   "alone_top3": 0.8875,
+   "alone_tta": 0.7625,
+   "alone_tta_top3": 0.9125,
+   "plant": 0.775,
+   "plant_top3": 0.9375,
+   "plant_head": 0.775,
+   "plant_head_top3": 0.9375
+  },
+  "Tomato_Septoria_leaf_spot": {
+   "n": 80,
+   "alone": 0.7,
+   "alone_top3": 0.925,
+   "alone_tta": 0.7625,
+   "alone_tta_top3": 0.925,
+   "plant": 0.775,
+   "plant_top3": 0.9375,
+   "plant_head": 0.775,
+   "plant_head_top3": 0.9375
+  },
+  "Tomato_Spider_mites_Two_spotted_spider_mite": {
+   "n": 80,
+   "alone": 0.6125,
+   "alone_top3": 0.9,
+   "alone_tta": 0.6875,
+   "alone_tta_top3": 0.925,
+   "plant": 0.7,
+   "plant_top3": 0.95,
+   "plant_head": 0.7,
+   "plant_head_top3": 0.95
+  },
+  "Tomato__Target_Spot": {
+   "n": 80,
+   "alone": 0.6375,
+   "alone_top3": 0.9,
+   "alone_tta": 0.7,
+   "alone_tta_top3": 0.925,
+   "plant": 0.725,
+   "plant_top3": 0.95,
+   "plant_head": 0.725,
+   "plant_head_top3": 0.95
+  },
+  "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+   "n": 80,
+   "alone": 0.75,
+   "alone_top3": 0.8875,
+   "alone_tta": 0.825,
+   "alone_tta_top3": 0.9375,
+   "plant": 0.8375,
+   "plant_top3": 0.95,
+   "plant_head": 0.8375,
+   "plant_head_top3": 0.95
+  },
+  "Tomato__Tomato_mosaic_virus": {
+   "n": 56,
+   "alone": 0.8928571428571429,
+   "alone_top3": 0.9642857142857143,
+   "alone_tta": 0.9285714285714286,
+   "alone_tta_top3": 0.9642857142857143,
+   "plant": 0.9285714285714286,
+   "plant_top3": 0.9642857142857143,
+   "plant_head": 0.9285714285714286,
+   "plant_head_top3": 0.9642857142857143
+  },
+  "Tomato_healthy": {
+   "n": 80,
+   "alone": 0.725,
+   "alone_top3": 0.9,
+   "alone_tta": 0.775,
+   "alone_tta_top3": 0.9125,
+   "plant": 0.7875,
+   "plant_top3": 0.9375,
+   "plant_head": 0.7875,
+   "plant_head_top3": 0.9375
+  }
+ },
+ "by_source": {
+  "": {
+   "n": 2029,
+   "alone": 0.7437161163134549,
+   "plant": 0.8156727451946771,
+   "plant_head": 0.8156727451946771
+  }
+ },
+ "by_crop": {
+  "Rice": {
+   "n": 480,
+   "alone": 0.7479166666666667,
+   "plant": 0.7770833333333333,
+   "plant_head": 0.7770833333333333
+  },
+  "Chilli": {
+   "n": 400,
+   "alone": 0.8075,
+   "plant": 0.8625,
+   "plant_head": 0.8625
+  },
+  "Pepper,_bell": {
+   "n": 160,
+   "alone": 0.75625,
+   "plant": 0.95625,
+   "plant_head": 0.95625
+  },
+  "Potato": {
+   "n": 213,
+   "alone": 0.8685446009389671,
+   "plant": 0.9436619718309859,
+   "plant_head": 0.9436619718309859
+  },
+  "Tomato": {
+   "n": 776,
+   "alone": 0.6713917525773195,
+   "plant": 0.7512886597938144,
+   "plant_head": 0.7512886597938144
+  }
+ }
+}
